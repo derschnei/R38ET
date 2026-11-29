@@ -20,3 +20,5 @@ Karl Marx, *Critique of the Gotha Programme* (1875)
 > In necessariis unitas, in non-necessariis libertas, in omnibus empathia.
 
 after Rupertus Meldenius (~1626); third clause modernised by R38ET
+
+### §6 Think global, act local
