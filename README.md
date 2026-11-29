@@ -49,7 +49,7 @@ The architecture replaces heavy relational databases and complex custom parsers,
 	3. synced via `rngit`
 
 #### Norm Linter
-- **Domain Specific Language (DSL):** Candidate norms are validated via [Catala](https://catala-lang.org/) logic evaluation `catala check` before `git merge`. If a proposal violates any higher-level norm, the merge is rejected and the conflict pointed out.
+- **Domain Specific Language (DSL):** Candidate norms are validated via [Catala](https://catala-lang.org/) logic evaluation `catala check` before `git merge`. If a proposal violates any higher-level norm, the conflict is pointed out.
 
 #### Onboarding & Polis (Public Discourse) via `Reticulum Relay Chat`
 Every `NeighborhoodBoard` is linked to a public RRC channel address, directly derived from its 29-bit ID: `#r38et-board-<board_tile_hex>` (e.g., #r38et-board-0x00000042) 

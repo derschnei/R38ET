@@ -20,7 +20,7 @@ The prevailing capitalist economic order and the democratic systems of the last 
 
 **To all of humanity.** This is not a petition to existing institutions. It is a proposal for how they can be replaced — and an invitation to join.
 
-**Non-negotiable.** Human rights are the ceiling of any decision. Planetary boundaries are the limit of any claim to property. Decisions are made at the smallest level that can make them. One person, one voice — on every level.
+**Non-negotiable.** Human rights are the social foundation of any decision. Planetary boundaries are the ecological ceiling of any claim to property. Decisions are made at the smallest level that can make them. One person, one voice — on every level.
 
 **How a voice is heard.** Plural voting does not contradict one person, one voice: it is how that voice gains weight in deliberation. Councils form a pluralistic cascade — legislative and executive strictly separated, principles rather than fixed numbers, fewer decisions at each higher level, every rule identical in form and effect wherever it applies.
 
