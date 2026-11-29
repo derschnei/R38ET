@@ -21,40 +21,16 @@ Operating entirely serverless over the **[Reticulum Network Stack (RNS)](https:/
 | [CONCEPT](docs/CONCEPT.md) | The synthesis | how R38ET is built and why |
 | [README](README.md) | The architecture | how the code works |
 
-## The `sp0t_node` Software
-The architecture replaces heavy relational databases and complex custom parsers, with a **distributed repository** (`WoTGraph`, `NormLibrary`) as the single source of truth and **Catala** for formal logic checks.
+## Features of the `sp0t_node` Software
 
-### Core Architecture Components
+`sp0t_node` replaces heavy relational databases and custom parsers with a distributed Git repository (`WoTGraph`, `NormLibrary`) as the single source of truth and **Catala** for formal logic checks.
 
-#### Spatial & Ecological Anchoring
-- **Boards** are anchored to:
-	- **one** `BoardTile`: 29-bit integer (`BitVec<29>`, incrementing from `0x00000001` to `0x1FFFFFFF`)
-	- **one** rounded GPS-coordinates (0.01°) to enable map-discovery for new Members.
-- **Users** are anchored to:
-	- **one** `Board`
-	- **one** `GhaTile`: 33-bit integer (`BitVec<33>`, decrementing from `0x1FFFFFFFF` down to `0x000000001`)
-	- **any** number of Reticulum Ed25519 keys
-	- **one** `SeedPhrase` 24-word BIP-39 mnemonic
-
-#### Mesh Infrastructure & Transport
-- **Reticulum** [RNS](https://github.com/markqvist/Reticulum) & [LXMF](https://github.com/markqvist/LXMF): A zero-trust, cryptography-based P2P networking stack running across any physical medium (LoRa radio, packet radio, serial links, local Wi-Fi, TCP/IP). RNS provides self-configuring, censorship-resistant routing and end-to-end encrypted asynchronous messaging without reliance on global IP infrastructure, domain name registrars, encryption certificates or central servers.
-
-#### Human-Only Web of Trust (WoT)
-- **Short Authentication String (SAS) Commit-Reveal Handshake & Progressive Admission:** A face-to-face, 6-digit cryptographic verification protocol anchoring digital identities directly into physical, interpersonal social relationships. Prevents automated bots, Sybil attacks, and central state identity providers without requiring passports or government documents. Admission is progressive: a node is admitted to the local council on its 1st valid physical attestation, with subsequent attestations building a transparent trust-quotient graph.
-
-#### Norm Library & WoT Graph
-- **Git as DAG Ledger:** All norm amendments, and WoT attestations are: 
-	1. signed using Reticulum Ed25519 identity keys
-	2. committed to a local git repository (/norms, /wot)
-	3. synced via `rngit`
-
-#### Norm Linter
-- **Domain Specific Language (DSL):** Candidate norms are validated via [Catala](https://catala-lang.org/) logic evaluation `catala check` before `git merge`. If a proposal violates any higher-level norm, the conflict is pointed out.
-
-#### Onboarding & Polis (Public Discourse) via `Reticulum Relay Chat`
-Every `NeighborhoodBoard` is linked to a public RRC channel address, directly derived from its 29-bit ID: `#r38et-board-<board_tile_hex>` (e.g., #r38et-board-0x00000042) 
-- **Zero-Directory Discovery:** New nodes join their local neighborhood channel automatically upon selecting their location, without central server registries.
-- **Plenary & Outreach:** RRC serves as the open broadcast channel for council agendas, community meetings, and requesting physical SAS handshakes.
+- **Spatial & Ecological Anchoring:** Binds boards to geographic coordinates for map discovery and users to a local board, cryptographic identity keys, and a biocapacity tile.
+- **Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP).
+- **Human-Only Web of Trust (WoT):** Uses a physical, face-to-face SAS commit-reveal handshake for progressive admission and bot/Sybil protection.
+- **Norm Library & WoT Graph:** Stores all norm amendments and WoT attestations as signed commits in a local Git repository (`/norms`, `/wot`), synced via `rngit`.
+- **Norm Linter:** Evaluates candidate norms with [Catala](https://catala-lang.org/) (`catala check`) before `git merge` and flags conflicts with higher-level norms.
+- **Public Discourse (RRC):** Connects each neighbourhood board to a zero-directory `Reticulum Relay Chat` channel for agendas, meetings, and handshake coordination.
 
 ### Current Repository State
 ```
