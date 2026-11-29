@@ -32,6 +32,11 @@ What is fixed are principles. What varies are the numbers a given generation wri
 
 — Karl Marx, *Critique of the Gotha Programme* (1875)
 
+> In necessariis unitas, in non-necessariis libertas, in omnibus empathia.
+> In necessary things unity, in unnecessary things liberty, in all things empathy.
+
+— after Rupertus Meldenius (~1626); third clause modernised by R38ET
+
 ---
 
 ## Existing Technologies
@@ -73,9 +78,11 @@ The table below is one possible instantiation of the framework as it stands for 
 | 2 | District Bureau | Resource Distribution Workgroups | District Directives | Belonging | Neighbourhood Council |
 | 1 | Neighborhood Board | Political Voice | Local Agreements — densest norm | Self-determination | Dialogue, no procedure |
 
-A council comes into being by accession, not by decree: when at least two councils of the level below accede to a higher council, that council exists. No council exists without members; nobody can proclaim a council that nobody joins. Below 16 members a plenum decides directly; above that it elects delegates bound by imperative mandate, recallable at any time. Committees — the executive — are established by decision of councils, not by accession, and have no cascade of their own.
+A **council** comes into being by accession, not by decree: when at least two councils of the level below accede to a higher council, that council exists. No council exists without members; nobody can proclaim a council that nobody joins. Councils elect two delegates (equal co-chair) bound by imperative mandate, recallable at any time. Committees — the executive — are established by decision of councils, not by accession, and have no democratic cascade of their own.
 
-The domains of the executive committees are inspired by the social and ecological dimensions of Doughnut Economics (Raworth): housing, health, education, production, transportation, justice and planetary stewardship map onto the committee responsibilities level by level. The needs column is informed by hierarchical need models such as Maslow's, but inverted: where Maslow placed basic needs at the foundation of individual development, R38ET places them at the top of the global order — as the thinnest but most binding norm, the floor below which no level may let anyone fall.
+The domains of the **executive committees** are inspired by the social and ecological dimensions of Doughnut Economics (Raworth): housing, health, education, production, transportation, justice and planetary stewardship map onto the committee responsibilities level by level. The needs column is informed by hierarchical need models such as Maslow's, but inverted: where Maslow placed basic needs at the foundation of individual development, R38ET places them at the top of the global order — as the thinnest but most binding norm, the floor below which no level may let anyone fall.
+
+Jurisdiction follows affectedness, not hierarchy. The second principle — *those affected by a decision have the right to participate in making it* — directly determines which level is competent to decide. A decision whose consequences are felt only within a neighbourhood belongs to the neighbourhood; a decision whose consequences cross every border belongs to the global assembly. This is also why the volume of decisions scales inversely with the scope of affectedness and the population represented: the broader the reach, the fewer decisions cross the threshold of being everyone's concern.
 
 ### Address space
 
