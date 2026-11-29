@@ -39,21 +39,27 @@ What is fixed are principles. What varies are the numbers a given generation wri
 
 ---
 
-## Existing Technologies
+## Theoretical Foundations
 
-R38ET does not invent its infrastructure from scratch. Each layer rests on existing work. This section names what is borrowed and why.
-
-**Reticulum and LXMF.** Reticulum is a cryptography-based networking stack that runs over any medium able to carry packets — LoRa radio, packet radio, serial links, TCP — and assumes the medium is unreliable rather than treating that as an exception. LXMF is the message format layered on it: store-and-forward, addressed to destination hashes rather than to servers, so delivery does not require an operator who can be found and switched off. An assembly that requires a functioning state to deliberate cannot outlast one; Reticulum and LXMF are why the mesh does not.
-
-**Catala.** Catala is a domain-specific language for transliterating legal texts into executable form, designed so that statutory prose and the code derived from it sit in one artifact and cannot quietly diverge. R38ET uses the pattern for its norm library: a norm is not entered until its formal reading parses and its declared scope lines up with the scopes of its neighbours. The point is not to turn law into a program, but to make one class of failure visible — a rule whose consequences cannot be computed from its text is a rule whose consequences are unknown, and unknown consequences are discovered by the people they hit.
+The framework draws on three theoretical models that shape its governance structure without dictating its code:
 
 **Doughnut Economics.** Kate Raworth's doughnut places a social foundation — the deprivation below which no one should fall — inside an ecological ceiling — the pressure above which the earth system is damaged. R38ET takes the double constraint: an order is judged both by what it fails to provide and by what it consumes to provide it, and neither measure may excuse the other. The planetary boundaries framework (Rockström et al., 2009; updated 2023) supplies the ceiling's quantitative source.
 
 **Ostrom's design principles.** Elinor Ostrom's eight principles from *Governing the Commons* (1990) — clearly defined boundaries, congruence between rules and local conditions, participation of the affected in modifying rules, accountable monitoring, graduated sanctions, accessible conflict resolution, recognised right to organise, and nested enterprises — are the closest ancestor of the eight-level structure. Nested enterprises is the structural forerunner of the cascade: the same problem, a local decision with consequences one level up, is solved by nesting rather than centralisation.
 
-**Git as the DAG ledger.** Every norm, delegation and revocation is a commit with an author, a parent, a timestamp and a signature; the history is content-addressed and can be rewritten only by rewriting every subsequent hash, which is detectable by anyone holding an earlier state. R38ET does not use a blockchain: the record need not be trustless, it needs to be attributable and inspectable, and a chain of signatures in a repository does that at a fraction of the cost.
-
 **Kelsen and the norm hierarchy.** Hans Kelsen's *Pure Theory of Law* (1934) describes a legal order as a hierarchy of norms, each deriving validity from a higher one. R38ET takes this as a formal method, not as a theory of who should rule. The hierarchy is the model for the norm ladder and the *lex specialis* mechanism, in which a more specific norm displaces a general one in its own domain.
+
+---
+
+## Existing Technologies
+
+R38ET does not invent its software infrastructure from scratch. Each layer of `sp0t_node` rests on existing information technologies:
+
+**Reticulum and LXMF.** Reticulum is a cryptography-based networking stack that runs over any medium able to carry packets — LoRa radio, packet radio, serial links, TCP — and assumes the medium is unreliable rather than treating that as an exception. LXMF is the message format layered on it: store-and-forward, addressed to destination hashes rather than to servers, so delivery does not require an operator who can be found and switched off. An assembly that requires a functioning state to deliberate cannot outlast one; Reticulum and LXMF are why the mesh does not.
+
+**Catala.** Catala is a domain-specific language for transliterating legal texts into executable form, designed so that statutory prose and the code derived from it sit in one artifact and cannot quietly diverge. R38ET uses the pattern for its norm library: a norm is not entered until its formal reading parses and its declared scope lines up with the scopes of its neighbours. The point is not to turn law into a program, but to make one class of failure visible — a rule whose consequences cannot be computed from its text is a rule whose consequences are unknown, and unknown consequences are discovered by the people they hit.
+
+**Git as the DAG ledger.** Every norm, delegation and revocation is a commit with an author, a parent, a timestamp and a signature; the history is content-addressed and can be rewritten only by rewriting every subsequent hash, which is detectable by anyone holding an earlier state. R38ET does not use a blockchain: the record need not be trustless, it needs to be attributable and inspectable, and a chain of signatures in a repository does that at a fraction of the cost.
 
 ---
 
