@@ -12,33 +12,6 @@ For that reason the framework deliberately does not found itself on nations, con
 
 What is fixed are principles. What varies are the numbers a given generation writes into them: the size of a plenum, the width of an address space, the number of levels that follows from both. This document states the principles and, where a number is unavoidable, marks it as an example.
 
----
-
-## Foundational Principles
-
-> One person, one voice.
-
-— Universal suffrage tradition; stated as the axiom of R38ET
-
-> Those affected by a decision have the right to participate in making it.
-
-— Elinor Ostrom, *Governing the Commons* (1990); Jürgen Habermas, deliberative legitimacy
-
-> The fruits of the earth belong to all; the earth itself belongs to no one.
-
-— Thomas Paine, *Agrarian Justice* (1797); Henry George, *Progress and Poverty* (1879)
-
-> From each according to their ability, to each according to their needs.
-
-— Karl Marx, *Critique of the Gotha Programme* (1875)
-
-> In necessariis unitas, in non-necessariis libertas, in omnibus empathia.
-> In necessary things unity, in unnecessary things liberty, in all things empathy.
-
-— after Rupertus Meldenius (~1626); third clause modernised by R38ET
-
----
-
 ## Theoretical Foundations
 
 The framework draws on three theoretical models that shape its governance structure without dictating its code:
@@ -49,8 +22,6 @@ The framework draws on three theoretical models that shape its governance struct
 
 **Kelsen and the norm hierarchy.** Hans Kelsen's *Pure Theory of Law* (1934) describes a legal order as a hierarchy of norms, each deriving validity from a higher one. R38ET takes this as a formal method, not as a theory of who should rule. The hierarchy is the model for the norm ladder and the *lex specialis* mechanism, in which a more specific norm displaces a general one in its own domain.
 
----
-
 ## Existing Technologies
 
 R38ET does not invent its software infrastructure from scratch. Each layer of `sp0t_node` rests on existing information technologies:
@@ -60,8 +31,6 @@ R38ET does not invent its software infrastructure from scratch. Each layer of `s
 **Catala.** Catala is a domain-specific language for transliterating legal texts into executable form, designed so that statutory prose and the code derived from it sit in one artifact and cannot quietly diverge. R38ET uses the pattern for its norm library: a norm is not entered until its formal reading parses and its declared scope lines up with the scopes of its neighbours. The point is not to turn law into a program, but to make one class of failure visible — a rule whose consequences cannot be computed from its text is a rule whose consequences are unknown, and unknown consequences are discovered by the people they hit.
 
 **Git as the DAG ledger.** Every norm, delegation and revocation is a commit with an author, a parent, a timestamp and a signature; the history is content-addressed and can be rewritten only by rewriting every subsequent hash, which is detectable by anyone holding an earlier state. R38ET does not use a blockchain: the record need not be trustless, it needs to be attributable and inspectable, and a chain of signatures in a repository does that at a fraction of the cost.
-
----
 
 ## The Architecture
 
@@ -103,8 +72,6 @@ The mesh layer adds three mechanisms that the existing technologies do not suppl
 **Web of Trust (WoT).** The first principle — one person, one voice — turns identity into the load-bearing element of the entire structure. A single forged neighbourhood node is a forged delegate on every level above it. The Web of Trust builds on the SAS handshake to fulfil two requirements: reject sybils — entities that claim to be persons in order to be counted twice — and make the delegation chain verifiable end to end, so that any participant can trace a delegate at level 8 back through the councils that mandated them to the persons who mandated them. A chain verified only at its ends is not verified.
 
 **NormLinter.** The NormLinter is strictly an assisting tool. It checks the deontological logic of a norm and flags a violation, failing closed — in doubt it reports the doubt rather than passing the norm. It never decides. Decisions are made by people only. If a council overrides a flagged violation, the override is recorded with the flag still attached and visible to everyone downstream. An automatic block would be a decision made by a system that no one elected and that no one can recall — exactly the technocratic enclosure the framework opposes.
-
----
 
 ## Open Questions
 
