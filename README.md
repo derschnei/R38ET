@@ -13,8 +13,9 @@ The prevailing order is locked into growth as compulsion, pseudo-democracy, and 
 
 The **R38ET movement** (*"reset '38"*) proposes not a seizure of power, but a grassroots build-up of self-sovereign communities: replacing the competitive **"Let's go!"** of accumulation with **"Let go."** of centralized property and coercive bureaucracies. 
 
-
 Read the full critique and vision in [MANIFESTO](docs/MANIFESTO.md).
+"Old social" media: [![Reddit](https://img.shields.io/badge/Reddit-r%2FR38ET-FF4500?logo=reddit&logoColor=white)](https://reddit.com/r/R38ET)
+[![YouTube](https://img.shields.io/badge/YouTube-R38ET-FF0000?logo=youtube&logoColor=white)](https://youtube.com/@R38ET)
 
 ## Philosophical Lineage
 
