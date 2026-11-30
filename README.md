@@ -29,7 +29,7 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 See [CONCEPT](docs/CONCEPT.md) for detailed implementation of the architecture.
 - **Spatial & Ecological Anchoring:** Binds boards to geographic coordinates for map discovery and users to a local board, cryptographic identity keys, and a biocapacity tile.
 - **Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP).
-- **Human-Only Web of Trust (WoT):** Uses a physical, face-to-face SAS commit-reveal handshake for progressive admission and bot/Sybil protection.
+- **Human-Only Web of Trust (WoT):** Uses a physical proximity, face-to-face SAS commit-reveal handshake for progressive admission and bot/Sybil protection.
 - **Norm Library & WoT Graph:** Replaces heavy relational databases with a distributed Git repository (`/norms`, `/wot`) as the single source of truth — storing all norm amendments and WoT attestations as signed commits, synced via `rngit`.
 - **Norm Linter:** Evaluates candidate norms with [Catala](https://catala-lang.org/) (`catala check`) before `git merge` and flags conflicts with higher-level norms.
 - **Public Discourse (RRC):** Connects each neighbourhood board to a zero-directory `Reticulum Relay Chat` channel for agendas, meetings, and handshake coordination.
