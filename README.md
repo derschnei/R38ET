@@ -23,7 +23,7 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 
 ## Historical Register
 
-[HISTORY](docs/HISTORY.md) records 40 historical attempts at commons governance, councils, and self-administration — from Sumerian canal commons and Athenian sortition to the Paris Commune, Spanish collectives, Project Cybersyn, and Rojava — asking what was attempted, how it was organised, and why it ended.
+[HISTORY](docs/HISTORY.md) records attempts at commons governance, councils, and self-administration — from Sumerian canal commons and Athenian sortition to the Paris Commune, Spanish collectives, Project Cybersyn, and Rojava — asking what was attempted, how it was organised, and why it ended.
 
 ## Features of the `sp0t_node` Software
 
