@@ -33,7 +33,6 @@ See [CONCEPT](docs/CONCEPT.md) for detailed implementation of the architecture.
 - **Human-Only Web of Trust (WoT):** Uses a physical proximity, face-to-face SAS commit-reveal handshake for progressive admission and bot/Sybil protection.
 - **Norm Library & WoT Graph:** Replaces heavy relational databases with a distributed Git repository (`/norms`, `/wot`) as the single source of truth — storing all norm amendments and WoT attestations as signed commits, synced via `rngit`.
 - **Norm Linter:** Evaluates candidate norms with [Catala](https://catala-lang.org/) (`catala check`) before `git merge` and flags conflicts with higher-level norms.
-- **Public Discourse (RRC):** Connects each neighbourhood board to a zero-directory `Reticulum Relay Chat` channel for agendas, meetings, and handshake coordination.
 
 ## Quickstart
 
