@@ -12,6 +12,8 @@ For that reason the framework deliberately does not found itself on nations, con
 
 What is fixed are principles. What varies are the numbers a given generation writes into them: the size of a plenum, the width of an address space, the number of levels that follows from both. This document states the principles and, where a number is unavoidable, marks it as an example.
 
+In this development phase, R38ET focuses strictly on the **architecture** — the structural mechanics of what happens when a council decides, delegates, or ratifies a norm. Concrete procedural rules (such as which voting or consensus procedure a council uses internally) are deliberately left out of scope so the community can develop them over time, drawing on Ostrom's principles and lived practice.
+
 ## Theoretical Foundations
 
 The framework draws on three theoretical models that shape its governance structure without dictating its code:
@@ -77,12 +79,3 @@ The mesh layer adds three mechanisms that the existing technologies do not suppl
 **Web of Trust (WoT).** The first principle — one person, one voice — turns identity into the load-bearing element of the entire structure. A single forged neighbourhood node is a forged delegate on every level above it. The Web of Trust builds on the SAS handshake to fulfil two requirements: reject sybils — entities that claim to be persons in order to be counted twice — and make the delegation chain verifiable end to end, so that any participant can trace a delegate at level 8 back through the councils that mandated them to the persons who mandated them. A chain verified only at its ends is not verified.
 
 **NormLinter.** The NormLinter is strictly an assisting tool. It checks the deontological logic of a norm and flags a violation, failing closed — in doubt it reports the doubt rather than passing the norm. It never decides. Decisions are made by people only. If a council overrides a flagged violation, the override is recorded with the flag still attached and visible to everyone downstream. An automatic block would be a decision made by a system that no one elected and that no one can recall — exactly the technocratic enclosure the framework opposes.
-
-## Open Questions
-
-This is a first draft, and these are the points it does not settle.
-
-- **Verifying identity across the whole chain.** The framework requires the delegation chain to be verifiable end to end, but not how the Web of Trust does this in practice — what a person must present, what a neighbourhood can attest, how attestation survives at scale without becoming a registry.
-- **Withdrawing accession.** Accession brings a council into being at the level above. How a council leaves an upper council again — and what happens to the upper council if enough councils leave — is not defined. Withdrawal cannot be impossible, or accession is a trap; it cannot be free, or the cascade is unstable.
-- **Dissolving committees.** Committees are established by decision of councils. By what decision they end, and who inherits their tasks and records when they do, is not defined here.
-- **Amending the invariants.** Human rights and the ecological ceiling are the condition of recognition, not the property of a top level. But they must be amendable in some way, or the framework fixes the moral horizon of every future generation. How they are amended without creating a body that can amend everything is the hardest question in this document. It is left open rather than answered badly.
