@@ -66,8 +66,9 @@ Jurisdiction follows affectedness, not hierarchy. The second principle — *thos
 Councils and committees together must fit into an address space. Today that is 29 bits for councils and committees, against 33 bits for humanity — about 8.59 billion people. These are parameters, not constants. A generation with a different population writes different numbers; the relationship between them does not change. With 8 levels, plena of 16 people and a branching factor of 16, the address space closes at a single council at the top. The eight is derived, not decreed.
 
 In `sp0t_node`, this is implemented as:
-- **`BoardTile` (`BitVec<29>`):** Each board is anchored to a 29-bit integer (incrementing from `0x00000001` to `0x1FFFFFFF`) and rounded GPS coordinates (`0.01°`) for map discovery.
-- **`GhaTile` (`BitVec<33>`):** Each user is anchored to one `Board`, a 33-bit biocapacity tile (decrementing from `0x1FFFFFFFF` down to `0x000000001`), any number of Reticulum Ed25519 keys, and a 24-word BIP-39 `SeedPhrase`.
+- **`BoardIndex` (`BitVec<29>`):** Each board is adressed with a 29-bit integer (incrementing from `0x00000001` to `0x1FFFFFFF`).
+- **`BoardTile` (0.01° grid cell):** The rounded coordinate a board publishes for map discovery. A tile is a container for any number of boards — in dense areas several councils share one. Coordinates are rounded to 0.01° on purpose: a board is findable, not traceable. No finer position is stored, and boards within a tile have no spatial order relative to each other.
+- **`GhaShare` (`BitVec<33>`):** Each user is anchored to one `Board`, a 33-bit biocapacity tile (decrementing from `0x1FFFFFFFF` down to `0x000000001`), any number of Reticulum Ed25519 keys, and a 24-word BIP-39 `SeedPhrase`.
 - **Git DAG (`/norms`, `/wot`):** Norm amendments and WoT attestations are signed with Reticulum Ed25519 keys, committed to the local Git repository, and synced via `rngit`.
 
 ### What R38ET mesh adds

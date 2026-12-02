@@ -64,27 +64,14 @@ python3 src/sp0t_node.py start
 
 ### 4. Joining the R38ET_mesh
 
-There are two ways in, and neither of them runs through this repository.
+There is exactly one way in: an existing member admits you. No application, no account, no server, and nothing in this repository grants access. Admission is a person completing a SAS handshake with you — that is the whole process.
 
-**Through people.** The mesh grows by physical presence. Find someone who is already a member, meet them, and complete a SAS handshake. That is the whole admission process — no application, no account, no server.
+**Finding a council.** The OSM layer publishes the coordinates of every board, so you can see whether a council already sits nearby. Coordinates are a board's geographic anchor, not a place you have to travel to: to make contact, fill in the council's contact form over LXMF or write to individual members directly.
 
-**Through the map.** Boards publish their location to an OpenStreetMap layer when they are founded, so that people who hear about R38ET online can see whether there is a board near them. The layer is fed from the boards' own repo data, not from a centrally maintained list. Location precision follows the board's level:
+1. **Check the map.** Open the OSM layer and look for a council on your own board tile or within reachable distance. If nothing is marked, no council has been founded in that area yet — and without a member, there is no way in from here.
+2. **Contact the nearest council.** Send a message over LXMF — through the council's contact form or to individual members — and arrange the meeting at which the handshake happens.
 
-- **Level 1 (neighbourhood):** coordinates rounded to 0.01° — a point roughly 1 km across, not an address.
-- **Level 2 and above (public institutions):** exact coordinates. These bodies are public by nature and already have a published address.
-
-A marker is a claim made by the board at founding, not a verified fact. Treat it as a hint about where to look, not as proof that a board exists.
-
-#### Telemetry
-The OSM-layer does not collect anything of its own. It reads what Reticulum already carries — announces, path discovery, link metrics — and renders it.
-
-Anything a node publishes beyond that follows three rules:
-
-1. **Opt-in.** Off by default. A node that has not enabled it sends nothing.
-2. **Declared.** Every telemetry destination is named in the node's `config/`, so it can be read, audited and disabled without reading source code.
-3. **Local first.** The node can always inspect its own telemetry stream before anyone else sees it.
-
-No telemetry is a condition of membership. A node that publishes nothing is a full member.
+Location precision follows the board's level: Level 1 (neighbourhood) coordinates are rounded to 0.01°, a point roughly 1 km across, not an address. Level 2 and above (public institutions) publish exact coordinates, as those bodies are public by nature and already have a published address.
 
 ## License
 Documentation (`.md`) is licensed under **CC BY-SA 4.0** and code (`.py`, `.json`) under **GPL-3.0+**.  
