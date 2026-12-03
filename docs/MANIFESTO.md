@@ -39,6 +39,10 @@ We count time from the beginning of civilisation, not from a birth in Bethlehem.
 
 **Let go.** Not "Let's go!" — not more accumulation, not more control. Let go of greed, of centralized property, of the claim to govern others. Freedom grows where control is released.
 
+> We think too much and feel too little. More than machinery we need humanity. More than cleverness we need kindness and gentleness.
+>
+> — Charlie Chaplin, *The Great Dictator* (1940)
+
 ---
 
 <p align="center">No nation, no border — anarchy is order.</p>
