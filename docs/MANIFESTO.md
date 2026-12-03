@@ -1,6 +1,8 @@
 # MANIFESTO
 
-<p align="center">The people united will never be defeated!</p>
+> We think too much and feel too little. More than machinery we need humanity. More than cleverness we need kindness and gentleness.
+>
+> — Charlie Chaplin, *The Great Dictator* (1940)
 
 ## Part I — Critique
 
@@ -17,6 +19,8 @@ The prevailing capitalist economic order and the democratic systems of the last 
 **Technocratic capture.** Compliance is enforced by surveillance rather than won by consent. Every added layer of decision-making presumes itself necessary.
 
 ## Part II — Proposals
+
+<p align="center">The people united will never be defeated!</p>
 
 **To all of humanity.** This is not a petition to existing institutions. It is a proposal for how they can be replaced — and an invitation to join.
 
@@ -38,10 +42,6 @@ The prevailing capitalist economic order and the democratic systems of the last 
 We count time from the beginning of civilisation, not from a birth in Bethlehem. The Human Era calendar adds 10,000 years to the Holocene; we add another 1,000 for the leap we intend to make. 2038 becomes 13038 Anno Sat — the year we already live in.
 
 **Let go.** Not "Let's go!" — not more accumulation, not more control. Let go of greed, of centralized property, of the claim to govern others. Freedom grows where control is released.
-
-> We think too much and feel too little. More than machinery we need humanity. More than cleverness we need kindness and gentleness.
->
-> — Charlie Chaplin, *The Great Dictator* (1940)
 
 ---
 
