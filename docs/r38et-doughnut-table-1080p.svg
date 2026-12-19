@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-  <title>R38ET · 8 Stufen, 6 Schritte — Tabelle &amp; Doughnut</title>
-  <desc>Kompakte Skizze: Stufen-Tabelle mit log2-Größe, Quorum, verlinkten Doughnut-Economics-Begriffen und /norms-/wot-Rechten; rechts Ringgrafik des DEAL-Doughnuts.</desc>
+  <title>R38ET · 8 Levels, 6 Steps — Table &amp; Doughnut</title>
+  <desc>Compact sketch: level table with log2 size, quorum, linked Doughnut Economics terms and /norms /wot commit rights; ring graphic of the DEAL doughnut on the right.</desc>
 
   <defs>
     <radialGradient id="outerOvershoot" cx="50%" cy="50%" r="50%">
@@ -16,7 +16,7 @@
     </radialGradient>
     <clipPath id="coreClip"><circle cx="1510" cy="520" r="54"/></clipPath>
 
-    <!-- Textbögen um (1510, 520) -->
+    <!-- Text arcs centred on (1510, 520) -->
     <path id="arcL8Top" d="M 1210,520 A 300,300 0 0,1 1810,520"/>
     <path id="arcL7Top" d="M 1233,520 A 277,277 0 0,1 1787,520"/>
     <path id="arcFoundationTop" d="M 1377,520 A 133,133 0 0,1 1643,520"/>
@@ -32,18 +32,18 @@
   <rect width="1920" height="1080" fill="#FAF8F2"/>
 
   <!-- HEADER -->
-  <text x="48" y="52" font-size="30" font-weight="800" fill="#133A26" letter-spacing="-0.6">R38ET · 8 Stufen, 6 Schritte</text>
-  <text x="48" y="78" font-size="14" font-weight="500" fill="#4E685A">Tabelle mit Doughnut-Begriffen (verlinkt) · Ringgrafik rechts · Quorum-Gradient 51 % → 2/3 → 100 % · Größe auf log₂-Skala</text>
+  <text x="48" y="52" font-size="30" font-weight="800" fill="#133A26" letter-spacing="-0.6">R38ET · 8 Levels, 6 Steps</text>
+  <text x="48" y="78" font-size="14" font-weight="500" fill="#4E685A">Table with Doughnut terms (linked) · ring graphic right · quorum gradient 51 % → 2/3 → 100 % · size on log₂ scale</text>
 
   <!-- TABLE -->
   <g id="table">
     <rect x="48" y="120" width="1068" height="38" rx="7" fill="#133A26"/>
     <g font-size="10.5" font-weight="800" fill="#FAF8F2" letter-spacing="0.5">
-      <text x="80" y="144" text-anchor="middle">STUFE</text>
-      <text x="124" y="144">ZELLE / EINHEIT</text>
+      <text x="80" y="144" text-anchor="middle">LEVEL</text>
+      <text x="124" y="144">CELL / UNIT</text>
       <text x="302" y="144">n · log₂</text>
       <text x="445" y="144" text-anchor="middle">QUORUM</text>
-      <text x="500" y="144">DOUGHNUT-BEZUG ↗</text>
+      <text x="500" y="144">DOUGHNUT TERMS ↗</text>
       <text x="732" y="144">/NORMS</text>
       <text x="956" y="144">/WOT</text>
     </g>
@@ -52,146 +52,146 @@
     <rect x="48" y="158" width="1068" height="74" fill="#FFFFFF"/>
     <rect x="48" y="158" width="5" height="74" fill="#133A26"/>
     <text x="80" y="190" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L8</text>
-    <text x="80" y="206" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6F8578">Stufe 8</text>
-    <text x="124" y="183" font-size="13.5" font-weight="800" fill="#133A26">Rat der 12 · Codex</text>
-    <text x="124" y="200" font-size="10.5" fill="#4E685A">~200 Nationen · 7 Kontinente</text>
+    <text x="80" y="206" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6F8578">Level 8</text>
+    <text x="124" y="183" font-size="13.5" font-weight="800" fill="#133A26">Council of 12 · Codex</text>
+    <text x="124" y="200" font-size="10.5" fill="#4E685A">~200 nations · 7 continents</text>
     <text x="302" y="184" font-size="15" font-weight="800" fill="#133A26">12</text>
-    <text x="302" y="201" font-size="10.5" fill="#6F8578">log₂ 3,59</text>
+    <text x="302" y="201" font-size="10.5" fill="#6F8578">log₂ 3.59</text>
     <rect x="415" y="178" width="60" height="23" rx="11.5" fill="#133A26"/>
     <text x="445" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#FAF8F2">100 %</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="183" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Ecological ceiling ↗</text></a>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="201" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Planetary boundaries ↗</text></a>
-    <text x="732" y="183" font-size="12" font-weight="800" fill="#133A26">R+A · Refutation ¬text</text>
-    <text x="732" y="201" font-size="10.5" fill="#4E685A">Kanon read-only</text>
-    <text x="956" y="183" font-size="12" font-weight="800" fill="#133A26">R · nur prüfen</text>
-    <text x="956" y="201" font-size="10.5" fill="#4E685A">Mandat nur durch L7</text>
+    <text x="732" y="183" font-size="12" font-weight="800" fill="#133A26">R+A · refutation ¬text</text>
+    <text x="732" y="201" font-size="10.5" fill="#4E685A">canon read-only</text>
+    <text x="956" y="183" font-size="12" font-weight="800" fill="#133A26">R · verify only</text>
+    <text x="956" y="201" font-size="10.5" fill="#4E685A">mandate only by L7</text>
 
     <!-- L7 -->
     <rect x="48" y="232" width="1068" height="74" fill="#F4F8F0"/>
     <rect x="48" y="232" width="5" height="74" fill="#D99A2B"/>
     <text x="80" y="264" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L7</text>
-    <text x="80" y="280" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6F8578">Stufe 7</text>
-    <text x="124" y="257" font-size="13.5" font-weight="800" fill="#133A26">Syntaxkonsens</text>
-    <text x="124" y="274" font-size="10.5" fill="#4E685A">Frage · Admissibility</text>
+    <text x="80" y="280" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6F8578">Level 7</text>
+    <text x="124" y="257" font-size="13.5" font-weight="800" fill="#133A26">Syntax consensus</text>
+    <text x="124" y="274" font-size="10.5" fill="#4E685A">question · admissibility</text>
     <text x="302" y="258" font-size="15" font-weight="800" fill="#133A26">~200</text>
-    <text x="302" y="275" font-size="10.5" fill="#6F8578">log₂ 7,64</text>
+    <text x="302" y="275" font-size="10.5" fill="#6F8578">log₂ 7.64</text>
     <rect x="417" y="252" width="56" height="23" rx="11.5" fill="#D99A2B"/>
     <text x="445" y="268" text-anchor="middle" font-size="11" font-weight="800" fill="#2B1A05">2/3</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="257" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Doughnut ↗</text></a>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="275" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">safe &amp; just space ↗</text></a>
-    <text x="732" y="257" font-size="12" font-weight="800" fill="#133A26">R+A · 2/3-Syntax-Attest</text>
-    <text x="732" y="275" font-size="10.5" fill="#4E685A">kein Normtext</text>
-    <text x="956" y="257" font-size="12" font-weight="800" fill="#133A26">R+M · Wahl/Recall Rat 12</text>
-    <text x="956" y="275" font-size="10.5" fill="#4E685A">~200 nationale Räte</text>
+    <text x="732" y="257" font-size="12" font-weight="800" fill="#133A26">R+A · 2/3 syntax attest</text>
+    <text x="732" y="275" font-size="10.5" fill="#4E685A">no norm text</text>
+    <text x="956" y="257" font-size="12" font-weight="800" fill="#133A26">R+M · elect/recall Council 12</text>
+    <text x="956" y="275" font-size="10.5" fill="#4E685A">~200 national councils</text>
 
     <!-- L6 -->
     <rect x="48" y="306" width="1068" height="74" fill="#FFFFFF"/>
     <rect x="48" y="306" width="5" height="74" fill="#7CC25F"/>
     <text x="80" y="338" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L6</text>
-    <text x="80" y="354" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Schritt 6</text>
+    <text x="80" y="354" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Step 6</text>
     <text x="124" y="331" font-size="13.5" font-weight="800" fill="#133A26">National</text>
     <text x="124" y="348" font-size="10.5" fill="#4E685A">cohere · form</text>
     <text x="302" y="332" font-size="15" font-weight="800" fill="#133A26">~17</text>
-    <text x="302" y="349" font-size="10.5" fill="#6F8578">log₂ 4,09</text>
+    <text x="302" y="349" font-size="10.5" fill="#6F8578">log₂ 4.09</text>
     <rect x="417" y="326" width="56" height="23" rx="11.5" fill="#6BAE52"/>
     <text x="445" y="342" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">51 %</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="331" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Social foundation ↗</text></a>
-    <text x="732" y="331" font-size="12" font-weight="800" fill="#133A26">R+A · Kohärenz-Attest</text>
-    <text x="956" y="331" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair-Wahl</text>
+    <text x="732" y="331" font-size="12" font-weight="800" fill="#133A26">R+A · coherence attest</text>
+    <text x="956" y="331" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair election</text>
 
     <!-- L5 -->
     <rect x="48" y="380" width="1068" height="74" fill="#F4F8F0"/>
     <rect x="48" y="380" width="5" height="74" fill="#7CC25F"/>
     <text x="80" y="412" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L5</text>
-    <text x="80" y="428" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Schritt 5</text>
+    <text x="80" y="428" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Step 5</text>
     <text x="124" y="405" font-size="13.5" font-weight="800" fill="#133A26">Region</text>
     <text x="124" y="422" font-size="10.5" fill="#4E685A">explain · formulation</text>
     <text x="302" y="406" font-size="15" font-weight="800" fill="#133A26">~17</text>
-    <text x="302" y="423" font-size="10.5" fill="#6F8578">log₂ 4,09</text>
+    <text x="302" y="423" font-size="10.5" fill="#6F8578">log₂ 4.09</text>
     <rect x="417" y="400" width="56" height="23" rx="11.5" fill="#6BAE52"/>
     <text x="445" y="416" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">51 %</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="405" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Shortfall ↗</text></a>
-    <text x="732" y="405" font-size="12" font-weight="800" fill="#133A26">R+A · Erklärungs-Attest</text>
-    <text x="956" y="405" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair-Wahl</text>
+    <text x="732" y="405" font-size="12" font-weight="800" fill="#133A26">R+A · explanation attest</text>
+    <text x="956" y="405" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair election</text>
 
     <!-- L4 -->
     <rect x="48" y="454" width="1068" height="74" fill="#FFFFFF"/>
     <rect x="48" y="454" width="5" height="74" fill="#7CC25F"/>
     <text x="80" y="486" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L4</text>
-    <text x="80" y="502" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Schritt 4</text>
+    <text x="80" y="502" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Step 4</text>
     <text x="124" y="479" font-size="13.5" font-weight="800" fill="#133A26">District</text>
     <text x="124" y="496" font-size="10.5" fill="#4E685A">understand · interpretation</text>
     <text x="302" y="480" font-size="15" font-weight="800" fill="#133A26">~17</text>
-    <text x="302" y="497" font-size="10.5" fill="#6F8578">log₂ 4,09</text>
+    <text x="302" y="497" font-size="10.5" fill="#6F8578">log₂ 4.09</text>
     <rect x="417" y="474" width="56" height="23" rx="11.5" fill="#6BAE52"/>
     <text x="445" y="490" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">51 %</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="479" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Overshoot ↗</text></a>
-    <text x="732" y="479" font-size="12" font-weight="800" fill="#133A26">R+A · Verständnis-Attest</text>
-    <text x="956" y="479" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair-Wahl</text>
+    <text x="732" y="479" font-size="12" font-weight="800" fill="#133A26">R+A · understanding attest</text>
+    <text x="956" y="479" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair election</text>
 
     <!-- L3 -->
     <rect x="48" y="528" width="1068" height="74" fill="#F4F8F0"/>
     <rect x="48" y="528" width="5" height="74" fill="#7CC25F"/>
     <text x="80" y="560" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L3</text>
-    <text x="80" y="576" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Schritt 3</text>
+    <text x="80" y="576" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Step 3</text>
     <text x="124" y="553" font-size="13.5" font-weight="800" fill="#133A26">City / Municipality</text>
     <text x="124" y="570" font-size="10.5" fill="#4E685A">compare · readings</text>
     <text x="302" y="554" font-size="15" font-weight="800" fill="#133A26">~17</text>
-    <text x="302" y="571" font-size="10.5" fill="#6F8578">log₂ 4,09</text>
+    <text x="302" y="571" font-size="10.5" fill="#6F8578">log₂ 4.09</text>
     <rect x="417" y="548" width="56" height="23" rx="11.5" fill="#6BAE52"/>
     <text x="445" y="564" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">51 %</text>
     <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="500" y="553" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Planetary boundaries ↗</text></a>
-    <text x="732" y="553" font-size="12" font-weight="800" fill="#133A26">R+A · Vergleichs-Attest</text>
-    <text x="956" y="553" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair-Wahl</text>
+    <text x="732" y="553" font-size="12" font-weight="800" fill="#133A26">R+A · comparison attest</text>
+    <text x="956" y="553" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair election</text>
 
     <!-- L2 -->
     <rect x="48" y="602" width="1068" height="74" fill="#FFFFFF"/>
     <rect x="48" y="602" width="5" height="74" fill="#7CC25F"/>
     <text x="80" y="634" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L2</text>
-    <text x="80" y="650" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Schritt 2</text>
+    <text x="80" y="650" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4D8C36">Step 2</text>
     <text x="124" y="627" font-size="13.5" font-weight="800" fill="#133A26">Quarter / Citizen Office</text>
     <text x="124" y="644" font-size="10.5" fill="#4E685A">check · wording</text>
     <text x="302" y="628" font-size="15" font-weight="800" fill="#133A26">~17</text>
-    <text x="302" y="645" font-size="10.5" fill="#6F8578">log₂ 4,09</text>
+    <text x="302" y="645" font-size="10.5" fill="#6F8578">log₂ 4.09</text>
     <rect x="417" y="622" width="56" height="23" rx="11.5" fill="#6BAE52"/>
     <text x="445" y="638" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">51 %</text>
     <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="500" y="627" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Doughnut Economics ↗</text></a>
-    <text x="732" y="627" font-size="12" font-weight="800" fill="#133A26">R+A · Wording-Check</text>
-    <text x="956" y="627" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair-Wahl</text>
+    <text x="732" y="627" font-size="12" font-weight="800" fill="#133A26">R+A · wording check</text>
+    <text x="956" y="627" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair election</text>
 
     <!-- L1 -->
     <rect x="48" y="676" width="1068" height="74" fill="#FFF9E8"/>
     <rect x="48" y="676" width="5" height="74" fill="#1F6361"/>
     <text x="80" y="708" text-anchor="middle" font-size="18" font-weight="800" fill="#133A26">L1</text>
-    <text x="80" y="724" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F6361">Schritt 1</text>
+    <text x="80" y="724" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F6361">Step 1</text>
     <text x="124" y="701" font-size="13.5" font-weight="800" fill="#133A26">Plenum · Council</text>
     <text x="124" y="718" font-size="10.5" fill="#4E685A">believe · report</text>
     <text x="302" y="702" font-size="15" font-weight="800" fill="#133A26">18</text>
-    <text x="302" y="719" font-size="10.5" fill="#6F8578">log₂ 4,17</text>
+    <text x="302" y="719" font-size="10.5" fill="#6F8578">log₂ 4.17</text>
     <rect x="413" y="696" width="64" height="23" rx="11.5" fill="#FBEEE1" stroke="#D9822B" stroke-width="1.3"/>
     <text x="445" y="712" text-anchor="middle" font-size="10" font-weight="800" fill="#8A3A12">Handshake</text>
     <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="500" y="701" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Political voice ↗</text></a>
     <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="500" y="719" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Social equity ↗</text></a>
-    <text x="732" y="701" font-size="12" font-weight="800" fill="#133A26">R+W · Council-Commit</text>
-    <text x="732" y="719" font-size="10.5" font-weight="700" fill="#8A3A12">einzige bindende Entscheidung</text>
-    <text x="956" y="701" font-size="12" font-weight="800" fill="#133A26">R+M · Co-Chair</text>
-    <text x="956" y="719" font-size="10.5" fill="#4E685A">SAS-Co-Sign</text>
+    <text x="732" y="701" font-size="12" font-weight="800" fill="#133A26">R+W · council commit</text>
+    <text x="732" y="719" font-size="10.5" font-weight="700" fill="#8A3A12">the only binding decision</text>
+    <text x="956" y="701" font-size="12" font-weight="800" fill="#133A26">R+M · co-chair</text>
+    <text x="956" y="719" font-size="10.5" fill="#4E685A">SAS co-sign</text>
 
     <!-- L0 -->
     <rect x="48" y="750" width="1068" height="74" fill="#F7F3E8"/>
     <rect x="48" y="750" width="5" height="74" fill="#B0AA9A"/>
     <text x="80" y="782" text-anchor="middle" font-size="18" font-weight="800" fill="#5C6B5F">L0</text>
-    <text x="80" y="798" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8A8F86">Fundament</text>
+    <text x="80" y="798" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8A8F86">Foundation</text>
     <text x="124" y="775" font-size="13.5" font-weight="800" fill="#133A26">human</text>
     <text x="124" y="792" font-size="10.5" fill="#4E685A">means · cannot fully say</text>
     <text x="302" y="776" font-size="15" font-weight="800" fill="#7A8A7C">—</text>
     <text x="445" y="776" text-anchor="middle" font-size="13" font-weight="700" fill="#7A8A7C">—</text>
     <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="500" y="775" font-size="12" font-weight="700" fill="#155B4A" text-decoration="underline">Human rights ↗</text></a>
-    <text x="732" y="775" font-size="12" font-weight="800" fill="#133A26">R · öffentliche Normen</text>
-    <text x="956" y="775" font-size="12" font-weight="800" fill="#133A26">R+M · Identität / Umzug</text>
-    <text x="956" y="793" font-size="10.5" fill="#4E685A">SAS-bestätigt</text>
+    <text x="732" y="775" font-size="12" font-weight="800" fill="#133A26">R · public norms</text>
+    <text x="956" y="775" font-size="12" font-weight="800" fill="#133A26">R+M · identity / relocation</text>
+    <text x="956" y="793" font-size="10.5" fill="#4E685A">SAS-attested</text>
 
-    <!-- Spaltenlinien -->
+    <!-- Column dividers -->
     <g stroke="#DDE5D8" stroke-width="1">
       <line x1="112" y1="158" x2="112" y2="824"/>
       <line x1="290" y1="158" x2="290" y2="824"/>
@@ -202,18 +202,18 @@
     </g>
   </g>
 
-  <!-- FOOTER LINKS -->
+  <!-- FOOTER NOTES -->
   <g id="footer-left">
-    <text x="48" y="862" font-size="11.5" font-weight="700" fill="#133A26">Commit-Klassen: <tspan fill="#155B4A">R</tspan> lesen/prüfen · <tspan fill="#A65E18">A</tspan> append-only Attest/Refutation · <tspan fill="#1F6361">M</tspan> Mandat/Mitgliedschaft (SAS) · <tspan fill="#8A3A12">W</tspan> bindender Norm-Commit (nur L1)</text>
-    <text x="48" y="886" font-size="11" font-weight="600" fill="#4E685A">8 Stufen = L1–L8 (+ L0 Fundament) · 6 Schritte = L1–L6 · Quorum: L1 Handshake → L2–L6 51 % → L7 2/3 → L8 100 %</text>
-    <text x="48" y="908" font-size="11" font-weight="600" fill="#4E685A">Ausschüsse (executive, keine Adresse): /norms R+A check/refuse · /wot R only · 7 Domänen: Housing · Health · Education · Production · Transportation · Justice · Planetary stewardship</text>
-    <text x="48" y="932" font-size="10.5" fill="#7A8A7C">Skizze · Doughnut Economics (Kate Raworth) &amp; DEAL · Begriffe in der Tabelle verlinkt · Kanon: docs/CONCEPT.md</text>
+    <text x="48" y="862" font-size="11.5" font-weight="700" fill="#133A26">Commit classes: <tspan fill="#155B4A">R</tspan> read/verify · <tspan fill="#A65E18">A</tspan> append-only attest/refutation · <tspan fill="#1F6361">M</tspan> mandate/membership (SAS) · <tspan fill="#8A3A12">W</tspan> binding norm commit (L1 only)</text>
+    <text x="48" y="886" font-size="11" font-weight="600" fill="#4E685A">8 levels = L1–L8 (+ L0 foundation) · 6 steps = L1–L6 · quorum: L1 handshake → L2–L6 51 % → L7 2/3 → L8 100 %</text>
+    <text x="48" y="908" font-size="11" font-weight="600" fill="#4E685A">Committees (executive, no address): /norms R+A check/refuse · /wot R only · 7 domains: Housing · Health · Education · Production · Transportation · Justice · Planetary stewardship</text>
+    <text x="48" y="932" font-size="10.5" fill="#7A8A7C">Sketch · Doughnut Economics (Kate Raworth) &amp; DEAL · terms linked in the table · canon: docs/CONCEPT.md</text>
   </g>
 
-  <!-- RIGHT: RINGE & DOUGHNUT -->
+  <!-- RIGHT: RINGS & DOUGHNUT -->
   <g id="ring-panel">
-    <text x="1510" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#133A26">Ringe &amp; Doughnut</text>
-    <text x="1510" y="150" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4E685A">Farbe = Quorum · Ringbreite ∝ log₂(n) · DEAL Doughnut</text>
+    <text x="1510" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#133A26">Rings &amp; Doughnut</text>
+    <text x="1510" y="150" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4E685A">Colour = quorum · ring width ∝ log₂(n) · DEAL Doughnut</text>
 
     <circle cx="1510" cy="520" r="330" fill="url(#outerOvershoot)"/>
     <circle cx="1510" cy="520" r="308" fill="#133A26" stroke="#E4A838" stroke-width="1.5"/>
@@ -227,18 +227,69 @@
     <circle cx="1510" cy="520" r="142" fill="#0F6A38"/>
     <circle cx="1510" cy="520" r="124" fill="url(#innerShortfall)"/>
 
-    <!-- L8 / L7 / Foundation oben -->
+    <!-- COLOURED CONNECTORS: table -> doughnut -> log2 scale -->
+    <g id="connectors" fill="none" stroke-width="1.5" stroke-linecap="round" opacity="0.58">
+      <!-- L8 -->
+      <path d="M 1116,195 Q 1200,205 1292,302" stroke="#133A26"/>
+      <path d="M 1317,750 C 1370,805 1435,860 1478,898" stroke="#133A26" stroke-dasharray="4 3"/>
+      <!-- L7 -->
+      <path d="M 1116,269 Q 1190,290 1262,365" stroke="#C58B22"/>
+      <path d="M 1737,679 C 1765,740 1782,825 1789,898" stroke="#C58B22" stroke-dasharray="4 3"/>
+      <!-- L6 -->
+      <path d="M 1116,343 Q 1190,365 1267,422" stroke="#3F7A2A"/>
+      <path d="M 1679,707 C 1630,775 1565,845 1517,898" stroke="#3F7A2A" stroke-dasharray="4 3"/>
+      <!-- L5 -->
+      <path d="M 1116,417 Q 1195,430 1275,461" stroke="#4D8C36"/>
+      <path d="M 1355,692 C 1400,760 1465,840 1517,898" stroke="#4D8C36" stroke-dasharray="4 3"/>
+      <!-- L4 -->
+      <path d="M 1116,491 Q 1200,490 1290,489" stroke="#5FA544"/>
+      <path d="M 1632,694 C 1590,750 1550,835 1517,898" stroke="#5FA544" stroke-dasharray="4 3"/>
+      <!-- L3 -->
+      <path d="M 1116,565 Q 1215,555 1318,520" stroke="#6CB54E"/>
+      <path d="M 1400,677 C 1435,745 1480,830 1517,898" stroke="#6CB54E" stroke-dasharray="4 3"/>
+      <!-- L2 -->
+      <path d="M 1116,639 Q 1230,610 1332,558" stroke="#7CC25F"/>
+      <path d="M 1625,648 C 1585,730 1550,825 1517,898" stroke="#7CC25F" stroke-dasharray="4 3"/>
+      <!-- L1 -->
+      <path d="M 1116,713 Q 1245,650 1360,581" stroke="#1F6361"/>
+      <path d="M 1604,640 C 1570,740 1545,830 1523,898" stroke="#1F6361" stroke-dasharray="4 3"/>
+      <!-- L0 -->
+      <path d="M 1116,787 Q 1300,650 1463,546" stroke="#C99A2E"/>
+      <path d="M 1470,555 C 1400,650 1280,760 1204,898" stroke="#C99A2E" stroke-dasharray="4 3"/>
+    </g>
+    <g id="connector-dots" stroke="#FAF8F2" stroke-width="1">
+      <circle cx="1116" cy="195" r="3.5" fill="#133A26"/>
+      <circle cx="1116" cy="269" r="3.5" fill="#C58B22"/>
+      <circle cx="1116" cy="343" r="3.5" fill="#3F7A2A"/>
+      <circle cx="1116" cy="417" r="3.5" fill="#4D8C36"/>
+      <circle cx="1116" cy="491" r="3.5" fill="#5FA544"/>
+      <circle cx="1116" cy="565" r="3.5" fill="#6CB54E"/>
+      <circle cx="1116" cy="639" r="3.5" fill="#7CC25F"/>
+      <circle cx="1116" cy="713" r="3.5" fill="#1F6361"/>
+      <circle cx="1116" cy="787" r="3.5" fill="#C99A2E"/>
+      <circle cx="1292" cy="302" r="3" fill="#133A26"/>
+      <circle cx="1262" cy="365" r="3" fill="#C58B22"/>
+      <circle cx="1267" cy="422" r="3" fill="#3F7A2A"/>
+      <circle cx="1275" cy="461" r="3" fill="#4D8C36"/>
+      <circle cx="1290" cy="489" r="3" fill="#5FA544"/>
+      <circle cx="1318" cy="520" r="3" fill="#6CB54E"/>
+      <circle cx="1332" cy="558" r="3" fill="#7CC25F"/>
+      <circle cx="1360" cy="581" r="3" fill="#1F6361"/>
+      <circle cx="1463" cy="546" r="3" fill="#C99A2E"/>
+    </g>
+
+    <!-- L8 / L7 / Foundation top -->
     <text font-size="12" font-weight="800" fill="#FAF8F2" letter-spacing="1.1" dominant-baseline="central">
-      <textPath href="#arcL8Top" startOffset="50%" text-anchor="middle">L8 · ECOLOGICAL CEILING · 100 % · RAT DER 12</textPath>
+      <textPath href="#arcL8Top" startOffset="50%" text-anchor="middle">L8 · ECOLOGICAL CEILING · 100 % · COUNCIL OF 12</textPath>
     </text>
     <text font-size="10.5" font-weight="800" fill="#2B1A05" letter-spacing="0.4" dominant-baseline="central">
-      <textPath href="#arcL7Top" startOffset="50%" text-anchor="middle">L7 · SYNTAX CONSENSUS · 2/3 · ~200 NATIONEN (7 KONTINENTE)</textPath>
+      <textPath href="#arcL7Top" startOffset="50%" text-anchor="middle">L7 · SYNTAX CONSENSUS · 2/3 · ~200 NATIONS (7 CONTINENTS)</textPath>
     </text>
     <text font-size="9.5" font-weight="800" fill="#FAF8F2" letter-spacing="1" dominant-baseline="central">
       <textPath href="#arcFoundationTop" startOffset="50%" text-anchor="middle">SOCIAL FOUNDATION</textPath>
     </text>
 
-    <!-- L1–L6 unten -->
+    <!-- L1–L6 bottom -->
     <g font-size="9.3" font-weight="800" fill="#133A26" letter-spacing="0.3" dominant-baseline="central">
       <text><textPath href="#arcL6Bottom" startOffset="50%" text-anchor="middle">L6 · National · cohere · 51 %</textPath></text>
       <text><textPath href="#arcL5Bottom" startOffset="50%" text-anchor="middle">L5 · Region · explain · 51 %</textPath></text>
@@ -280,7 +331,7 @@
 
   <!-- LOG2 AXIS -->
   <g id="log-axis">
-    <text x="1204" y="870" font-size="10" font-weight="800" fill="#133A26">Ratsgröße n auf log₂-Achse (Bits)</text>
+    <text x="1204" y="870" font-size="10" font-weight="800" fill="#133A26">Council size n on log₂ axis (bits)</text>
     <line x1="1204" y1="898" x2="1816" y2="898" stroke="#9FB39F" stroke-width="1.5"/>
     <g stroke="#9FB39F" stroke-width="1">
       <line x1="1204" y1="893" x2="1204" y2="903"/>
@@ -310,12 +361,14 @@
     <circle cx="1523" cy="898" r="5.5" fill="#1F6361" stroke="#FAF8F2" stroke-width="1.5"/>
     <circle cx="1788.8" cy="898" r="5.5" fill="#D99A2B" stroke="#FAF8F2" stroke-width="1.5"/>
     <g font-size="9.5" font-weight="700" text-anchor="middle">
-      <text x="1478" y="882" fill="#133A26">12 · Rat der 12</text>
-      <text x="1789" y="882" fill="#8A5A12">200 · Nationen</text>
-      <text x="1419" y="936" font-size="9" font-weight="600" fill="#6F8578">7 · Kontinente</text>
-      <text x="1520" y="936" font-size="9" font-weight="600" fill="#4E685A">17–18 · L1–L6</text>
+      <text x="1478" y="882" fill="#133A26">12 · L8 · logical planetary limit</text>
+      <text x="1789" y="882" fill="#8A5A12">~200 · L7</text>
+      <text x="1419" y="936" font-size="9" font-weight="600" fill="#6F8578">7 · continents</text>
+      <text x="1520" y="935" font-size="9" font-weight="600" fill="#4E685A">17–18 · dialog</text>
+      <text x="1520" y="948" font-size="9" font-weight="600" fill="#4E685A">L1–L6 · public</text>
+      <text x="1816" y="936" font-size="9" font-weight="700" text-anchor="end" fill="#8A5A12">L7 · global · human · united nations</text>
     </g>
-    <text x="1204" y="958" font-size="9" fill="#4E685A">Kreisfarbe = Quorum (51 % grün · 2/3 amber · 100 % dunkel · Handshake teal) · Ringbreite ∝ log₂(n)</text>
+    <text x="1204" y="968" font-size="9" fill="#4E685A">Marker colour = quorum (51 % green · 2/3 amber · 100 % dark · handshake teal) · ring width ∝ log₂(n)</text>
   </g>
 
   <!-- DEAL LOGO -->
