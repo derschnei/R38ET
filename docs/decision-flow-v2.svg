@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1320" width="1560" height="1320" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#133A26"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9822B"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7CC25F"/></marker>
+</defs>
+<rect width="1560" height="1320" fill="#FAF8F2"/>
+<text x="60" y="58" font-size="30" font-weight="800" fill="#133A26" letter-spacing="-0.5">Who decides</text>
+<text x="60" y="84" font-size="14.5" font-weight="500" fill="#4E685A">Creation is L1's monopoly. Prevention is distributed.</text>
+<g stroke="#133A26" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="780" y1="160" x2="780" y2="196"/>
+<line x1="780" y1="280" x2="780" y2="316"/>
+<line x1="780" y1="400" x2="780" y2="418"/>
+<line x1="780" y1="522" x2="780" y2="538"/>
+<line x1="780" y1="642" x2="780" y2="658"/>
+<line x1="780" y1="762" x2="780" y2="778"/>
+<line x1="780" y1="882" x2="780" y2="898"/>
+<line x1="780" y1="1002" x2="780" y2="1018"/>
+</g>
+<g font-size="13" font-weight="700" fill="#4E685A">
+<text x="796" y="184">report</text>
+<text x="796" y="304">handshake quorum</text>
+</g>
+<g font-size="12" font-weight="700" fill="#4D8C36">
+<text x="796" y="476">pass</text>
+<text x="796" y="596">pass</text>
+<text x="796" y="716">pass</text>
+<text x="796" y="836">pass</text>
+<text x="796" y="956">pass</text>
+</g>
+<rect x="580" y="80" width="400" height="80" rx="8" fill="#FAF8F2" stroke="#133A26" stroke-width="2"/>
+<text x="780" y="114" font-size="18" font-weight="800" fill="#133A26" text-anchor="middle">L0 &#183; human</text>
+<text x="780" y="138" font-size="13" font-weight="500" fill="#4E685A" text-anchor="middle">means, cannot fully say</text>
+<rect x="580" y="200" width="400" height="80" rx="8" fill="#FAF8F2" stroke="#133A26" stroke-width="2"/>
+<text x="780" y="232" font-size="18" font-weight="800" fill="#133A26" text-anchor="middle">L1 &#183; council</text>
+<text x="780" y="254" font-size="13" font-weight="500" fill="#4E685A" text-anchor="middle">believes, may not check</text>
+<text x="780" y="272" font-size="10.5" font-weight="700" fill="#6B8A74" text-anchor="middle">co-chair &#215;2</text>
+<rect x="580" y="320" width="400" height="80" rx="8" fill="#133A26" stroke="#133A26" stroke-width="2"/>
+<text x="780" y="354" font-size="18" font-weight="800" fill="#FAF8F2" text-anchor="middle">Decision</text>
+<text x="780" y="378" font-size="12.5" font-weight="600" fill="#BFD8C6" text-anchor="middle">council commit &#8212; the only signature</text>
+<g fill="#E8F3E1" stroke="#133A26" stroke-width="2">
+<polygon points="780,418 950,470 780,522 610,470"/>
+<polygon points="780,538 950,590 780,642 610,590"/>
+<polygon points="780,658 950,710 780,762 610,710"/>
+<polygon points="780,778 950,830 780,882 610,830"/>
+<polygon points="780,898 950,950 780,1002 610,950"/>
+</g>
+<g text-anchor="middle" fill="#133A26">
+<text x="780" y="462" font-size="15" font-weight="800">L2 &#183; quarter &#183; citizen office</text>
+<text x="780" y="478" font-size="11.5" font-weight="600" fill="#4E685A">checks</text>
+<text x="780" y="496" font-size="10" font-weight="700" fill="#6B8A74">co-chair &#215;2</text>
+<text x="780" y="582" font-size="15" font-weight="800">L3 &#183; city</text>
+<text x="780" y="598" font-size="11.5" font-weight="600" fill="#4E685A">compares</text>
+<text x="780" y="616" font-size="10" font-weight="700" fill="#6B8A74">co-chair &#215;2</text>
+<text x="780" y="702" font-size="15" font-weight="800">L4 &#183; district</text>
+<text x="780" y="718" font-size="11.5" font-weight="600" fill="#4E685A">understands</text>
+<text x="780" y="736" font-size="10" font-weight="700" fill="#6B8A74">co-chair &#215;2</text>
+<text x="780" y="822" font-size="15" font-weight="800">L5 &#183; region</text>
+<text x="780" y="838" font-size="11.5" font-weight="600" fill="#4E685A">explains</text>
+<text x="780" y="856" font-size="10" font-weight="700" fill="#6B8A74">co-chair &#215;2</text>
+<text x="780" y="942" font-size="15" font-weight="800">L6 &#183; national</text>
+<text x="780" y="958" font-size="11.5" font-weight="600" fill="#4E685A">coheres</text>
+<text x="780" y="976" font-size="10" font-weight="700" fill="#6B8A74">co-chair &#215;2</text>
+</g>
+<polygon points="780,1018 950,1070 780,1122 610,1070" fill="#E8F3E1" stroke="#133A26" stroke-width="2"/>
+<text x="780" y="1062" font-size="15" font-weight="800" fill="#133A26" text-anchor="middle">L7 &#183; syntax consensus</text>
+<text x="780" y="1079" font-size="11.5" font-weight="600" fill="#4E685A" text-anchor="middle">200 nations</text>
+<text x="780" y="1096" font-size="10.5" font-weight="700" fill="#6B8A74" text-anchor="middle">2/3 attestations</text>
+<rect x="580" y="1138" width="400" height="88" rx="8" fill="#0F6A38" stroke="#0F6A38" stroke-width="2"/>
+<text x="780" y="1166" font-size="16" font-weight="800" fill="#FAF8F2" text-anchor="middle">L8 &#183; ceiling &#183; council of 12</text>
+<text x="780" y="1188" font-size="11.5" font-weight="600" fill="#BFD8C6" text-anchor="middle">global limit &#183; refutes</text>
+<text x="780" y="1208" font-size="11.5" font-weight="600" fill="#BFD8C6" text-anchor="middle">survived 8 rounds</text>
+<g stroke="#D9822B" stroke-width="2" fill="none" marker-end="url(#ao)">
+<line x1="950" y1="470" x2="1116" y2="470"/>
+<line x1="950" y1="590" x2="1116" y2="590"/>
+<line x1="950" y1="710" x2="1116" y2="710"/>
+<line x1="950" y1="830" x2="1116" y2="830"/>
+<line x1="950" y1="950" x2="1116" y2="950"/>
+<line x1="980" y1="220" x2="1116" y2="220"/>
+<line x1="1285" y1="1060" x2="1285" y2="1096"/>
+</g>
+<g font-size="12" font-weight="700" fill="#A65E18">
+<text x="978" y="462">fail</text>
+<text x="978" y="582">fail</text>
+<text x="978" y="702">fail</text>
+<text x="978" y="822">fail</text>
+<text x="978" y="942">fail</text>
+<text x="1000" y="212">no quorum</text>
+</g>
+<rect x="1120" y="180" width="330" height="880" rx="8" fill="#FBEEE1" stroke="#D9822B" stroke-width="2"/>
+<text x="1285" y="606" font-size="18" font-weight="800" fill="#A65E18" text-anchor="middle">refused</text>
+<text x="1285" y="630" font-size="12.5" font-weight="600" fill="#A65E18" text-anchor="middle">no counter-decision</text>
+<rect x="1120" y="1096" width="330" height="96" rx="8" fill="#1B2A22" stroke="#1B2A22" stroke-width="2"/>
+<text x="1285" y="1130" font-size="16" font-weight="800" fill="#FAF8F2" text-anchor="middle">nothing exists</text>
+<text x="1285" y="1152" font-size="12" font-weight="600" fill="#C9D6CE" text-anchor="middle">never decidable,</text>
+<text x="1285" y="1170" font-size="12" font-weight="600" fill="#C9D6CE" text-anchor="middle">not overruled</text>
+<line x1="500" y1="470" x2="500" y2="1070" stroke="#7CC25F" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#7CC25F" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)">
+<line x1="500" y1="470" x2="604" y2="470"/>
+<line x1="500" y1="590" x2="604" y2="590"/>
+<line x1="500" y1="710" x2="604" y2="710"/>
+<line x1="500" y1="830" x2="604" y2="830"/>
+<line x1="500" y1="950" x2="604" y2="950"/>
+<line x1="500" y1="1070" x2="604" y2="1070"/>
+</g>
+<line x1="460" y1="470" x2="500" y2="470" stroke="#7CC25F" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="60" y="200" width="400" height="1040" rx="8" fill="#F2F6EE" stroke="#7CC25F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="84" y="244" font-size="20" font-weight="800" fill="#133A26">Committees</text>
+<text x="84" y="268" font-size="12" font-weight="600" fill="#4E685A">the executive &#183; seven per council</text>
+<line x1="84" y1="288" x2="436" y2="288" stroke="#C6DCC0" stroke-width="1.5"/>
+<rect x="76" y="302" width="368" height="52" rx="6" fill="#E8F3E1" stroke="#7CC25F" stroke-width="1.5"/>
+<text x="92" y="324" font-size="12.5" font-weight="700" fill="#133A26">elected by the L1 decision</text>
+<text x="92" y="342" font-size="11" font-weight="500" fill="#4E685A">not appointed by the level it serves</text>
+<line x1="84" y1="372" x2="436" y2="372" stroke="#C6DCC0" stroke-width="1.5"/>
+<g fill="#133A26">
+<text x="84" y="402" font-size="14.5" font-weight="700">Housing</text>
+<text x="84" y="421" font-size="11.5" font-weight="500" fill="#4E685A">shelter, tenure, land</text>
+<text x="84" y="494" font-size="14.5" font-weight="700">Health</text>
+<text x="84" y="513" font-size="11.5" font-weight="500" fill="#4E685A">care, water, sanitation</text>
+<text x="84" y="586" font-size="14.5" font-weight="700">Education</text>
+<text x="84" y="605" font-size="11.5" font-weight="500" fill="#4E685A">schooling, research, libraries</text>
+<text x="84" y="678" font-size="14.5" font-weight="700">Production</text>
+<text x="84" y="697" font-size="11.5" font-weight="500" fill="#4E685A">food, goods, energy</text>
+<text x="84" y="770" font-size="14.5" font-weight="700">Transportation</text>
+<text x="84" y="789" font-size="11.5" font-weight="500" fill="#4E685A">roads, rail, shipping</text>
+<text x="84" y="862" font-size="14.5" font-weight="700">Justice</text>
+<text x="84" y="881" font-size="11.5" font-weight="500" fill="#4E685A">dispute, sanction, remedy</text>
+<text x="84" y="954" font-size="14.5" font-weight="700">Planetary stewardship</text>
+<text x="84" y="973" font-size="11.5" font-weight="500" fill="#4E685A">boundaries, climate, biodiversity</text>
+</g>
+<line x1="84" y1="1000" x2="436" y2="1000" stroke="#C6DCC0" stroke-width="1.5"/>
+<text x="84" y="1024" font-size="11.5" font-weight="700" fill="#3F5C46">no address &#183; no signature</text>
+<text x="84" y="1044" font-size="11" font-weight="500" fill="#4E685A">a field in the council record,</text>
+<text x="84" y="1062" font-size="11" font-weight="500" fill="#4E685A">recalled by the council that made it</text>
+<line x1="84" y1="1090" x2="436" y2="1090" stroke="#C6DCC0" stroke-width="1.5"/>
+<text x="84" y="1114" font-size="11" font-weight="600" fill="#7A9A6A">Domains follow Doughnut Economics:</text>
+<text x="84" y="1132" font-size="11" font-weight="500" fill="#4E685A">social foundation inside,</text>
+<text x="84" y="1150" font-size="11" font-weight="500" fill="#4E685A">ecological ceiling outside.</text>
+<line x1="580" y1="330" x2="464" y2="330" stroke="#133A26" stroke-width="2" marker-end="url(#a)"/>
+<text x="522" y="320" font-size="11" font-weight="700" fill="#133A26" text-anchor="middle">mandates</text>
+<text x="60" y="1268" font-size="12.5" font-weight="600" fill="#7A8A7C">L1&#8211;L6: each council elects two co-chairs who carry its voice upward &#8212; imperative mandate, recallable at any time.</text>
+<text x="60" y="1290" font-size="12.5" font-weight="600" fill="#7A8A7C">L2&#8211;L8 and every committee may check, refuse to attest, or fail a handshake. None of them may decide.</text>
+</svg>
