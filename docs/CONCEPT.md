@@ -38,22 +38,38 @@ R38ET does not invent its software infrastructure from scratch. Each layer of `s
 
 ### The eight levels
 
+The same ladder written as a **cell cascade** (`u8`): every level carries only the fields it actually has — starting from a single axiom at `0` (`human = true`, no council) and narrowing upward through councils and syntax consensus to `false` (refutation) at `8`.[^nested]
+
+| `u8` | Cells | | | | | | | | |
+|---:|---|---|---|---|---|---|---|---|---|
+| 0 | `human = true` | | | | | | | | |
+| 1 | `council = true` | believe · report | | | | | | | |
+| 2 | Quarter / Citizen Office | check · wording | 51 % · week · L1 | | | | | | |
+| 3 | City / Municipality | compare · readings | 51 % · month · L2 | local ordinances | | | | | |
+| 4 | District | understand · interpretation | 51 % · month · L3 | district admin | schools | | | | |
+| 5 | Region | explain · formulation | 51 % · month · L4 | regional planning | hospitals | higher ed | | | |
+| 6 | National | cohere · form | 51 % · month · L5 | framework laws | infrastructure | cohesion | coherence | | |
+| 7 | Syntax consensus | question · admissibility | 2/3 · quarter · L6 | form | culture | language | admissibility | syntax | |
+| 8 | `false` (refute) | bindingness | 100 % · year · L7 | human rights | planetary boundaries | constitutional text | falsification | veto | `¬text` |
+
+[^nested]: **Nested enterprises.** Elinor Ostrom's eighth design principle (*Governing the Commons*, 1990) is not merely a precursor to the ladder — it *is* the ladder itself: decisions with consequences one level up are resolved by nesting rather than centralisation.
+[^judiciary]: **Judiciary and graduated sanctions.** Dispute resolution appears at Level 1, but the framework currently has no separate judicial branch or theory of who may impose coercive, graduated sanctions (Ostrom's fifth principle). See [Open Questions](#open-questions) and `PHILOSOPHY.md`.
+
+Every level carries both a council and a committee. The Function column names which of the two dominates there: at level 1 the committee, from level 2 to 7 the council, at level 8 the constitutional text itself. The committee is mandated imperatively — it executes what the council decided, and the council can recall it at any time.
+
+**Three columns are derived, not chosen.** Quorum follows from the Disposes column: what is reversible needs a simple majority, what is half-reversible a supermajority, what is final unanimity. Cost is the level number itself — the rounds of handshake a decision must survive before it is stable. And Recall runs downward: every level is recalled by the level that mandated it, which is the level below.
+
+**Cadence is the one free parameter.** It is not geometric: a branching factor of 16 would put level 8 twenty-one years away, not one. The factor of three to four per level is a claim about human deliberation time, and it must be justified as such rather than derived from the address arithmetic.
+
+**Two properties follow from the Duty column, and both are load-bearing.**
+
+The duty weakens as the power grows. Level 1 must believe what level 0 reports; it may not check. Level 8 must find an error; it may not defer. Whoever may do most must verify least, and whoever must verify most may do least. That inversion is the reason the ladder is stable: no level holds both the meaning and the form.
+
+The chain is lossy. Level 0 means something that cannot be fully said. Every level translates what it received into something more checkable, and loses exactly what was not checkable. A text that has passed eight levels is the best-checked text anyone ever meant — not the best text that could have been written. No level has the duty to add. That is the framework's blind spot, and it is stated here rather than papered over.
+
 The cascade is the core of the mechanism. It runs in both directions simultaneously: downward as *lex superior* (subordinate norms must satisfy the invariants of higher levels) and upward as subsidiarity (rules are ratified at the lowest level that can carry them, and what a level does not expressly claim falls downward by default). These are not two separate systems but two directions of the same one.
 
 The number of decisions decreases as the level rises. A neighbourhood plenum decides many things; a world assembly decides very few. A global council does not decide whether a school is built — it decides whether education is an inalienable human right. It does not decide a budget; it decides the invariants a budget must satisfy. This reduction in decision count is not a side effect of the design. It is the design.
-
-The table below is one possible instantiation of the framework as it stands for the world today. The names and tasks are examples; the structure is the mechanism.
-
-| Level | Legislative Board | Executive Committee | Norm Hierarchy | Needs Guaranteed | Judicial Instance |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| 8 | Global Assembly | Planetary Committee | Basic Human Rights — thinnest norm | Basic needs (food, water, shelter) | Constitutional Court |
-| 7 | Continental Council | Peace / Continental Coordination | Continental Accords | Health | Court of Appeal |
-| 6 | Federal Parliament | Justice & Social Equity | Federal Law | Education | Administrative Court |
-| 5 | State Senate | Transportation & Networks | State Acts | Safety | Criminal / Civil Court |
-| 4 | Regional Congress | Production & Infrastructure | Regional Statutes | Recognition | Administrative Tribunal |
-| 3 | City Council | Housing, Health, Education Services | City Codes | Belonging | Lay Assessor Court |
-| 2 | District Bureau | Resource Distribution Workgroups | District Directives | Belonging | Neighbourhood Council |
-| 1 | Neighborhood Board | Political Voice | Local Agreements — densest norm | Self-determination | Dialogue, no procedure |
 
 A **council** comes into being by accession, not by decree: when at least two councils of the level below accede to a higher council, that council exists. No council exists without members; nobody can proclaim a council that nobody joins. Councils elect two delegates (equal co-chair) bound by imperative mandate, recallable at any time. Committees — the executive — are established by decision of councils, not by accession, and have no democratic cascade of their own.
 
@@ -80,3 +96,7 @@ The mesh layer adds three mechanisms that the existing technologies do not suppl
 **Web of Trust (WoT).** The first principle — one person, one voice — turns identity into the load-bearing element of the entire structure. A single forged neighbourhood node is a forged delegate on every level above it. The Web of Trust builds on the SAS handshake to fulfil two requirements: reject sybils — entities that claim to be persons in order to be counted twice — and make the delegation chain verifiable end to end, so that any participant can trace a delegate at level 8 back through the councils that mandated them to the persons who mandated them. A chain verified only at its ends is not verified.
 
 **NormLinter.** The NormLinter is strictly an assisting tool. It checks the deontological logic of a norm and flags a violation, failing closed — in doubt it reports the doubt rather than passing the norm. It never decides. Decisions are made by people only. If a council overrides a flagged violation, the override is recorded with the flag still attached and visible to everyone downstream. An automatic block would be a decision made by a system that no one elected and that no one can recall — exactly the technocratic enclosure the framework opposes.
+
+## Open Questions
+
+- **Graduated sanctions and coercion.** The order needs sanctions — Ostrom's fifth principle (*graduated sanctions*), boundary enforcement, and monitoring — but currently has no theory of who is entitled to impose them or how a separate judicial function operates across levels. A mandate from the affected does not answer this, because the person sanctioned is usually not the person who mandated. See [PHILOSOPHY.md](PHILOSOPHY.md#L343).
