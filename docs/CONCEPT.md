@@ -48,7 +48,7 @@ The same ladder written as a **cell cascade** (`u8`): every level carries only t
 | 3 | City / Municipality | compare · readings | 51 % · month · L2 | local ordinances | | | | | |
 | 4 | District | understand · interpretation | 51 % · month · L3 | district admin | schools | | | | |
 | 5 | Region | explain · formulation | 51 % · month · L4 | regional planning | hospitals | higher ed | | | |
-| 6 | National | cohere · form | 51 % · month · L5 | framework laws | infrastructure | cohesion | coherence | | |
+| 6 | National | cohere · form | 2/3 · month · L5 | framework laws | infrastructure | cohesion | coherence | | |
 | 7 | Syntax consensus | question · admissibility | 2/3 · quarter · L6 | form | culture | language | admissibility | syntax | |
 | 8 | `false` (refute) | bindingness | 100 % · year · L7 | human rights | planetary boundaries | constitutional text | falsification | veto | `¬text` |
 

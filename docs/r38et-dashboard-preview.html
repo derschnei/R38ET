@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R38ET · Pyramid Cascade &amp; Knot of Connections · Dashboard</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#EDEFE8;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#133A26}
+  .stage{position:relative;flex:0 0 auto;width:1920px;height:1080px;background:#FAF8F2;transform-origin:center center;box-shadow:0 30px 80px rgba(19,58,38,.16);overflow:hidden}
+
+  /* header */
+  .top{position:absolute;left:48px;right:48px;top:28px;height:70px;display:flex;justify-content:space-between;align-items:flex-start}
+  h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:#133A26;white-space:nowrap}
+  h1 .arr{color:#7A8A7C;font-weight:700}
+  h1 .tag{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:#C9362B;vertical-align:3px;margin-left:8px}
+  .sub{margin:6px 0 0;font-size:12px;font-weight:600;color:#6F8578;letter-spacing:.15px}
+  .nav{display:flex;align-items:center;gap:9px;padding-top:4px}
+  .chip{height:30px;padding:0 13px;border-radius:15px;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:.15px;white-space:nowrap}
+  .chip.link{background:#133A26;color:#FAF8F2;text-decoration:none}
+  .chip.code{background:#FFFFFF;border:1.5px solid #DDE5D8;color:#133A26;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.3px}
+  .chip.link:hover{background:#1C5237}
+  .deal{margin-left:5px;display:inline-flex;align-items:center;text-decoration:none;line-height:0}
+  .deal svg{display:block}
+
+  /* panels container */
+  .content{position:absolute;top:114px;left:48px;right:48px;height:906px;display:flex;gap:28px}
+  
+  .panel{background:#FFFFFF;border:1.5px solid #E3E9DF;border-radius:22px;box-shadow:0 10px 30px rgba(19,58,38,.05);display:flex;flex-direction:column;padding:24px}
+  .pyramid-panel{flex:0 0 680px;height:918px}
+  .braid-panel{flex:1 1 auto;height:918px}
+
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;height:32px;margin-bottom:12px}
+  .panel-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.1px;color:#133A26}
+  .panel-head .meta{font-size:11.5px;font-weight:700;color:#7A8A7C;letter-spacing:.2px}
+
+  /* PYRAMID STACK (L0 top → L8 bottom) */
+  .pyramid-wrap{flex:1 1 auto;display:flex;flex-direction:column;gap:5px;justify-content:stretch;position:relative}
+  .py-row{display:flex;align-items:center;height:calc((858px - 40px) / 9);background:var(--c);color:var(--t);border-radius:12px;padding:0 16px;gap:14px;border:2px solid rgba(250,248,242,.65);transition:filter .2s ease,transform .2s ease;cursor:default}
+  .py-row:hover{filter:brightness(1.08) saturate(1.1);box-shadow:inset 0 0 0 3px rgba(19,58,38,.16)}
+  .py-lv{font-size:15px;font-weight:800;width:32px;flex-shrink:0}
+  .py-emoji{font-size:22px;line-height:1;width:28px;text-align:center;flex-shrink:0;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif}
+  .py-name{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-grow:1}
+  .py-n{font-size:13px;font-weight:800;display:flex;align-items:baseline;gap:6px;flex-shrink:0;letter-spacing:.2px}
+  .py-n small{font-size:9.5px;font-weight:700;opacity:.75}
+
+  /* ZOPF & CASCADE INTEGRATION PANEL */
+  .braid-container{flex:1 1 auto;position:relative;display:block;width:100%;height:858px}
+  
+  .src-node{cursor:pointer;transition:filter .2s ease}
+  .src-node circle{filter:drop-shadow(0 3px 6px rgba(19,58,38,.16))}
+  
+  .line{fill:none;stroke-width:6.5;stroke-linecap:round;opacity:.92;transition:stroke-width .2s ease,opacity .2s ease}
+  .halo{fill:none;stroke:#FAF8F2;stroke-width:15;stroke-linecap:round}
+  .hit{fill:none;stroke:transparent;stroke-width:10;pointer-events:stroke;cursor:pointer}
+  .strand{transition:filter .2s ease}
+  .flow{fill:none;stroke:#FFFFFF;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 95;opacity:.65;pointer-events:none;animation:flow 6.5s linear infinite;animation-delay:calc(var(--i) * -.72s)}
+  @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+
+  /* interactive sync */
+  .stage:has(.src-node[data-level="0"]:hover) .src-node[data-level="0"],
+  .stage:has(.py-row[data-level="0"]:hover) .py-row[data-level="0"],
+  .stage:has(.strand[data-level="0"]:hover) .strand[data-level="0"],
+  .stage:has(.src-node[data-level="1"]:hover) .src-node[data-level="1"],
+  .stage:has(.py-row[data-level="1"]:hover) .py-row[data-level="1"],
+  .stage:has(.strand[data-level="1"]:hover) .strand[data-level="1"],
+  .stage:has(.src-node[data-level="2"]:hover) .src-node[data-level="2"],
+  .stage:has(.py-row[data-level="2"]:hover) .py-row[data-level="2"],
+  .stage:has(.strand[data-level="2"]:hover) .strand[data-level="2"],
+  .stage:has(.src-node[data-level="3"]:hover) .src-node[data-level="3"],
+  .stage:has(.py-row[data-level="3"]:hover) .py-row[data-level="3"],
+  .stage:has(.strand[data-level="3"]:hover) .strand[data-level="3"],
+  .stage:has(.src-node[data-level="4"]:hover) .src-node[data-level="4"],
+  .stage:has(.py-row[data-level="4"]:hover) .py-row[data-level="4"],
+  .stage:has(.strand[data-level="4"]:hover) .strand[data-level="4"],
+  .stage:has(.src-node[data-level="5"]:hover) .src-node[data-level="5"],
+  .stage:has(.py-row[data-level="5"]:hover) .py-row[data-level="5"],
+  .stage:has(.strand[data-level="5"]:hover) .strand[data-level="5"],
+  .stage:has(.src-node[data-level="6"]:hover) .src-node[data-level="6"],
+  .stage:has(.py-row[data-level="6"]:hover) .py-row[data-level="6"],
+  .stage:has(.strand[data-level="6"]:hover) .strand[data-level="6"],
+  .stage:has(.src-node[data-level="7"]:hover) .src-node[data-level="7"],
+  .stage:has(.py-row[data-level="7"]:hover) .py-row[data-level="7"],
+  .stage:has(.strand[data-level="7"]:hover) .strand[data-level="7"],
+  .stage:has(.src-node[data-level="8"]:hover) .src-node[data-level="8"],
+  .stage:has(.py-row[data-level="8"]:hover) .py-row[data-level="8"],
+  .stage:has(.strand[data-level="8"]:hover) .strand[data-level="8"] { filter:brightness(1.1) saturate(1.12); }
+
+  .stage:has(.strand[data-level="0"]:hover) .strand[data-level="0"] .line,
+  .stage:has(.src-node[data-level="0"]:hover) .strand[data-level="0"] .line,
+  .stage:has(.py-row[data-level="0"]:hover) .strand[data-level="0"] .line,
+  .stage:has(.strand[data-level="1"]:hover) .strand[data-level="1"] .line,
+  .stage:has(.src-node[data-level="1"]:hover) .strand[data-level="1"] .line,
+  .stage:has(.py-row[data-level="1"]:hover) .strand[data-level="1"] .line,
+  .stage:has(.strand[data-level="2"]:hover) .strand[data-level="2"] .line,
+  .stage:has(.src-node[data-level="2"]:hover) .strand[data-level="2"] .line,
+  .stage:has(.py-row[data-level="2"]:hover) .strand[data-level="2"] .line,
+  .stage:has(.strand[data-level="3"]:hover) .strand[data-level="3"] .line,
+  .stage:has(.src-node[data-level="3"]:hover) .strand[data-level="3"] .line,
+  .stage:has(.py-row[data-level="3"]:hover) .strand[data-level="3"] .line,
+  .stage:has(.strand[data-level="4"]:hover) .strand[data-level="4"] .line,
+  .stage:has(.src-node[data-level="4"]:hover) .strand[data-level="4"] .line,
+  .stage:has(.py-row[data-level="4"]:hover) .strand[data-level="4"] .line,
+  .stage:has(.strand[data-level="5"]:hover) .strand[data-level="5"] .line,
+  .stage:has(.src-node[data-level="5"]:hover) .strand[data-level="5"] .line,
+  .stage:has(.py-row[data-level="5"]:hover) .strand[data-level="5"] .line,
+  .stage:has(.strand[data-level="6"]:hover) .strand[data-level="6"] .line,
+  .stage:has(.src-node[data-level="6"]:hover) .strand[data-level="6"] .line,
+  .stage:has(.py-row[data-level="6"]:hover) .strand[data-level="6"] .line,
+  .stage:has(.strand[data-level="7"]:hover) .strand[data-level="7"] .line,
+  .stage:has(.src-node[data-level="7"]:hover) .strand[data-level="7"] .line,
+  .stage:has(.py-row[data-level="7"]:hover) .strand[data-level="7"] .line,
+  .stage:has(.strand[data-level="8"]:hover) .strand[data-level="8"] .line,
+  .stage:has(.src-node[data-level="8"]:hover) .strand[data-level="8"] .line,
+  .stage:has(.py-row[data-level="8"]:hover) .strand[data-level="8"] .line { opacity:1; }
+
+  .axis-line{stroke:#9FB39F;stroke-width:1.8}
+  .axis-tick{stroke:#9FB39F;stroke-width:1.3}
+  .axis-num{font-size:12px;font-weight:700;fill:#7A8A7C;paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round}
+  .dest-lb{font-size:11.5px;font-weight:800;letter-spacing:.1px;paint-order:stroke;stroke:#FAF8F2;stroke-width:4px;stroke-linejoin:round}
+  .leader{fill:none;stroke-width:1.3;stroke-linecap:round;opacity:.75}
+
+  /* EXPLAINER POPUP (Word Cloud of Level Facts) */
+  .explain{position:fixed;z-index:50;background:#FFFFFF;border:1.5px solid #E3E9DF;border-radius:14px;box-shadow:0 14px 34px rgba(19,58,38,.18);padding:12px 14px;opacity:0;pointer-events:none;transition:opacity .15s ease;max-width:300px}
+  .explain.show{opacity:1;pointer-events:auto}
+  .ex-title{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .ex-emoji{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;background:#EEF2EA}
+  .ex-title b{font-size:13px;font-weight:800;color:#133A26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .ex-chip{height:20px;padding:0 8px;border-radius:10px;display:inline-flex;align-items:center;font-size:10px;font-weight:700;white-space:nowrap;background:#F1F4EE;color:#133A26}
+
+  /* footer */
+  .foot{position:absolute;left:48px;right:48px;bottom:16px;padding-top:10px;border-top:1px solid #DDE5D8;display:flex;justify-content:space-between;align-items:baseline;font-size:10.3px;font-weight:500;color:#7A8A7C}
+  .foot b{font-weight:700;color:#4E685A}
+
+  @media (prefers-reduced-motion: reduce){.flow{animation:none;display:none}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="R38ET Dashboard: Pyramid Cascade &amp; Knot of Connections">
+
+  <header class="top">
+    <div class="brand">
+      <h1>R38ET <span class="arr">·</span> Pyramid Levels &amp; Knot <span class="tag">PREVIEW</span></h1>
+      <p class="sub">Side profile of the Pyramid of Building Blocks (L0–L8) connected to the points of x = log₂ n</p>
+    </div>
+    <nav class="nav" aria-label="Doughnut-Links and Commit Paths">
+      <a class="chip link" href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener">Doughnut ↗</a>
+      <span class="chip code">/norms</span>
+      <span class="chip code">/wot</span>
+      <a class="deal" href="https://doughnuteconomics.org/" target="_blank" rel="noopener" aria-label="Doughnut Economics Action Lab">
+        <svg viewBox="0 0 280 80" width="112" height="32" role="img" aria-label="DEAL">
+          <g fill="#1F1F1F">
+            <path d="M 39.22,4.002 A 35.215,35.215 0 1 1 4.002,39.217 35.255,35.255 0 0 1 39.22,4.002 m 0,52.4 a 17.188,17.188 0 1 0 -17.19,-17.19 17.208,17.208 0 0 0 17.19,17.19 m 0,-56.407 A 39.219,39.219 0 1 0 78.44,39.212 39.219,39.219 0 0 0 39.22,0 Z m 0,52.4 A 13.186,13.186 0 1 1 52.405,39.207 13.185,13.185 0 0 1 39.22,52.405 Z"/>
+            <path d="m 84.099493,19.152132 h 15.35093 c 11.885297,0 18.765447,7.295578 18.765447,18.869866 0,11.574288 -7.03788,18.818768 -18.916517,18.818768 H 84.106158 V 19.152132 Z m 15.65306,28.562497 c 5.764927,0 8.568527,-4.694138 8.568527,-9.737062 0,-5.042924 -2.75029,-9.690412 -8.568527,-9.690412 h -6.120379 v 19.427474 z"/>
+            <path d="m 123.14336,19.154352 h 27.22957 v 8.824006 h -17.64357 v 5.553881 h 16.3173 v 8.77069 h -16.3173 v 5.711612 h 17.6058 v 8.824006 h -27.1918 z"/>
+            <path d="m 179.37094,49.953954 h -11.98305 l -2.24599,6.886812 h -9.84148 l 13.77363,-37.688634 h 8.87065 l 13.41374,37.688634 h -9.79038 z m -5.86268,-19.427474 -3.72332,11.167742 h 7.29558 z"/>
+            <path d="m 196.28593,19.155463 h 9.586 v 28.606931 h 18.30559 v 9.075042 h -27.89159 z"/>
+          </g>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="content">
+    
+    <!-- LEFT PANEL: Pyramid levels side profile (L0 - L8) -->
+    <section class="panel pyramid-panel" aria-label="Pyramid of Building Blocks side profile">
+      <div class="panel-head">
+        <h2>Pyramid of Building Blocks · Levels L0–L8</h2>
+        <span class="meta">Side profile (Top → Bottom)</span>
+      </div>
+      <div class="pyramid-wrap">
+        <div class="py-row" data-level="0" style="--c:#C9362B;--t:#FAF8F2;width:28%">
+          <span class="py-lv">L0</span><span class="py-emoji">👤</span><span class="py-name">human (Base)</span><span class="py-n">true</span>
+        </div>
+        <div class="py-row" data-level="1" style="--c:#F2C14E;--t:#2B1A05;width:34%">
+          <span class="py-lv">L1</span><span class="py-emoji">🏠</span><span class="py-name">Assembly · Council</span><span class="py-n"><small>n</small> 18</span>
+        </div>
+        <div class="py-row" data-level="2" style="--c:#7CC25F;--t:#0E2E1A;width:34%">
+          <span class="py-lv">L2</span><span class="py-emoji">🏘️</span><span class="py-name">Quarter / Citizen Office</span><span class="py-n"><small>n</small> ~17</span>
+        </div>
+        <div class="py-row" data-level="3" style="--c:#47BD68;--t:#082B18;width:34%">
+          <span class="py-lv">L3</span><span class="py-emoji">🏙️</span><span class="py-name">City / Municipality</span><span class="py-n"><small>n</small> ~17</span>
+        </div>
+        <div class="py-row" data-level="4" style="--c:#27B884;--t:#052A1F;width:34%">
+          <span class="py-lv">L4</span><span class="py-emoji">🏢</span><span class="py-name">District</span><span class="py-n"><small>n</small> ~17</span>
+        </div>
+        <div class="py-row" data-level="5" style="--c:#1AB5AC;--t:#03302E;width:34%">
+          <span class="py-lv">L5</span><span class="py-emoji">🗺️</span><span class="py-name">Region</span><span class="py-n"><small>n</small> ~17</span>
+        </div>
+        <div class="py-row" data-level="6" style="--c:#169FBE;--t:#042B36;width:34%">
+          <span class="py-lv">L6</span><span class="py-emoji">🏛️</span><span class="py-name">National</span><span class="py-n"><small>n</small> ~17</span>
+        </div>
+        <div class="py-row" data-level="7" style="--c:#1672BD;--t:#FAF8F2;width:100%">
+          <span class="py-lv">L7</span><span class="py-emoji">🌃</span><span class="py-name">Syntax consensus</span><span class="py-n"><small>n</small> ~200</span>
+        </div>
+        <div class="py-row" data-level="8" style="--c:#14245A;--t:#FAF8F2;width:32%">
+          <span class="py-lv">L8</span><span class="py-emoji">🌌</span><span class="py-name">Council of 12 · Codex</span><span class="py-n"><small>n</small> 12</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Knot of Connections & Endpoints -->
+    <section class="panel braid-panel" aria-label="Knot of Connections">
+      <div class="panel-head">
+        <h2>Knot of Connections · 5 Endpoints &amp; Scale</h2>
+        <span class="meta">x = log₂ n (Bits 0–8)</span>
+      </div>
+      
+      <svg class="braid-container" viewBox="0 0 1060 858" role="img" aria-labelledby="braidTitle braidDesc">
+        <title id="braidTitle">Knot of Connections: L0–L8 to log₂-n endpoints</title>
+        <desc id="braidDesc">Connection strands from the 9 pyramid levels to the corresponding log₂-n endpoints and scale values at the bottom.</desc>
+        <defs>
+          <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#060B20"/>
+            <stop offset="0.55" stop-color="#0C163C"/>
+            <stop offset="1" stop-color="#1A2C68"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Source nodes matching pyramid rows vertically -->
+        <!-- Y positions for 9 rows mapped evenly across height 0..800 -->
+        <!-- row heights: ~86px center spacing -->
+        <!-- y = 44, 134, 224, 314, 404, 494, 584, 674, 764 -->
+
+        <!-- L0: y=44 -->
+        <g class="src-node" data-level="0" transform="translate(60, 44)">
+          <circle cx="0" cy="0" r="22" fill="#C9362B" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">👤</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#C9362B">L0 · human</text>
+        </g>
+        <!-- L1: y=134 -->
+        <g class="src-node" data-level="1" transform="translate(60, 134)">
+          <circle cx="0" cy="0" r="22" fill="#F2C14E" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🏠</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#B08010">L1 · Assembly</text>
+        </g>
+        <!-- L2: y=224 -->
+        <g class="src-node" data-level="2" transform="translate(60, 224)">
+          <circle cx="0" cy="0" r="22" fill="#7CC25F" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🏘️</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#3D7A25">L2 · Quarter</text>
+        </g>
+        <!-- L3: y=314 -->
+        <g class="src-node" data-level="3" transform="translate(60, 314)">
+          <circle cx="0" cy="0" r="22" fill="#47BD68" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🏙️</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#207338">L3 · City</text>
+        </g>
+        <!-- L4: y=404 -->
+        <g class="src-node" data-level="4" transform="translate(60, 404)">
+          <circle cx="0" cy="0" r="22" fill="#27B884" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🏢</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#146648">L4 · District</text>
+        </g>
+        <!-- L5: y=494 -->
+        <g class="src-node" data-level="5" transform="translate(60, 494)">
+          <circle cx="0" cy="0" r="22" fill="#1AB5AC" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🗺️</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#0E6B65">L5 · Region</text>
+        </g>
+        <!-- L6: y=584 -->
+        <g class="src-node" data-level="6" transform="translate(60, 584)">
+          <circle cx="0" cy="0" r="22" fill="#169FBE" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🏛️</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#0B5E70">L6 · National</text>
+        </g>
+        <!-- L7: y=674 -->
+        <g class="src-node" data-level="7" transform="translate(60, 674)">
+          <circle cx="0" cy="0" r="22" fill="#1672BD" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🌃</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#0E4B7A">L7 · Syntax</text>
+        </g>
+        <!-- L8: y=764 -->
+        <g class="src-node" data-level="8" transform="translate(60, 764)">
+          <circle cx="0" cy="0" r="22" fill="url(#spaceGrad)" stroke="#FAF8F2" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" font-size="16" font-family="Segoe UI Emoji">🌌</text>
+          <text x="32" y="4" font-size="11.5" font-weight="800" fill="#14245A">L8 · Council</text>
+        </g>
+
+        <!-- STRANDS connecting source nodes (x=180) to target log2-n scale coordinates (y=780) -->
+        <!-- Target scale X positions (0 to 8 mapped across 180 to 980): -->
+        <!-- bit 0 (x=180), bit 1 (approx 280), bit 2 (approx 380), bit 3 (approx 480), bit 4 (approx 580), bit 5 (approx 680), bit 6 (approx 780), bit 7 (approx 880), bit 8 (x=980) -->
+        <!-- Specific log2 n values: L0=0 (180), L8=3.59 (539), L2-L6 bundle at 4.09 (589), L1=4.17 (597), L7=7.64 (944) -->
+
+        <!-- L0 strand: (60, 44) -> (180, 780) -->
+        <g class="strand" data-level="0" style="--i:0">
+          <path class="halo" d="M 60,44 C 180,400 180,500 180,780"/>
+          <path class="line" d="M 60,44 C 180,400 180,500 180,780" stroke="#C9362B"/>
+          <path class="flow" d="M 60,44 C 180,400 180,500 180,780" pathLength="100"/>
+          <path class="hit" d="M 60,44 C 180,400 180,500 180,780"/>
+        </g>
+
+        <!-- L1 strand: (60, 134) -> (597, 780) [Endpunkt 4: 4.17] -->
+        <g class="strand" data-level="1" style="--i:1">
+          <path class="halo" d="M 60,134 C 360,134 450,700 597,780"/>
+          <path class="line" d="M 60,134 C 360,134 450,700 597,780" stroke="#F2C14E"/>
+          <path class="flow" d="M 60,134 C 360,134 450,700 597,780" pathLength="100"/>
+          <path class="hit" d="M 60,134 C 360,134 450,700 597,780"/>
+        </g>
+
+        <!-- L2 strand: (60, 224) -> (589, 780) [Endpunkt 3: 4.09 bundle] -->
+        <g class="strand" data-level="2" style="--i:2">
+          <path class="halo" d="M 60,224 C 360,224 450,700 589,780"/>
+          <path class="line" d="M 60,224 C 360,224 450,700 589,780" stroke="#7CC25F"/>
+          <path class="flow" d="M 60,224 C 360,224 450,700 589,780" pathLength="100"/>
+          <path class="hit" d="M 60,224 C 360,224 450,700 589,780"/>
+        </g>
+
+        <!-- L3 strand: (60, 314) -> (589, 780) -->
+        <g class="strand" data-level="3" style="--i:3">
+          <path class="halo" d="M 60,314 C 360,314 450,700 589,780"/>
+          <path class="line" d="M 60,314 C 360,314 450,700 589,780" stroke="#47BD68"/>
+          <path class="flow" d="M 60,314 C 360,314 450,700 589,780" pathLength="100"/>
+          <path class="hit" d="M 60,314 C 360,314 450,700 589,780"/>
+        </g>
+
+        <!-- L4 strand: (60, 404) -> (589, 780) -->
+        <g class="strand" data-level="4" style="--i:4">
+          <path class="halo" d="M 60,404 C 360,404 450,700 589,780"/>
+          <path class="line" d="M 60,404 C 360,404 450,700 589,780" stroke="#27B884"/>
+          <path class="flow" d="M 60,404 C 360,404 450,700 589,780" pathLength="100"/>
+          <path class="hit" d="M 60,404 C 360,404 450,700 589,780"/>
+        </g>
+
+        <!-- L5 strand: (60, 494) -> (589, 780) -->
+        <g class="strand" data-level="5" style="--i:5">
+          <path class="halo" d="M 60,494 C 360,494 450,700 589,780"/>
+          <path class="line" d="M 60,494 C 360,494 450,700 589,780" stroke="#1AB5AC"/>
+          <path class="flow" d="M 60,494 C 360,494 450,700 589,780" pathLength="100"/>
+          <path class="hit" d="M 60,494 C 360,494 450,700 589,780"/>
+        </g>
+
+        <!-- L6 strand: (60, 584) -> (589, 780) -->
+        <g class="strand" data-level="6" style="--i:6">
+          <path class="halo" d="M 60,584 C 360,584 450,700 589,780"/>
+          <path class="line" d="M 60,584 C 360,584 450,700 589,780" stroke="#169FBE"/>
+          <path class="flow" d="M 60,584 C 360,584 450,700 589,780" pathLength="100"/>
+          <path class="hit" d="M 60,584 C 360,584 450,700 589,780"/>
+        </g>
+
+        <!-- L7 strand: (60, 674) -> (944, 780) [Endpunkt 5: 7.64] -->
+        <g class="strand" data-level="7" style="--i:7">
+          <path class="halo" d="M 60,674 C 450,674 700,750 944,780"/>
+          <path class="line" d="M 60,674 C 450,674 700,750 944,780" stroke="#1672BD"/>
+          <path class="flow" d="M 60,674 C 450,674 700,750 944,780" pathLength="100"/>
+          <path class="hit" d="M 60,674 C 450,674 700,750 944,780"/>
+        </g>
+
+        <!-- L8 strand: (60, 764) -> (539, 780) [Endpunkt 2: 3.59] -->
+        <g class="strand" data-level="8" style="--i:8">
+          <path class="halo" d="M 60,764 C 320,764 420,772 539,780"/>
+          <path class="line" d="M 60,764 C 320,764 420,772 539,780" stroke="#22377F"/>
+          <path class="flow" d="M 60,764 C 320,764 420,772 539,780" pathLength="100"/>
+          <path class="hit" d="M 60,764 C 320,764 420,772 539,780"/>
+        </g>
+
+        <!-- OUTPUT SCALE AXIS (y = 780) -->
+        <line class="axis-line" x1="150" y1="780" x2="1010" y2="780"/>
+        <!-- 9 scale ticks for log2 n from 0 to 8 -->
+        <!-- x positions: 180, 283, 386, 489, 592, 695, 798, 901, 1004 -->
+        <g class="axis-tick">
+          <line x1="180" y1="773" x2="180" y2="787"/>
+          <line x1="283" y1="773" x2="283" y2="787"/>
+          <line x1="386" y1="773" x2="386" y2="787"/>
+          <line x1="489" y1="773" x2="489" y2="787"/>
+          <line x1="592" y1="773" x2="592" y2="787"/>
+          <line x1="695" y1="773" x2="695" y2="787"/>
+          <line x1="798" y1="773" x2="798" y2="787"/>
+          <line x1="901" y1="773" x2="901" y2="787"/>
+          <line x1="1004" y1="773" x2="1004" y2="787"/>
+        </g>
+        <g class="axis-num" text-anchor="middle">
+          <text x="180" y="808">0</text>
+          <text x="283" y="808">1</text>
+          <text x="386" y="808">2</text>
+          <text x="489" y="808">3</text>
+          <text x="592" y="808">4</text>
+          <text x="695" y="808">5</text>
+          <text x="798" y="808">6</text>
+          <text x="901" y="808">7</text>
+          <text x="1004" y="808">8</text>
+        </g>
+
+        <!-- 5 Key Endpoints (Markers on scale) -->
+        <!-- 1. L0 base (x=180) -->
+        <rect x="173" y="773" width="14" height="14" transform="rotate(45 180 780)" fill="#FAF8F2" stroke="#C9362B" stroke-width="3"/>
+        <text class="dest-lb" x="180" y="834" text-anchor="middle" fill="#C9362B">L0 · 0</text>
+
+        <!-- 2. L8 council (x=539, log2 12 = 3.59) -->
+        <circle cx="539" cy="780" r="9" fill="#14245A" stroke="#FAF8F2" stroke-width="2.5"/>
+        <text class="dest-lb" x="539" y="834" text-anchor="middle" fill="#14245A">L8 · 3.59</text>
+
+        <!-- 3. L2-L6 bundle (x=589, log2 ~17 = 4.09) -->
+        <circle cx="589" cy="770" r="4.5" fill="#169FBE" stroke="#FAF8F2" stroke-width="1.2"/>
+        <circle cx="589" cy="775" r="4.5" fill="#1AB5AC" stroke="#FAF8F2" stroke-width="1.2"/>
+        <circle cx="589" cy="780" r="4.5" fill="#27B884" stroke="#FAF8F2" stroke-width="1.2"/>
+        <circle cx="589" cy="785" r="4.5" fill="#47BD68" stroke="#FAF8F2" stroke-width="1.2"/>
+        <circle cx="589" cy="790" r="4.5" fill="#7CC25F" stroke="#FAF8F2" stroke-width="1.2"/>
+        <text class="dest-lb" x="589" y="834" text-anchor="middle" fill="#2E6B1F">L2–L6 · 4.09</text>
+
+        <!-- 4. L1 plenum (x=597, log2 18 = 4.17) -->
+        <circle cx="597" cy="780" r="8" fill="#F2C14E" stroke="#FAF8F2" stroke-width="2.2"/>
+        <text class="dest-lb" x="650" y="834" text-anchor="middle" fill="#B08010">L1 · 4.17</text>
+
+        <!-- 5. L7 syntax (x=944, log2 ~200 = 7.64) -->
+        <circle cx="944" cy="780" r="9" fill="#1672BD" stroke="#FAF8F2" stroke-width="2.5"/>
+        <text class="dest-lb" x="944" y="834" text-anchor="middle" fill="#1672BD">L7 · 7.64</text>
+
+      </svg>
+
+      <div class="explain" id="explain" aria-live="polite"></div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span><b>Dashboard</b> · Pyramid of Building Blocks (side profile) connected to the 5 endpoints of x = log₂ n</span>
+    <span><b>Interaction</b> · Hover on steps or strands synchronizes the view · DEAL &amp; Doughnut Economics</span>
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var stage = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+
+    // Compact facts per level (word cloud on hover)
+    var LEVELS = {
+      0:  { lv:'L0', full:'human (Base)', emoji:'👤', n:'1 (Axiom)', x:'0',       marker:'L0 · 0',    duty:'–',           quorum:'–',          cells:'human = true' },
+      1:  { lv:'L1', full:'Assembly · Council', emoji:'🏠', n:'18', x:'4.17',  marker:'L1 · 4.17', duty:'believe · report', quorum:'–', cells:'council = true' },
+      2:  { lv:'L2', full:'Quarter / Citizen Office', emoji:'🏘️', n:'≈17', x:'4.09', marker:'L2–L6 · 4.09', duty:'check · wording', quorum:'51% · week · L1', cells:'Quarter / Citizen Office' },
+      3:  { lv:'L3', full:'City / Municipality', emoji:'🏙️', n:'≈17', x:'4.09', marker:'L2–L6 · 4.09', duty:'compare · readings', quorum:'51% · month · L2', cells:'local ordinances' },
+      4:  { lv:'L4', full:'District', emoji:'🏢', n:'≈17', x:'4.09', marker:'L2–L6 · 4.09', duty:'understand · interpretation', quorum:'51% · month · L3', cells:'district admin, schools' },
+      5:  { lv:'L5', full:'Region', emoji:'🗺️', n:'≈17', x:'4.09', marker:'L2–L6 · 4.09', duty:'explain · formulation', quorum:'51% · month · L4', cells:'regional planning, hospitals, higher ed' },
+      6:  { lv:'L6', full:'National', emoji:'🏛️', n:'≈17', x:'4.09', marker:'L2–L6 · 4.09', duty:'cohere · form', quorum:'2/3 · month · L5', cells:'framework laws, infrastructure, cohesion, coherence' },
+      7:  { lv:'L7', full:'Syntax consensus', emoji:'🌃', n:'≈200', x:'7.64', marker:'L7 · 7.64', duty:'question · admissibility', quorum:'2/3 · quarter · L6', cells:'form, culture, language, admissibility, syntax' },
+      8:  { lv:'L8', full:'Council of 12 · Codex', emoji:'🌌', n:'12', x:'3.59', marker:'L8 · 3.59', duty:'bindingness', quorum:'100% · year · L7', cells:'human rights, planetary boundaries, constitutional text, falsification, veto, ¬text' }
+    };
+
+    var card = document.getElementById('explain');
+    if (!card) return;
+
+    function positionNear(el) {
+      var r = el.getBoundingClientRect();
+      var w = card.offsetWidth || 260;
+      var h = card.offsetHeight || 120;
+      var left = r.left;
+      var top = r.top - h - 8;
+      if (left + w > window.innerWidth - 10) left = window.innerWidth - w - 10;
+      if (top < 10) top = r.bottom + 6;
+      card.style.left = left + 'px';
+      card.style.top = top + 'px';
+    }
+
+    function show(lv) {
+      var d = LEVELS[lv];
+      if (!d) return;
+      var chips = [d.n, 'x = ' + d.x, d.marker, d.duty, d.quorum, d.cells];
+      card.innerHTML =
+        '<div class="ex-title"><span class="ex-emoji">' + d.emoji + '</span><b>' + d.lv + ' · ' + d.full + '</b></div>' +
+        '<div class="ex-chips">' + chips.map(function (c) { return '<span class="ex-chip">' + c + '</span>'; }).join('') + '</div>';
+      positionNear(document.querySelector('[data-level="' + lv + '"]'));
+      card.classList.add('show');
+    }
+
+    document.querySelectorAll('.py-row, .src-node').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { show(parseInt(el.getAttribute('data-level'), 10)); });
+      el.addEventListener('mouseleave', function () { card.classList.remove('show'); });
+    });
+  })();
+</script>
+</body>
+</html>

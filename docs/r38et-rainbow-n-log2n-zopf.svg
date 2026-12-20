@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>R38ET · Rainbow 8 × n → log₂ n — Zopf (Braid) · Doughnut terms, /norms &amp; /wot</title>
+  <desc>Merged simplified sketch: rainbow table ordered L8 midnight-blue space at top to L0 human at bottom with standard emoji icons, n, log2 n, quorum, linked Doughnut Economics terms, /norms and /wot commit rights; right: the table rainbow bends through a 90-degree arc into the input layer, nine strands braid (Zopf) down to the log2 n scale and output.</desc>
+  <defs>
+    <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060B20"/>
+      <stop offset="0.55" stop-color="#0C163C"/>
+      <stop offset="1" stop-color="#1A2C68"/>
+    </linearGradient>
+    <marker id="arcArrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,0 L 8,4 L 0,8 Z" fill="#7A8A7C"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#FAF8F2"/>
+
+  <!-- HEADER -->
+  <text x="48" y="58" font-size="34" font-weight="800" fill="#133A26" letter-spacing="-0.6">R38ET · Rainbow 8 × n → log₂ n</text>
+  <text x="48" y="88" font-size="15.2" font-weight="500" fill="#4E685A">Simplified sketch · rainbow table L8 → L0 · Doughnut terms linked · /norms &amp; /wot · 90° arc → input layer → braid (Zopf) → log₂ n scale / output</text>
+
+  <!-- RAINBOW TABLE: L8 top (midnight / space / overshoot) -> L0 bottom; Doughnut terms linked, /norms, /wot -->
+  <g id="rainbow-table">
+    <text x="48" y="132" font-size="15.5" font-weight="800" fill="#133A26">Rainbow table · 8 levels × n · Doughnut terms, /norms &amp; /wot · L8 top → L0 bottom</text>
+    <rect x="48" y="146" width="1014" height="44" rx="7" fill="#133A26"/>
+    <g font-size="10.2" font-weight="800" fill="#FAF8F2" letter-spacing="0.4">
+      <text x="94" y="173" text-anchor="middle">LEVEL</text>
+      <text x="143" y="173">UNIT</text>
+      <text x="307" y="173">n</text>
+      <text x="356" y="173">log₂ n · bits (0–8)</text>
+      <text x="516" y="173" text-anchor="middle">QUORUM</text>
+      <text x="560" y="173">DOUGHNUT TERMS ↗</text>
+      <text x="732" y="173">/NORMS</text>
+      <text x="900" y="173">/WOT</text>
+    </g>
+    <g id="row-L8">
+      <rect x="48" y="190" width="1014" height="74" fill="url(#spaceGrad)"/>
+      <circle cx="504" cy="206" r="1.0" fill="#FAF8F2" opacity="0.65"/>
+      <circle cx="532" cy="245" r="0.8" fill="#FAF8F2" opacity="0.5"/>
+      <circle cx="694" cy="210" r="1.0" fill="#FAF8F2" opacity="0.65"/>
+      <circle cx="696" cy="246" r="0.8" fill="#FAF8F2" opacity="0.5"/>
+      <circle cx="880" cy="208" r="0.9" fill="#FAF8F2" opacity="0.55"/>
+      <circle cx="882" cy="248" r="1.0" fill="#FAF8F2" opacity="0.6"/>
+      <circle cx="1080" cy="210" r="0.9" fill="#FAF8F2" opacity="0.55"/>
+      <circle cx="1090" cy="248" r="0.8" fill="#FAF8F2" opacity="0.5"/>
+      <circle cx="748" cy="202" r="0.8" fill="#FAF8F2" opacity="0.45"/>
+      <circle cx="1004" cy="252" r="0.8" fill="#FAF8F2" opacity="0.45"/>
+      <text x="69" y="236.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
+      <text x="108" y="221" text-anchor="middle" font-size="17.5" font-weight="800" fill="#FAF8F2">L8</text>
+      <text x="108" y="241" text-anchor="middle" font-size="7.9" font-weight="700" fill="#CFE0FF">Level 8</text>
+      <text x="143" y="225" font-size="12.0" font-weight="800" fill="#FAF8F2">Council of 12 · Codex</text>
+      <text x="143" y="241" font-size="7.7" font-weight="700" fill="#CFE0FF">space · outside · far · overshoot</text>
+      <text x="307" y="233" font-size="15.5" font-weight="800" fill="#FAF8F2">12</text>
+      <text x="356" y="233" font-size="13.2" font-weight="800" fill="#FAF8F2">3.59</text>
+      <rect x="400" y="221" width="68" height="11" rx="5.5" fill="#FAF8F2" fill-opacity="0.22"/>
+      <rect x="400" y="221" width="30.5" height="11" rx="5.5" fill="#FAF8F2"/>
+      <rect x="489" y="214" width="54" height="26" rx="13" fill="#FAF8F2" stroke="#7FA2E8" stroke-width="1.5"/>
+      <text x="516" y="231" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14245A">100 %</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="223" font-size="10.4" font-weight="700" fill="#FAF8F2" text-decoration="underline">Ecological ceiling ↗</text></a>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="239" font-size="10.4" font-weight="700" fill="#FAF8F2" text-decoration="underline">Planetary boundaries ↗</text></a>
+      <text x="732" y="224" font-size="10.8" font-weight="800" fill="#FAF8F2">R+A · refutation ¬text</text>
+      <text x="732" y="240" font-size="8.5" font-weight="700" fill="#CFE0FF">canon read-only</text>
+      <text x="900" y="224" font-size="10.8" font-weight="800" fill="#FAF8F2">R · verify only</text>
+      <text x="900" y="240" font-size="8.5" font-weight="700" fill="#CFE0FF">mandate only by L7</text>
+    </g>
+    <g id="row-L7">
+      <rect x="48" y="264" width="1014" height="74" fill="#1672BD"/>
+      <text x="69" y="310.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
+      <text x="108" y="295" text-anchor="middle" font-size="17.5" font-weight="800" fill="#FAF8F2">L7</text>
+      <text x="108" y="315" text-anchor="middle" font-size="7.9" font-weight="700" fill="#F0F6FF">Level 7</text>
+      <text x="143" y="307" font-size="12.1" font-weight="800" fill="#FAF8F2">Syntax consensus</text>
+      <text x="307" y="307" font-size="15.5" font-weight="800" fill="#FAF8F2">~200</text>
+      <text x="356" y="307" font-size="13.2" font-weight="800" fill="#FAF8F2">7.64</text>
+      <rect x="400" y="295" width="68" height="11" rx="5.5" fill="#FAF8F2" fill-opacity="0.22"/>
+      <rect x="400" y="295" width="64.9" height="11" rx="5.5" fill="#FAF8F2"/>
+      <rect x="495" y="288" width="42" height="26" rx="13" fill="#FAF8F2" stroke="#6B3F06" stroke-width="1.5"/>
+      <text x="516" y="305" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6B3F06">2/3</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="297" font-size="10.4" font-weight="700" fill="#FAF8F2" text-decoration="underline">Doughnut ↗</text></a>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="313" font-size="10.4" font-weight="700" fill="#FAF8F2" text-decoration="underline">safe &amp; just space ↗</text></a>
+      <text x="732" y="298" font-size="10.8" font-weight="800" fill="#FAF8F2">R+A · 2/3 syntax attest</text>
+      <text x="732" y="314" font-size="8.5" font-weight="700" fill="#F0F6FF">no norm text</text>
+      <text x="900" y="298" font-size="10.8" font-weight="800" fill="#FAF8F2">R+M · elect/recall Council 12</text>
+      <text x="900" y="314" font-size="8.5" font-weight="700" fill="#F0F6FF">~200 national councils</text>
+    </g>
+    <g id="row-L6">
+      <rect x="48" y="338" width="1014" height="74" fill="#169FBE"/>
+      <text x="69" y="384.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
+      <text x="108" y="369" text-anchor="middle" font-size="17.5" font-weight="800" fill="#042B36">L6</text>
+      <text x="108" y="389" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0A3F4C">Step 6</text>
+      <text x="143" y="381" font-size="12.1" font-weight="800" fill="#042B36">National</text>
+      <text x="307" y="381" font-size="15.5" font-weight="800" fill="#042B36">~17</text>
+      <text x="356" y="381" font-size="13.2" font-weight="800" fill="#042B36">4.09</text>
+      <rect x="400" y="369" width="68" height="11" rx="5.5" fill="#042B36" fill-opacity="0.22"/>
+      <rect x="400" y="369" width="34.8" height="11" rx="5.5" fill="#042B36"/>
+      <rect x="495" y="362" width="42" height="26" rx="13" fill="#FAF8F2" stroke="#6B3F06" stroke-width="1.5"/>
+      <text x="516" y="379" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6B3F06">2/3</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="380" font-size="10.8" font-weight="700" fill="#042B36" text-decoration="underline">Social foundation ↗</text></a>
+      <text x="732" y="380" font-size="10.8" font-weight="800" fill="#042B36">R+A · coherence attest</text>
+      <text x="900" y="380" font-size="10.8" font-weight="800" fill="#042B36">R+M · co-chair election</text>
+    </g>
+    <g id="row-L5">
+      <rect x="48" y="412" width="1014" height="74" fill="#1AB5AC"/>
+      <text x="69" y="458.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
+      <text x="108" y="443" text-anchor="middle" font-size="17.5" font-weight="800" fill="#03302E">L5</text>
+      <text x="108" y="463" text-anchor="middle" font-size="7.9" font-weight="700" fill="#084340">Step 5</text>
+      <text x="143" y="455" font-size="12.1" font-weight="800" fill="#03302E">Region</text>
+      <text x="307" y="455" font-size="15.5" font-weight="800" fill="#03302E">~17</text>
+      <text x="356" y="455" font-size="13.2" font-weight="800" fill="#03302E">4.09</text>
+      <rect x="400" y="443" width="68" height="11" rx="5.5" fill="#03302E" fill-opacity="0.22"/>
+      <rect x="400" y="443" width="34.8" height="11" rx="5.5" fill="#03302E"/>
+      <rect x="493" y="436" width="46" height="26" rx="13" fill="#133A26"/>
+      <text x="516" y="453" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FAF8F2">51 %</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="454" font-size="10.8" font-weight="700" fill="#03302E" text-decoration="underline">Shortfall ↗</text></a>
+      <text x="732" y="454" font-size="10.8" font-weight="800" fill="#03302E">R+A · explanation attest</text>
+      <text x="900" y="454" font-size="10.8" font-weight="800" fill="#03302E">R+M · co-chair election</text>
+    </g>
+    <g id="row-L4">
+      <rect x="48" y="486" width="1014" height="74" fill="#27B884"/>
+      <text x="69" y="532.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
+      <text x="108" y="517" text-anchor="middle" font-size="17.5" font-weight="800" fill="#052A1F">L4</text>
+      <text x="108" y="537" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0B3B2D">Step 4</text>
+      <text x="143" y="529" font-size="12.1" font-weight="800" fill="#052A1F">District</text>
+      <text x="307" y="529" font-size="15.5" font-weight="800" fill="#052A1F">~17</text>
+      <text x="356" y="529" font-size="13.2" font-weight="800" fill="#052A1F">4.09</text>
+      <rect x="400" y="517" width="68" height="11" rx="5.5" fill="#052A1F" fill-opacity="0.22"/>
+      <rect x="400" y="517" width="34.8" height="11" rx="5.5" fill="#052A1F"/>
+      <rect x="493" y="510" width="46" height="26" rx="13" fill="#133A26"/>
+      <text x="516" y="527" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FAF8F2">51 %</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="528" font-size="10.8" font-weight="700" fill="#052A1F" text-decoration="underline">Overshoot ↗</text></a>
+      <text x="732" y="528" font-size="10.8" font-weight="800" fill="#052A1F">R+A · understanding attest</text>
+      <text x="900" y="528" font-size="10.8" font-weight="800" fill="#052A1F">R+M · co-chair election</text>
+    </g>
+    <g id="row-L3">
+      <rect x="48" y="560" width="1014" height="74" fill="#47BD68"/>
+      <text x="69" y="606.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
+      <text x="108" y="591" text-anchor="middle" font-size="17.5" font-weight="800" fill="#082B18">L3</text>
+      <text x="108" y="611" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0F3D24">Step 3</text>
+      <text x="143" y="603" font-size="12.1" font-weight="800" fill="#082B18">City / Municipality</text>
+      <text x="307" y="603" font-size="15.5" font-weight="800" fill="#082B18">~17</text>
+      <text x="356" y="603" font-size="13.2" font-weight="800" fill="#082B18">4.09</text>
+      <rect x="400" y="591" width="68" height="11" rx="5.5" fill="#082B18" fill-opacity="0.22"/>
+      <rect x="400" y="591" width="34.8" height="11" rx="5.5" fill="#082B18"/>
+      <rect x="493" y="584" width="46" height="26" rx="13" fill="#133A26"/>
+      <text x="516" y="601" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FAF8F2">51 %</text>
+      <a href="https://doughnuteconomics.org/doughnut" target="_blank" rel="noopener"><text x="560" y="602" font-size="10.8" font-weight="700" fill="#082B18" text-decoration="underline">Planetary boundaries ↗</text></a>
+      <text x="732" y="602" font-size="10.8" font-weight="800" fill="#082B18">R+A · comparison attest</text>
+      <text x="900" y="602" font-size="10.8" font-weight="800" fill="#082B18">R+M · co-chair election</text>
+    </g>
+    <g id="row-L2">
+      <rect x="48" y="634" width="1014" height="74" fill="#7CC25F"/>
+      <text x="69" y="680.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
+      <text x="108" y="665" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0E2E1A">L2</text>
+      <text x="108" y="685" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1C4227">Step 2</text>
+      <text x="143" y="677" font-size="12.1" font-weight="800" fill="#0E2E1A">Quarter / Citizen Office</text>
+      <text x="307" y="677" font-size="15.5" font-weight="800" fill="#0E2E1A">~17</text>
+      <text x="356" y="677" font-size="13.2" font-weight="800" fill="#0E2E1A">4.09</text>
+      <rect x="400" y="665" width="68" height="11" rx="5.5" fill="#0E2E1A" fill-opacity="0.22"/>
+      <rect x="400" y="665" width="34.8" height="11" rx="5.5" fill="#0E2E1A"/>
+      <rect x="493" y="658" width="46" height="26" rx="13" fill="#133A26"/>
+      <text x="516" y="675" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FAF8F2">51 %</text>
+      <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="560" y="676" font-size="10.8" font-weight="700" fill="#0E2E1A" text-decoration="underline">Doughnut Economics ↗</text></a>
+      <text x="732" y="676" font-size="10.8" font-weight="800" fill="#0E2E1A">R+A · wording check</text>
+      <text x="900" y="676" font-size="10.8" font-weight="800" fill="#0E2E1A">R+M · co-chair election</text>
+    </g>
+    <g id="row-L1">
+      <rect x="48" y="708" width="1014" height="74" fill="#F2C14E"/>
+      <text x="69" y="754.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
+      <text x="108" y="739" text-anchor="middle" font-size="17.5" font-weight="800" fill="#2B1A05">L1</text>
+      <text x="108" y="759" text-anchor="middle" font-size="7.9" font-weight="700" fill="#4A2F06">Step 1</text>
+      <text x="143" y="751" font-size="12.1" font-weight="800" fill="#2B1A05">Plenum · Council</text>
+      <text x="307" y="751" font-size="15.5" font-weight="800" fill="#2B1A05">18</text>
+      <text x="356" y="751" font-size="13.2" font-weight="800" fill="#2B1A05">4.17</text>
+      <rect x="400" y="739" width="68" height="11" rx="5.5" fill="#2B1A05" fill-opacity="0.22"/>
+      <rect x="400" y="739" width="35.4" height="11" rx="5.5" fill="#2B1A05"/>
+      <rect x="481" y="732" width="70" height="26" rx="13" fill="#FCEBC8" stroke="#9A5E0C" stroke-width="1.5"/>
+      <text x="516" y="749" text-anchor="middle" font-size="10" font-weight="800" fill="#6B3F06">Handshake</text>
+      <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="560" y="741" font-size="10.4" font-weight="700" fill="#2B1A05" text-decoration="underline">Political voice ↗</text></a>
+      <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="560" y="757" font-size="10.4" font-weight="700" fill="#2B1A05" text-decoration="underline">Social equity ↗</text></a>
+      <text x="732" y="742" font-size="10.8" font-weight="800" fill="#2B1A05">R+W · council commit</text>
+      <text x="732" y="758" font-size="8.5" font-weight="700" fill="#4A2F06">the only binding decision</text>
+      <text x="900" y="742" font-size="10.8" font-weight="800" fill="#2B1A05">R+M · co-chair</text>
+      <text x="900" y="758" font-size="8.5" font-weight="700" fill="#4A2F06">SAS co-sign</text>
+    </g>
+    <g id="row-L0">
+      <rect x="48" y="782" width="1014" height="74" fill="#C9362B"/>
+      <text x="69" y="828.0" text-anchor="middle" font-size="25" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
+      <text x="108" y="813" text-anchor="middle" font-size="17.5" font-weight="800" fill="#FAF8F2">L0</text>
+      <text x="108" y="833" text-anchor="middle" font-size="7.9" font-weight="700" fill="#FFF0EA">Foundation</text>
+      <text x="143" y="817" font-size="12.0" font-weight="800" fill="#FAF8F2">human</text>
+      <text x="143" y="833" font-size="7.7" font-weight="700" fill="#FFF0EA">emoji 👤 · human = true</text>
+      <text x="307" y="825" font-size="15.5" font-weight="800" fill="#FAF8F2">—</text>
+      <text x="356" y="825" font-size="13.2" font-weight="800" fill="#FAF8F2">—</text>
+      <text x="516" y="825" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF0EA">—</text>
+      <a href="https://doughnuteconomics.org/about-doughnut-economics" target="_blank" rel="noopener"><text x="560" y="824" font-size="10.8" font-weight="700" fill="#FAF8F2" text-decoration="underline">Human rights ↗</text></a>
+      <text x="732" y="824" font-size="10.8" font-weight="800" fill="#FAF8F2">R · public norms</text>
+      <text x="900" y="816" font-size="10.8" font-weight="800" fill="#FAF8F2">R+M · identity / relocation</text>
+      <text x="900" y="832" font-size="8.5" font-weight="700" fill="#FFF0EA">SAS-attested</text>
+    </g>
+    <g stroke="#FAF8F2" stroke-width="2">
+      <line x1="48" y1="190" x2="1062" y2="190"/>
+      <line x1="48" y1="264" x2="1062" y2="264"/>
+      <line x1="48" y1="338" x2="1062" y2="338"/>
+      <line x1="48" y1="412" x2="1062" y2="412"/>
+      <line x1="48" y1="486" x2="1062" y2="486"/>
+      <line x1="48" y1="560" x2="1062" y2="560"/>
+      <line x1="48" y1="634" x2="1062" y2="634"/>
+      <line x1="48" y1="708" x2="1062" y2="708"/>
+      <line x1="48" y1="782" x2="1062" y2="782"/>
+      <line x1="48" y1="856" x2="1062" y2="856"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: TRANSFORMER · table rainbow -> 90° arc -> input layer -> Zopf -> log2 n scale/output -->
+    <g id="transformer-panel">
+    <text x="1088" y="132" font-size="15.5" font-weight="800" fill="#133A26">Transformer · Rainbow Braid (Zopf) → log₂ n</text>
+    <text x="1088" y="153" font-size="11.6" font-weight="500" fill="#4E685A">table rainbow → 90° arc → input layer → nine strands braid into log₂ order → output scale in bits</text>
+    <!-- 90-DEGREE RAINBOW ARC: table -> input layer -->
+    <g id="rainbow-arc" stroke="#FAF8F2" stroke-width="1">
+      <path d="M 1062.00,435.00 A 126.00,126.00 0 0 1 1188.00,309.00 L 1188.00,319.44 A 115.56,115.56 0 0 0 1072.44,435.00 Z" fill="#C9362B"/>
+      <path d="M 1072.44,435.00 A 115.56,115.56 0 0 1 1188.00,319.44 L 1188.00,329.89 A 105.11,105.11 0 0 0 1082.89,435.00 Z" fill="#F2C14E"/>
+      <path d="M 1082.89,435.00 A 105.11,105.11 0 0 1 1188.00,329.89 L 1188.00,340.33 A 94.67,94.67 0 0 0 1093.33,435.00 Z" fill="#7CC25F"/>
+      <path d="M 1093.33,435.00 A 94.67,94.67 0 0 1 1188.00,340.33 L 1188.00,350.78 A 84.22,84.22 0 0 0 1103.78,435.00 Z" fill="#47BD68"/>
+      <path d="M 1103.78,435.00 A 84.22,84.22 0 0 1 1188.00,350.78 L 1188.00,361.22 A 73.78,73.78 0 0 0 1114.22,435.00 Z" fill="#27B884"/>
+      <path d="M 1114.22,435.00 A 73.78,73.78 0 0 1 1188.00,361.22 L 1188.00,371.67 A 63.33,63.33 0 0 0 1124.67,435.00 Z" fill="#1AB5AC"/>
+      <path d="M 1124.67,435.00 A 63.33,63.33 0 0 1 1188.00,371.67 L 1188.00,382.11 A 52.89,52.89 0 0 0 1135.11,435.00 Z" fill="#169FBE"/>
+      <path d="M 1135.11,435.00 A 52.89,52.89 0 0 1 1188.00,382.11 L 1188.00,392.56 A 42.44,42.44 0 0 0 1145.56,435.00 Z" fill="#1672BD"/>
+      <path d="M 1145.56,435.00 A 42.44,42.44 0 0 1 1188.00,392.56 L 1188.00,403.00 A 32.00,32.00 0 0 0 1156.00,435.00 Z" fill="#14245A"/>
+    </g>
+    <text x="1202" y="296" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4E685A">90°</text>
+    <path d="M 1184,301 Q 1206,306 1222,322" fill="none" stroke="#7A8A7C" stroke-width="1.4" stroke-linecap="round" marker-end="url(#arcArrow)"/>
+    <!-- INPUT LAYER: rainbow ribbon (L0 -> L8 left to right) fed by the 90-degree arc -->
+    <text x="1188" y="198" font-size="10.6" font-weight="800" fill="#4E685A" letter-spacing="0.4">INPUT · rainbow layer (L0 → L8) · hue = level · n = council size</text>
+    <text x="1188" y="216" font-size="10.1" font-weight="500" fill="#4E685A">the table rainbow bends 90° into this input row; nine strands leave it below</text>
+    <g id="input-rainbow">
+      <rect x="1188" y="309" width="72" height="94" rx="8" fill="#C9362B" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1224.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
+      <text x="1224.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#FAF8F2">L0</text>
+      <text x="1224.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FFF0EA">human</text>
+      <text x="1224.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#FAF8F2">n —</text>
+      <rect x="1264" y="309" width="72" height="94" rx="8" fill="#F2C14E" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1300.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
+      <text x="1300.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#2B1A05">L1</text>
+      <text x="1300.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#4A2F06">Plenum</text>
+      <text x="1300.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#2B1A05">n 18</text>
+      <rect x="1340" y="309" width="72" height="94" rx="8" fill="#7CC25F" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1376.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
+      <text x="1376.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#0E2E1A">L2</text>
+      <text x="1376.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1C4227">Quarter</text>
+      <text x="1376.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#0E2E1A">n ~17</text>
+      <rect x="1416" y="309" width="72" height="94" rx="8" fill="#47BD68" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1452.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
+      <text x="1452.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#082B18">L3</text>
+      <text x="1452.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F3D24">City</text>
+      <text x="1452.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#082B18">n ~17</text>
+      <rect x="1492" y="309" width="72" height="94" rx="8" fill="#27B884" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1528.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
+      <text x="1528.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#052A1F">L4</text>
+      <text x="1528.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0B3B2D">District</text>
+      <text x="1528.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#052A1F">n ~17</text>
+      <rect x="1568" y="309" width="72" height="94" rx="8" fill="#1AB5AC" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1604.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
+      <text x="1604.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#03302E">L5</text>
+      <text x="1604.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#084340">Region</text>
+      <text x="1604.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#03302E">n ~17</text>
+      <rect x="1644" y="309" width="72" height="94" rx="8" fill="#169FBE" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1680.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
+      <text x="1680.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#042B36">L6</text>
+      <text x="1680.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0A3F4C">National</text>
+      <text x="1680.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#042B36">n ~17</text>
+      <rect x="1720" y="309" width="72" height="94" rx="8" fill="#1672BD" stroke="#FAF8F2" stroke-width="2.2"/>
+      <text x="1756.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
+      <text x="1756.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#FAF8F2">L7</text>
+      <text x="1756.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F0F6FF">Syntax</text>
+      <text x="1756.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#FAF8F2">n ~200</text>
+      <rect x="1796" y="309" width="72" height="94" rx="8" fill="url(#spaceGrad)" stroke="#FAF8F2" stroke-width="2.2"/>
+      <circle cx="1808" cy="324" r="0.8" fill="#FAF8F2" opacity="0.8"/>
+      <circle cx="1856" cy="327" r="0.7" fill="#FAF8F2" opacity="0.8"/>
+      <circle cx="1857" cy="375" r="0.8" fill="#FAF8F2" opacity="0.8"/>
+      <circle cx="1807" cy="379" r="0.6" fill="#FAF8F2" opacity="0.8"/>
+      <text x="1832.0" y="334.8" text-anchor="middle" font-size="19" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
+      <text x="1832.0" y="363" text-anchor="middle" font-size="14.2" font-weight="800" fill="#FAF8F2">L8</text>
+      <text x="1832.0" y="376" text-anchor="middle" font-size="7.6" font-weight="700" fill="#CFE0FF">Council 12</text>
+      <text x="1832.0" y="393" text-anchor="middle" font-size="9.0" font-weight="800" fill="#FAF8F2">n 12</text>
+    </g>
+    <!-- TRANSFORMER: rainbow braid (Zopf) from input tile bottoms to log2 positions -->
+    <g id="braid" fill="none" stroke-width="4" stroke-linecap="round" opacity="0.84">
+      <path d="M 1224.0,403 C 1224.0,520 1188.0,580 1188.0,702" stroke="#C9362B"/>
+      <path d="M 1300.0,403 C 1300.0,520 1542.4,580 1542.4,702" stroke="#D99A2B"/>
+      <path d="M 1376.0,403 C 1376.0,520 1535.4,580 1535.4,702" stroke="#6BB34F"/>
+      <path d="M 1452.0,403 C 1452.0,520 1535.4,580 1535.4,702" stroke="#47BD68"/>
+      <path d="M 1528.0,403 C 1528.0,520 1535.4,580 1535.4,702" stroke="#27B884"/>
+      <path d="M 1604.0,403 C 1604.0,520 1535.4,580 1535.4,702" stroke="#1AB5AC"/>
+      <path d="M 1680.0,403 C 1680.0,520 1535.4,580 1535.4,702" stroke="#169FBE"/>
+      <path d="M 1756.0,403 C 1756.0,520 1837.7,580 1837.7,702" stroke="#1672BD"/>
+      <path d="M 1832.0,403 C 1832.0,520 1492.7,580 1492.7,702" stroke="#22377F"/>
+    </g>
+    <rect x="1377" y="416" width="310" height="32" rx="16" fill="#FAF8F2" stroke="#133A26" stroke-width="1.4"/>
+    <text x="1532" y="437" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133A26" letter-spacing="0.2">TRANSFORMER · Zopf (braid) · colour = level · x = log₂ n</text>
+    <!-- OUTPUT: log2 n scale, same colours re-sorted by bits -->
+    <text x="1188" y="626" font-size="11.8" font-weight="800" fill="#133A26" letter-spacing="0.2" paint-order="stroke" stroke="#FAF8F2" stroke-width="4" stroke-linejoin="round">OUTPUT · log₂ n scale in bits · 0 = base → 8 = limit</text>
+    <line x1="1188" y1="706" x2="1868" y2="706" stroke="#9FB39F" stroke-width="1.8"/>
+    <g stroke="#9FB39F" stroke-width="1.2">
+      <line x1="1188.0" y1="700" x2="1188.0" y2="712"/>
+      <line x1="1273.0" y1="700" x2="1273.0" y2="712"/>
+      <line x1="1358.0" y1="700" x2="1358.0" y2="712"/>
+      <line x1="1443.0" y1="700" x2="1443.0" y2="712"/>
+      <line x1="1528.0" y1="700" x2="1528.0" y2="712"/>
+      <line x1="1613.0" y1="700" x2="1613.0" y2="712"/>
+      <line x1="1698.0" y1="700" x2="1698.0" y2="712"/>
+      <line x1="1783.0" y1="700" x2="1783.0" y2="712"/>
+      <line x1="1868.0" y1="700" x2="1868.0" y2="712"/>
+    </g>
+    <g font-size="11.5" fill="#7A8A7C" text-anchor="middle">
+      <text x="1188.0" y="731">0</text>
+      <text x="1273.0" y="731">1</text>
+      <text x="1358.0" y="731">2</text>
+      <text x="1443.0" y="731">3</text>
+      <text x="1528.0" y="731">4</text>
+      <text x="1613.0" y="731">5</text>
+      <text x="1698.0" y="731">6</text>
+      <text x="1783.0" y="731">7</text>
+      <text x="1868.0" y="731">8</text>
+    </g>
+    <line x1="1426.6" y1="712" x2="1426.6" y2="742" stroke="#B0AA9A" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <text x="1426.6" y="757" text-anchor="middle" font-size="9.8" font-style="italic" font-weight="600" fill="#7A8A7C">7 continents · grouping only</text>
+    <!-- L0: no council size, hollow red diamond at origin -->
+    <rect x="1181.0" y="699" width="14" height="14" transform="rotate(45 1188 706)" fill="#FAF8F2" stroke="#C9362B" stroke-width="3"/>
+    <!-- L8 12 -> 3.59 bits: midnight-blue space marker -->
+    <circle cx="1492.7" cy="706" r="8" fill="#14245A" stroke="#FAF8F2" stroke-width="2"/>
+    <circle cx="1492.7" cy="706" r="2.2" fill="#FAF8F2" opacity="0.85"/>
+    <!-- L1 18 -> 4.17 bits: yellow backdrop behind cluster -->
+    <circle cx="1542.4" cy="706" r="9" fill="#F2C14E" stroke="#FAF8F2" stroke-width="2"/>
+    <!-- L2–L6 ~17 -> 4.09 bits: five-colour bead cluster -->
+    <circle cx="1535.4" cy="694" r="3.8" fill="#169FBE" stroke="#FAF8F2" stroke-width="1.1"/>
+    <circle cx="1535.4" cy="700" r="3.8" fill="#1AB5AC" stroke="#FAF8F2" stroke-width="1.1"/>
+    <circle cx="1535.4" cy="706" r="3.8" fill="#27B884" stroke="#FAF8F2" stroke-width="1.1"/>
+    <circle cx="1535.4" cy="712" r="3.8" fill="#47BD68" stroke="#FAF8F2" stroke-width="1.1"/>
+    <circle cx="1535.4" cy="718" r="3.8" fill="#7CC25F" stroke="#FAF8F2" stroke-width="1.1"/>
+    <!-- L7 ~200 -> 7.64 bits -->
+    <circle cx="1837.7" cy="706" r="8" fill="#1672BD" stroke="#FAF8F2" stroke-width="2"/>
+    <rect x="1451.4" y="640" width="168" height="20" rx="10" fill="#FAF8F2" stroke="#A9C99B" stroke-width="1.1"/>
+    <g paint-order="stroke" stroke="#FAF8F2" stroke-width="3.4" stroke-linejoin="round">
+      <text x="1200" y="680" font-size="11.6" font-weight="800" fill="#A62B22">L0 · base · no n</text>
+      <text x="1486.7" y="680" text-anchor="end" font-size="11.6" font-weight="800" fill="#14245A">L8 · 12 → 3.59 · space</text>
+      <text x="1535.4" y="654" text-anchor="middle" font-size="11.0" font-weight="800" fill="#2E6B1F">L2–L6 · ~17 → 4.09 bits</text>
+      <text x="1550.4" y="680" font-size="11.6" font-weight="800" fill="#8A6A16">L1 · 18 → 4.17 bits</text>
+      <text x="1862" y="680" text-anchor="end" font-size="11.6" font-weight="800" fill="#1672BD">L7 · ~200 → 7.64 · 2/3</text>
+    </g>
+    <text x="1188" y="784" font-size="11.2" font-weight="600" fill="#4E685A">Position on scale = log₂ n:  L0 — · L8 3.59 · L2–L6 4.09 · L1 4.17 · L7 7.64 bits</text>
+    <rect x="1088" y="800" width="780" height="56" rx="10" fill="#FFFFFF" stroke="#DDE5D8" stroke-width="1.2"/>
+    <text x="1104" y="822" font-size="10.3" font-weight="700" fill="#133A26">Reading: hue = level (L0 red → L8 midnight blue) · the braid (Zopf) sorts the colours by log₂ n (bits) on the scale</text>
+    <text x="1104" y="840" font-size="10.0" font-weight="500" fill="#4E685A">L0 has no n (diamond at 0) · L8 12 → 3.59 · L2–L6 ~17 → 4.09 (cluster) · L1 18 → 4.17 · L7 ~200 → 7.64 · n = council size</text>
+  </g>
+
+  <!-- DEAL LOGO (top right) -->
+  <a href="https://doughnuteconomics.org/" target="_blank" rel="noopener">
+    <g transform="translate(1780,14) scale(0.42)" fill="#1F1F1F">
+      <path d="M 39.22,4.002 A 35.215,35.215 0 1 1 4.002,39.217 35.257,35.257 0 0 1 39.22,4.002 m 0,52.4 a 17.188,17.188 0 1 0 -17.19,-17.19 17.208,17.208 0 0 0 17.19,17.19 m 0,-56.407 A 39.219,39.219 0 1 0 78.44,39.212 39.219,39.219 0 0 0 39.22,0 Z m 0,52.4 A 13.186,13.186 0 1 1 52.405,39.207 13.185,13.185 0 0 1 39.22,52.405 Z"/>
+      <path d="m 84.099493,19.152132 h 15.35093 c 11.885297,0 18.765447,7.295578 18.765447,18.869866 0,11.574288 -7.03788,18.818768 -18.916517,18.818768 H 84.106158 V 19.152132 Z m 15.65306,28.562497 c 5.764927,0 8.568527,-4.694138 8.568527,-9.737062 0,-5.042924 -2.75029,-9.690412 -8.568527,-9.690412 h -6.120379 v 19.427474 z"/>
+      <path d="m 123.14336,19.154352 h 27.22957 v 8.824006 h -17.64357 v 5.553881 h 16.3173 v 8.77069 h -16.3173 v 5.711612 h 17.6058 v 8.824006 h -27.1918 z"/>
+      <path d="m 179.37094,49.953954 h -11.98305 l -2.24599,6.886812 h -9.84148 l 13.77363,-37.688634 h 8.87065 l 13.41374,37.688634 h -9.79038 z m -5.86268,-19.427474 -3.72332,11.167742 h 7.29558 z"/>
+      <path d="m 196.28593,19.155463 h 9.586 v 28.606931 h 18.30559 v 9.075042 h -27.89159 z"/>
+    </g>
+    <text x="1878" y="66" text-anchor="end" font-size="8.5" font-weight="600" fill="#6F8578">Doughnut Economics Action Lab · doughnuteconomics.org</text>
+  </a>
+
+  <!-- FOOTER NOTES -->
+  <line x1="48" y1="886" x2="1872" y2="886" stroke="#DDE5D8" stroke-width="1"/>
+  <text x="48" y="908" font-size="10.8" font-weight="600" fill="#4E685A">Reading: L8 top = space · outside · far · overshoot (midnight blue) → L0 bottom = human 👤 · n = council size · log₂ n = bits on the scale · underlined terms link to Doughnut Economics</text>
+  <text x="48" y="930" font-size="10.8" font-weight="600" fill="#4E685A">Close but distinct: L2–L6 ~17 → 4.09 bits · L1 18 → 4.17 bits · L8 12 → 3.59 bits · L7 ~200 → 7.64 bits · quorum: L1 handshake · L2–L5 51 % · L6–L7 2/3 · L8 100 %</text>
+  <text x="48" y="952" font-size="10.6" font-weight="600" fill="#4E685A">Commit classes: R read/verify · A append-only attest/refutation · M mandate/membership (SAS) · W binding norm commit (L1 only) · /norms = R+A check/refuse (executive, no address) · /wot = R only</text>
+  <text x="48" y="974" font-size="10.6" font-weight="600" fill="#4E685A">7 domains: Housing · Health · Education · Production · Transportation · Justice · Planetary stewardship · links only: doughnuteconomics.org/doughnut · /about-doughnut-economics · /</text>
+  <text x="48" y="996" font-size="10.6" font-weight="600" fill="#4E685A">Icons (standard emoji, one per level): L0 👤 human · L1 🏠 Plenum/Council · L2 🏘️ Quarter · L3 🏙️ City · L4 🏢 District · L5 🗺️ Region · L6 🏛️ National · L7 🌃 Syntax consensus · L8 🌌 space</text>
+  <text x="48" y="1018" font-size="10.6" font-weight="600" fill="#4E685A">Rainbow = level: L0 red #C9362B → L8 midnight blue #14245A · hue fixed across table, 90° arc, input layer, braid and scale · bar length ∝ log₂ n</text>
+  <text x="48" y="1044" font-size="10.2" font-weight="500" fill="#7A8A7C">Merged simplified sketch · Doughnut Economics (Kate Raworth) &amp; DEAL · canon: docs/CONCEPT.md</text>
+</svg>

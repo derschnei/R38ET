@@ -4,7 +4,7 @@ TOP,BH,GAP=196,96,8
 STEP=BH+GAP
 R=[("L8","ceiling · council of 12","refutes","may not defer","100 %","year","rights · boundaries · text","veto"),
 ("L7","syntax consensus","questions","may not refute","2/3","quarter","form · culture · language","not admissible"),
-("L6","national","coheres","may not question","51 %","month","framework laws · infrastructure","form fails"),
+("L6","national","coheres","may not question","2/3","month","framework laws · infrastructure","form fails"),
 ("L5","region","explains","may not cohere","51 %","month","planning · hospitals · higher ed","formulation fails"),
 ("L4","district","understands","may not explain","51 %","month","district admin · schools","interpretation fails"),
 ("L3","city · municipality","compares","may not understand","51 %","month","local ordinances","readings diverge"),
