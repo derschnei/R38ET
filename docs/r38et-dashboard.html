@@ -485,9 +485,10 @@ mainnav.innerHTML = Object.values(TABS).map(t => `
 
 const rail = document.getElementById("rail");
 rail.innerHTML = `<div class="rail-title">Levels <span>L0–L8</span></div>` + LEVELS.slice().reverse().map(l => `
-  <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv}">
+  <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv} ${esc(l.board)}">
     <span class="sw" style="background:${l.tint}"></span>
     <span class="lvnum">${l.lv}</span>
+    <span><span class="lvname">${esc(l.board)}</span><span class="lvsub">${esc(l.sub)}</span></span>
   </button>`).join("");
 
 const viewport = document.getElementById("viewport");
@@ -683,8 +684,6 @@ function render() {
         <div class="v-chip" style="background:${l.chip}">${l.lv}</div>
         <div>
           <span class="kicker">${esc(tab.name)} · ${esc(tagObj ? tagObj.label : state.tag)}</span>
-          <h2>${esc(l.board)} <span style="color:var(--faint);font-weight:700">· ${l.lv}</span></h2>
-          <p>${esc(l.sub)} — ${esc(l.duty)}</p>
         </div>
       </div>
       <dl class="v-facts">
