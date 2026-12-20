@@ -84,12 +84,6 @@
   .lvl .lvname { font-size: 11.5px; font-weight: 800; line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lvl .lvsub { font-size: 9px; color: var(--faint); display: block; line-height: 1.1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lvl[aria-current="true"] { background: #F7F5EE; border-color: var(--row-chip, var(--ink)); box-shadow: inset 4px 0 0 var(--row-chip, var(--ink)); }
-  .matrix { border-collapse: collapse; width: 100%; }
-  .matrix th, .matrix td { border: 1px solid #E1DCCD; padding: 5px 8px; text-align: left; font-size: 11px; }
-  .matrix th { background: var(--ink); color: #F0F6F1; font-weight: 800; }
-  .matrix-cell { appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit; text-align: left; padding: 0; }
-  .matrix-cell:hover { background: #FAFBF8; }
-  .matrix-cell.active { background: #F7F5EE; box-shadow: inset 0 0 0 2px var(--orange); }
 
   /* ---------- viewport ---------- */
   .viewport {
@@ -490,15 +484,12 @@ mainnav.innerHTML = Object.values(TABS).map(t => `
   </button>`).join("");
 
 const rail = document.getElementById("rail");
-rail.innerHTML = `
-  <table class="matrix">
-    <thead>
-      <tr><th></th>${Object.values(TABS).map(t => `<th>${esc(t.name)}</th>`).join("")}</tr>
-    </thead>
-    <tbody>
-      ${LEVELS.map(l => `<tr data-lv="${l.lv}">${Object.values(TABS).map(t => `<td><button class="matrix-cell" data-lv="${l.lv}" data-tab="${t.name}">${esc(l.lv)} · ${esc(t.name)}</button></td>`).join("")}</tr>`).join("")}
-    </tbody>
-  </table>`;
+rail.innerHTML = `<div class="rail-title">Levels <span>L0–L8</span></div>` + LEVELS.slice().reverse().map(l => `
+  <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv} ${esc(l.board)}">
+    <span class="sw" style="background:${l.tint}"></span>
+    <span class="lvnum">${l.lv}</span>
+    <span><span class="lvname">${esc(l.board)}</span><span class="lvsub">${esc(l.sub)}</span></span>
+  </button>`).join("");
 
 const viewport = document.getElementById("viewport");
 
@@ -672,10 +663,11 @@ function render() {
 
   // tabs
   mainnav.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
-  // matrix cells
-  rail.querySelectorAll(".matrix-cell").forEach(b => {
-    const on = b.dataset.lv === state.lv && b.dataset.tab === state.tab;
-    b.classList.toggle("active", on);
+  // level rail
+  rail.querySelectorAll(".lvl").forEach(b => {
+    const on = b.dataset.lv === state.lv;
+    b.setAttribute("aria-current", String(on));
+    b.style.setProperty("--row-chip", byLv[b.dataset.lv].chip);
   });
 
   const tagObj = TAGS[state.tab].find(t => t.id === state.tag);
@@ -719,8 +711,8 @@ mainnav.addEventListener("click", e => {
   setState({ tab: b.dataset.tab, tag: TAGS[b.dataset.tab][0].id });
 });
 rail.addEventListener("click", e => {
-  const b = e.target.closest("button.matrix-cell");
-  if (b) setState({ lv: b.dataset.lv, tab: b.dataset.tab, tag: TAGS[b.dataset.tab][0].id });
+  const b = e.target.closest(".lvl[data-lv]");
+  if (b) setState({ lv: b.dataset.lv });
 });
 viewport.addEventListener("click", e => {
   const band = e.target.closest("[data-band]");
