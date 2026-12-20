@@ -4,7 +4,7 @@ Mermaid-Quelle für `CONCEPT.md`. GitHub rendert den Block direkt.
 
 ```mermaid
 flowchart TD
-    H["L0 · human — means, cannot fully say"]
+    H["L0 · human [alice, bob, charlie]"]
     P["L1 · plenum of 18 — believes, may not check"]
     D["Decision — council commit, the only signature"]
     R["refused"]
