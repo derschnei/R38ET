@@ -16,7 +16,6 @@ import hashlib
 import hmac
 import json
 import logging
-import os
 import secrets
 import subprocess
 import sys
@@ -48,7 +47,7 @@ class SpatialTileValidator:
 
 def derive_rrc_channel(board_tile: int) -> str:
     """Derive deterministic Reticulum Relay Chat (RRC) broadcast channel for a board.
-    
+
     Zero-Directory Discovery: Nodes join automatically from BoardTile without central server.
     """
     if not SpatialTileValidator.validate_board_tile(board_tile):
@@ -113,7 +112,7 @@ class SASHandshake:
     @staticmethod
     def make_nonce_commitment(nonce: str, pub_key_hex: str) -> str:
         """Create cryptographic commitment for a nonce + public key."""
-        payload = f"{nonce}:{pub_key_hex.lower()}".encode("utf-8")
+        payload = f"{nonce}:{pub_key_hex.lower()}".encode()
         return hashlib.sha256(payload).hexdigest()
 
     @staticmethod
@@ -127,7 +126,7 @@ class SASHandshake:
         """Create a salted commitment for a SAS code."""
         if not secret_salt:
             secret_salt = secrets.token_hex(16)
-        payload = f"{sas_code}:{secret_salt}".encode("utf-8")
+        payload = f"{sas_code}:{secret_salt}".encode()
         commitment = hashlib.sha256(payload).hexdigest()
         return commitment, secret_salt
 
@@ -147,7 +146,7 @@ class SASHandshake:
         """Derive a mutual 6-digit SAS code symmetrically from both participants' keys and nonces."""
         first_key, second_key = sorted([pub_key_a.lower(), pub_key_b.lower()])
         first_nonce, second_nonce = sorted([nonce_a, nonce_b])
-        combined = f"{first_key}:{second_key}:{first_nonce}:{second_nonce}".encode("utf-8")
+        combined = f"{first_key}:{second_key}:{first_nonce}:{second_nonce}".encode()
         digest = hashlib.sha256(combined).digest()
         num = int.from_bytes(digest[:4], byteorder="big") % 1_000_000
         return f"{num:06d}"
@@ -217,7 +216,7 @@ class WoTManager:
                     "message": "Attestor has already attested for this subject."
                 }
 
-        sas_hash = hashlib.sha256(f"{sas_code}:{sas_salt}".encode("utf-8")).hexdigest()
+        sas_hash = hashlib.sha256(f"{sas_code}:{sas_salt}".encode()).hexdigest()
         entry: dict = {
             "attestor_hash": attestor_hash,
             "subject_hash": subject_hash,
