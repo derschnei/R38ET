@@ -1,460 +1,268 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>R38ET · Quarter-Arc Rainbow Table → Zopf → log₂ n · merged dashboard SVG</title>
-<desc>Merged static 1920×1080 sketch. Left: quarter-arc table of nine levels L8 top → L0 bottom with emoji, n, log₂ n bits, quorum, Doughnut terms, /norms and /wot commit classes. Right: quarter-arc fan of nine rings and six step columns with emoji layer disks and Doughnut capsules (3 Yellow social foundation, 4 Green safe and just space, 5 Blue learning limits, 6 Indigo initiative, 7 Violet verification; bounds 4 → 3 and 4 → 5); below: nine input tiles braid (Zopf) into the log₂ n scale from 0 to 8 bits. Bottom: Who decides flow from L0 human through L1 council decision and L2–L7 checks to L8 ceiling, refused branch and seven executive committees.</desc>
+<title>R38ET · Norm ladder between commons, doughnut and Stufenbau</title>
+<desc>Overview diagram connecting four concepts. Left: table of nine levels L8 top to L0 bottom with icon, board, architectural aspect and Ostrom design-principle reference; Kelsen Stufenbau as vertical axis, Ostrom P8 as bracket, P5 marked open. Centre: the nine row bands morph into a 45-degree Doughnut Economics sector with five bands: personal shortfall protection (L0, the hole), social foundation (L0 to L1, earth crust), safe and just space for humanity (L2 to L7, biosphere), ecological ceiling (L8, biosphere to atmosphere) and overshoot space. Top right: a separate 45-degree arc carries the nine large level icons L0 to L8, each haloed in its Doughnut band colour.</desc>
 <defs>
+  <radialGradient id="shortfallGrad" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#FFFDF7"/>
+    <stop offset="0.55" stop-color="#FBE7C2"/>
+    <stop offset="1" stop-color="#EFA88B"/>
+  </radialGradient>
   <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#060B20"/><stop offset="0.55" stop-color="#0C163C"/><stop offset="1" stop-color="#1A2C68"/>
   </linearGradient>
-  <radialGradient id="emojiDisk" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.78" stop-color="#FAF8F2"/><stop offset="1" stop-color="#FAF8F2" stop-opacity="0.92"/>
+  <radialGradient id="safeGrad" gradientUnits="userSpaceOnUse" cx="980" cy="850" r="580">
+    <stop offset="0.24" stop-color="#A8D98A"/>
+    <stop offset="0.62" stop-color="#7CC25F"/>
+    <stop offset="1" stop-color="#5FAE48"/>
   </radialGradient>
-  <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#133A26"/></marker>
-  <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4D8C36"/></marker>
-  <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9822B"/></marker>
-  <clipPath id="arcClip"><rect x="1180" y="150" width="340" height="372"/></clipPath>
+  <radialGradient id="overshootGrad" gradientUnits="userSpaceOnUse" cx="980" cy="850" r="690">
+    <stop offset="0.90" stop-color="#F2B8A2" stop-opacity="0.0"/>
+    <stop offset="0.92" stop-color="#F2B8A2" stop-opacity="0.85"/>
+    <stop offset="0.97" stop-color="#F7D8CB" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#FAF8F2" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rib0" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#14245A"/><stop offset="1" stop-color="#0D4F2B"/>
+  </linearGradient>
+  <linearGradient id="rib1" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#1672BD"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib2" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#7B3FA0"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib3" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#4A44A5"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib4" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#2C7FD6"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib5" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#4FAE55"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib6" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#F2C14E"/><stop offset="1" stop-color="#6CB54E"/>
+  </linearGradient>
+  <linearGradient id="rib7" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#E8822A"/><stop offset="1" stop-color="#0F6A38"/>
+  </linearGradient>
+  <linearGradient id="rib8" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="980" y2="0">
+    <stop offset="0" stop-color="#C9362B"/><stop offset="1" stop-color="#EFA88B"/>
+  </linearGradient>
 </defs>
 <rect width="1920" height="1080" fill="#FAF8F2"/>
 <g id="header">
-<text x="48.0" y="52.0" font-size="30" font-weight="800" fill="#133A26" letter-spacing="-0.5">R38ET · Quarter-Arc Rainbow Table → Zopf → log₂ n</text>
-<text x="48.0" y="79.0" font-size="12.6" font-weight="500" fill="#4E685A" >Merged sketch · Quarter-arc table (L8 top → L0 bottom) · Doughnut terms · /norms &amp; /wot · emoji layers · Doughnut capsules · 90° arc → Zopf (braid) → log₂ n scale · Who decides</text>
+<text x="48.0" y="52.0" font-size="30" font-weight="800" fill="#133A26" letter-spacing="-0.5">R38ET · Norm ladder between commons, doughnut and Stufenbau</text>
+<text x="48.0" y="79.0" font-size="12.6" font-weight="500" fill="#4E685A" >Nine levels from L8 to L0 · Ostrom’s design principles · Raworth’s doughnut bands · Kelsen’s hierarchy of norms · R38ET architecture</text>
 <a href="https://doughnuteconomics.org/" target="_blank" rel="noopener">
-<g transform="translate(1784,8) scale(0.42)" fill="#1F1F1F">
+<g transform="translate(1784,12) scale(0.40)" fill="#1F1F1F">
 <path d="M 39.22,4.002 A 35.215,35.215 0 1 1 4.002,39.217 35.255,35.255 0 0 1 39.22,4.002 m 0,52.4 a 17.188,17.188 0 1 0 -17.19,-17.19 17.208,17.208 0 0 0 17.19,17.19 m 0,-56.407 A 39.219,39.219 0 1 0 78.44,39.212 39.219,39.219 0 0 0 39.22,0 Z m 0,52.4 A 13.186,13.186 0 1 1 52.405,39.207 13.185,13.185 0 0 1 39.22,52.405 Z"/>
-<path d="m 84.099493,19.152132 h 15.35093 c 11.885297,0 18.765447,7.295578 18.765447,18.869866 0,11.574288 -7.03788,18.818768 -18.916517,18.818768 H 84.106158 V 19.152132 Z m 15.65306,28.562497 c 5.764927,0 8.568527,-4.694138 8.568527,-9.737062 0,-5.042924 -2.75029,-9.690412 -8.568527,-9.690412 h -6.120379 v 19.427474 z"/>
+<path d="m 84.099493,19.152132 h 15.35093 c 11.885297,0 18.765447,7.295578 18.865447,18.869866 0,11.574288 -7.03788,18.818768 -18.916517,18.818768 H 84.106158 V 19.152132 Z m 15.65306,28.562497 c 5.764927,0 8.568527,-4.694138 8.568527,-9.737062 0,-5.042924 -2.75029,-9.690412 -8.568527,-9.690412 h -6.120379 v 19.427474 z"/>
 <path d="m 123.14336,19.154352 h 27.22957 v 8.824006 h -17.64357 v 5.553881 h 16.3173 v 8.77069 h -16.3173 v 5.711612 h 17.6058 v 8.824006 h -27.1918 z"/>
 <path d="m 179.37094,49.953954 h -11.98305 l -2.24599,6.886812 h -9.84148 l 13.77363,-37.688634 h 8.87065 l 13.41374,37.688634 h -9.79038 z m -5.86268,-19.427474 -3.72332,11.167742 h 7.29558 z"/>
 <path d="m 196.28593,19.155463 h 9.586 v 28.606931 h 18.30559 v 9.075042 h -27.89159 z"/>
 </g>
-<text x="1878.0" y="58.0" font-size="8.5" font-weight="600" fill="#6F8578" text-anchor="end" >Doughnut Economics Action Lab · doughnuteconomics.org</text>
 </a>
 </g>
-<g id="table-panel">
-<rect x="40" y="100" width="1060" height="752" rx="18" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
-<text x="60.0" y="130.0" font-size="14" font-weight="800" fill="#133A26" >TABLE · quarter-arc rows × 6 steps · L8 top → L0 bottom</text>
-<text x="60.0" y="149.0" font-size="9.2" font-weight="600" fill="#4E685A" >n = council size · log₂ n in bits (0–8) · quorum · Doughnut terms ↗ · /norms &amp; /wot commit classes (R read/verify · A append-only attest · M mandate · W binding commit)</text>
-<rect x="56" y="162" width="1028" height="27" rx="6" fill="#133A26"/>
-<text x="68.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" >LEVEL · UNIT · DUTY</text>
-<text x="476.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >n · log₂ n</text>
-<text x="566.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >QUORUM</text>
-<text x="616.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" >DOUGHNUT TERMS ↗</text>
-<text x="778.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" >/NORMS</text>
-<text x="908.0" y="180.0" font-size="9.4" font-weight="800" fill="#FAF8F2" >/WOT</text>
-<g>
-<rect x="56" y="195" width="1028" height="66" rx="8" fill="url(#spaceGrad)"/>
-<circle cx="316" cy="207" r="0.9" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="476" cy="243" r="0.7" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="696" cy="209" r="0.8" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="886" cy="245" r="0.9" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="1036" cy="213" r="0.7" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="1066" cy="241" r="0.8" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="206" cy="247" r="0.6" fill="#FAF8F2" opacity="0.6"/>
-<circle cx="576" cy="205" r="0.6" fill="#FAF8F2" opacity="0.6"/>
-<text x="84" y="236.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
-<text x="106.0" y="225.0" font-size="14" font-weight="800" fill="#FAF8F2" >L8</text>
-<text x="106.0" y="239.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Level 8</text>
-<text x="144.0" y="226.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >Council of 12 · Codex</text>
-<text x="144.0" y="240.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >bindingness · refute ¬text</text>
-<text x="476.0" y="225.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >12</text>
-<text x="476.0" y="240.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n 3.59</text>
-<rect x="537.0" y="218.0" width="58" height="20" rx="10" fill="#FAF8F2" stroke="#7FA2E8" stroke-width="1.2"/>
-<text x="566.0" y="231.5" font-size="9.0" font-weight="800" fill="#14245A" text-anchor="middle" >100 %</text>
-<text x="616.0" y="224.5" font-size="8.8" font-weight="700" fill="#FAF8F2" >Ecological ceiling ↗</text>
-<text x="616.0" y="237.5" font-size="8.8" font-weight="700" fill="#FAF8F2" >Planetary boundaries ↗</text>
-<text x="778.0" y="224.5" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+A · refutation ¬text</text>
-<text x="778.0" y="237.5" font-size="7.5" font-weight="700" fill="#D7E3F6" >canon read-only</text>
-<text x="908.0" y="224.5" font-size="8.8" font-weight="800" fill="#FAF8F2" >R · verify only</text>
-<text x="908.0" y="237.5" font-size="7.5" font-weight="700" fill="#D7E3F6" >mandate only by L7</text>
+<g id="table-card">
+<rect x="36" y="104" width="884" height="848" rx="16" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
+<text x="56.0" y="136.0" font-size="14" font-weight="800" fill="#133A26" >Ladder · nine levels L8 → L0</text>
+<text x="56.0" y="153.0" font-size="9.2" font-weight="600" fill="#4E685A" >each row: icon and board · architectural aspect · Ostrom reference</text>
+<g id="kelsen-axis">
+<line x1="72" y1="214" x2="72" y2="826" stroke="#7A8A7C" stroke-width="1.6" marker-start="url(#arrowUp)" marker-end="url(#arrowDown)"/>
+<text x="62" y="520" transform="rotate(-90 62 520)" text-anchor="middle" font-size="9.2" font-weight="800" fill="#4E685A" letter-spacing="0.3">KELSEN · STUFENBAU</text>
+<text x="48" y="520" transform="rotate(-90 48 520)" text-anchor="middle" font-size="8.0" font-weight="600" fill="#7A8A7C">lex superior ↓ higher norms validate lower ones · subsidiarity ↑ lowest competent level</text>
 </g>
-<g>
-<rect x="56" y="265" width="1028" height="66" rx="8" fill="#1672BD"/>
-<text x="84" y="306.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
-<text x="106.0" y="295.0" font-size="14" font-weight="800" fill="#FAF8F2" >L7</text>
-<text x="106.0" y="309.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Level 7</text>
-<text x="144.0" y="296.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >Syntax consensus</text>
-<text x="144.0" y="310.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >question · admissibility</text>
-<text x="476.0" y="295.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >~200</text>
-<text x="476.0" y="310.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n 7.64</text>
-<rect x="545.0" y="288.0" width="42" height="20" rx="10" fill="#FAF8F2" stroke="#6B3F06" stroke-width="1.2"/>
-<text x="566.0" y="301.5" font-size="9.0" font-weight="800" fill="#6B3F06" text-anchor="middle" >2/3</text>
-<text x="616.0" y="294.5" font-size="8.8" font-weight="700" fill="#FAF8F2" >Doughnut ↗</text>
-<text x="616.0" y="307.5" font-size="8.8" font-weight="700" fill="#FAF8F2" >safe &amp; just space ↗</text>
-<text x="778.0" y="294.5" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+A · 2/3 syntax attest</text>
-<text x="778.0" y="307.5" font-size="7.5" font-weight="700" fill="#D7E3F6" >no norm text</text>
-<text x="908.0" y="294.5" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+M · elect/recall Council 12</text>
-<text x="908.0" y="307.5" font-size="7.5" font-weight="700" fill="#D7E3F6" >~200 national councils</text>
+<defs>
+<marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#7A8A7C"/></marker>
+</defs>
+<rect x="96" y="164" width="804" height="26" rx="6" fill="#133A26"/>
+<text x="108.0" y="181.5" font-size="9.2" font-weight="800" fill="#FAF8F2" >ICON · LEVEL · BOARD</text>
+<text x="426.0" y="181.5" font-size="9.2" font-weight="800" fill="#FAF8F2" >ARCHITECTURAL ASPECT</text>
+<text x="670.0" y="181.5" font-size="9.2" font-weight="800" fill="#FAF8F2" >OSTROM REFERENCE</text>
+<rect x="96" y="198" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="198" width="5" height="68" rx="2.5" fill="#14245A"/>
+<circle cx="130" cy="232.0" r="17" fill="#FFFFFF" stroke="#14245A" stroke-width="2.2"/>
+<text x="130" y="238.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
+<text x="156.0" y="235.5" font-size="11.4" font-weight="800" fill="#14245A" >L8</text>
+<text x="188.0" y="235.5" font-size="11.4" font-weight="800" fill="#133A26" >Council of 12 · Codex</text>
+<text x="426.0" y="235.5" font-size="9.6" font-weight="600" fill="#2B4636" >refute ¬text — binding limit</text>
+<text x="670.0" y="230.0" font-size="9.1" font-weight="700" fill="#133A26" >P1 · defined ceiling</text>
+<text x="670.0" y="243.0" font-size="7.8" font-weight="700" fill="#A65E18" >P5 · open question</text>
+<rect x="96" y="270" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="270" width="5" height="68" rx="2.5" fill="#1672BD"/>
+<circle cx="130" cy="304.0" r="17" fill="#FFFFFF" stroke="#1672BD" stroke-width="2.2"/>
+<text x="130" y="310.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">⚖️</text>
+<text x="156.0" y="307.5" font-size="11.4" font-weight="800" fill="#1672BD" >L7</text>
+<text x="188.0" y="307.5" font-size="11.4" font-weight="800" fill="#133A26" >Syntax consensus</text>
+<text x="426.0" y="307.5" font-size="9.6" font-weight="600" fill="#2B4636" >question · admissibility</text>
+<text x="670.0" y="307.5" font-size="9.1" font-weight="700" fill="#133A26" >P6 · accessible conflict resolution</text>
+<rect x="96" y="342" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="342" width="5" height="68" rx="2.5" fill="#7B3FA0"/>
+<circle cx="130" cy="376.0" r="17" fill="#FFFFFF" stroke="#7B3FA0" stroke-width="2.2"/>
+<text x="130" y="382.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🤝</text>
+<text x="156.0" y="379.5" font-size="11.4" font-weight="800" fill="#7B3FA0" >L6</text>
+<text x="188.0" y="379.5" font-size="11.4" font-weight="800" fill="#133A26" >National</text>
+<text x="426.0" y="379.5" font-size="9.6" font-weight="600" fill="#2B4636" >cohere · form</text>
+<text x="670.0" y="379.5" font-size="9.1" font-weight="700" fill="#133A26" >P2 · congruence at framework scale</text>
+<rect x="96" y="414" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="414" width="5" height="68" rx="2.5" fill="#4A44A5"/>
+<circle cx="130" cy="448.0" r="17" fill="#FFFFFF" stroke="#4A44A5" stroke-width="2.2"/>
+<text x="130" y="454.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
+<text x="156.0" y="451.5" font-size="11.4" font-weight="800" fill="#4A44A5" >L5</text>
+<text x="188.0" y="451.5" font-size="11.4" font-weight="800" fill="#133A26" >Region</text>
+<text x="426.0" y="451.5" font-size="9.6" font-weight="600" fill="#2B4636" >explain · formulation</text>
+<text x="670.0" y="451.5" font-size="9.1" font-weight="700" fill="#133A26" >P3 · affected participation</text>
+<rect x="96" y="486" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="486" width="5" height="68" rx="2.5" fill="#2C7FD6"/>
+<circle cx="130" cy="520.0" r="17" fill="#FFFFFF" stroke="#2C7FD6" stroke-width="2.2"/>
+<text x="130" y="526.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏫</text>
+<text x="156.0" y="523.5" font-size="11.4" font-weight="800" fill="#2C7FD6" >L4</text>
+<text x="188.0" y="523.5" font-size="11.4" font-weight="800" fill="#133A26" >District</text>
+<text x="426.0" y="523.5" font-size="9.6" font-weight="600" fill="#2B4636" >understand · interpretation</text>
+<text x="670.0" y="523.5" font-size="9.1" font-weight="700" fill="#133A26" >P4 · accountable interpretation</text>
+<rect x="96" y="558" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="558" width="5" height="68" rx="2.5" fill="#4FAE55"/>
+<circle cx="130" cy="592.0" r="17" fill="#FFFFFF" stroke="#4FAE55" stroke-width="2.2"/>
+<text x="130" y="598.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
+<text x="156.0" y="595.5" font-size="11.4" font-weight="800" fill="#4FAE55" >L3</text>
+<text x="188.0" y="595.5" font-size="11.4" font-weight="800" fill="#133A26" >City / Municipality</text>
+<text x="426.0" y="595.5" font-size="9.6" font-weight="600" fill="#2B4636" >compare · readings</text>
+<text x="670.0" y="595.5" font-size="9.1" font-weight="700" fill="#133A26" >P2 · congruence with local conditions</text>
+<rect x="96" y="630" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="630" width="5" height="68" rx="2.5" fill="#F2C14E"/>
+<circle cx="130" cy="664.0" r="17" fill="#FFFFFF" stroke="#F2C14E" stroke-width="2.2"/>
+<text x="130" y="670.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
+<text x="156.0" y="667.5" font-size="11.4" font-weight="800" fill="#F2C14E" >L2</text>
+<text x="188.0" y="667.5" font-size="11.4" font-weight="800" fill="#133A26" >Quarter / Citizen Office</text>
+<text x="426.0" y="667.5" font-size="9.6" font-weight="600" fill="#2B4636" >check · wording</text>
+<text x="670.0" y="667.5" font-size="9.1" font-weight="700" fill="#133A26" >P4 · accountable monitoring</text>
+<rect x="96" y="702" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="702" width="5" height="68" rx="2.5" fill="#E8822A"/>
+<circle cx="130" cy="736.0" r="17" fill="#FFFFFF" stroke="#E8822A" stroke-width="2.2"/>
+<text x="130" y="742.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👥</text>
+<text x="156.0" y="739.5" font-size="11.4" font-weight="800" fill="#E8822A" >L1</text>
+<text x="188.0" y="739.5" font-size="11.4" font-weight="800" fill="#133A26" >Plenum · Council</text>
+<text x="426.0" y="739.5" font-size="9.6" font-weight="600" fill="#2B4636" >believe · report</text>
+<text x="670.0" y="739.5" font-size="9.1" font-weight="700" fill="#133A26" >P7 · recognised right to organise</text>
+<rect x="96" y="774" width="804" height="68" rx="8" fill="#FBFCFA" stroke="#E3E9DF" stroke-width="1.1"/>
+<rect x="96" y="774" width="5" height="68" rx="2.5" fill="#C9362B"/>
+<circle cx="130" cy="808.0" r="17" fill="#FFFFFF" stroke="#C9362B" stroke-width="2.2"/>
+<text x="130" y="814.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
+<text x="156.0" y="811.5" font-size="11.4" font-weight="800" fill="#C9362B" >L0</text>
+<text x="188.0" y="811.5" font-size="11.4" font-weight="800" fill="#133A26" >human</text>
+<text x="426.0" y="811.5" font-size="9.6" font-weight="600" fill="#2B4636" >means — cannot fully say</text>
+<text x="670.0" y="811.5" font-size="9.1" font-weight="700" fill="#133A26" >P1 · boundary of the person</text>
+<g id="p8-bracket">
+<path d="M 104,842 L 104,852 L 892,852 L 892,842" fill="none" stroke="#7A8A7C" stroke-width="1.4"/>
+<text x="498.0" y="866.0" font-size="8.6" font-weight="800" fill="#4E685A" text-anchor="middle" >P8 · Nested enterprises — the ladder itself (spans L8–L0)</text>
 </g>
-<g>
-<rect x="56" y="335" width="1028" height="66" rx="8" fill="#7B3FA0"/>
-<text x="84" y="376.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
-<text x="106.0" y="365.0" font-size="14" font-weight="800" fill="#FAF8F2" >L6</text>
-<text x="106.0" y="379.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Step 6</text>
-<text x="144.0" y="366.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >National</text>
-<text x="144.0" y="380.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >cohere · form</text>
-<text x="476.0" y="365.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >~17</text>
-<text x="476.0" y="380.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n 4.09</text>
-<rect x="545.0" y="358.0" width="42" height="20" rx="10" fill="#FAF8F2" stroke="#6B3F06" stroke-width="1.2"/>
-<text x="566.0" y="371.5" font-size="9.0" font-weight="800" fill="#6B3F06" text-anchor="middle" >2/3</text>
-<text x="616.0" y="371.2" font-size="9.0" font-weight="700" fill="#FAF8F2" >Social foundation ↗</text>
-<text x="778.0" y="371.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+A · coherence attest</text>
-<text x="908.0" y="371.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+M · co-chair election</text>
+<text x="56.0" y="912.0" font-size="8.2" font-weight="600" fill="#6F8578" >Ostrom’s eight design principles: P1 boundaries · P2 congruence · P3 participation · P4 monitoring · P5 graduated sanctions · P6 conflict resolution · P7 right to organise · P8 nested enterprises.</text>
+<text x="56.0" y="928.0" font-size="8.2" font-weight="600" fill="#6F8578" >P5 is an open question in R38ET: no theory yet of who may impose sanctions. Source: docs/CONCEPT.md.</text>
 </g>
-<g>
-<rect x="56" y="405" width="1028" height="66" rx="8" fill="#4A44A5"/>
-<text x="84" y="446.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
-<text x="106.0" y="435.0" font-size="14" font-weight="800" fill="#FAF8F2" >L5</text>
-<text x="106.0" y="449.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Step 5</text>
-<text x="144.0" y="436.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >Region</text>
-<text x="144.0" y="450.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >explain · formulation</text>
-<text x="476.0" y="435.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >~17</text>
-<text x="476.0" y="450.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n 4.09</text>
-<rect x="543.0" y="428.0" width="46" height="20" rx="10" fill="#133A26"/>
-<text x="566.0" y="441.5" font-size="9.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >51 %</text>
-<text x="616.0" y="441.2" font-size="9.0" font-weight="700" fill="#FAF8F2" >Shortfall ↗</text>
-<text x="778.0" y="441.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+A · explanation attest</text>
-<text x="908.0" y="441.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+M · co-chair election</text>
+<g id="row-ribbons">
+<path d="M 900,232.0 C 936,232.0 944,245.0 980,245.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,232.0 C 936,232.0 944,245.0 980,245.0" fill="none" stroke="url(#rib0)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,304.0 L 980,304.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,304.0 L 980,304.0" fill="none" stroke="url(#rib1)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,376.0 L 980,376.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,376.0 L 980,376.0" fill="none" stroke="url(#rib2)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,448.0 L 980,448.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,448.0 L 980,448.0" fill="none" stroke="url(#rib3)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,520.0 L 980,520.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,520.0 L 980,520.0" fill="none" stroke="url(#rib4)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,592.0 L 980,592.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,592.0 L 980,592.0" fill="none" stroke="url(#rib5)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,664.0 L 980,664.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,664.0 L 980,664.0" fill="none" stroke="url(#rib6)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,736.0 L 980,736.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,736.0 L 980,736.0" fill="none" stroke="url(#rib7)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 900,808.0 L 980,808.0" fill="none" stroke="#FAF8F2" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M 900,808.0 L 980,808.0" fill="none" stroke="url(#rib8)" stroke-width="5.2" stroke-linecap="round"/>
 </g>
-<g>
-<rect x="56" y="475" width="1028" height="66" rx="8" fill="#2C7FD6"/>
-<text x="84" y="516.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
-<text x="106.0" y="505.0" font-size="14" font-weight="800" fill="#FAF8F2" >L4</text>
-<text x="106.0" y="519.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Step 4</text>
-<text x="144.0" y="506.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >District</text>
-<text x="144.0" y="520.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >understand · interpretation</text>
-<text x="476.0" y="505.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >~17</text>
-<text x="476.0" y="520.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n 4.09</text>
-<rect x="543.0" y="498.0" width="46" height="20" rx="10" fill="#133A26"/>
-<text x="566.0" y="511.5" font-size="9.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >51 %</text>
-<text x="616.0" y="511.2" font-size="9.0" font-weight="700" fill="#FAF8F2" >Overshoot ↗</text>
-<text x="778.0" y="511.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+A · understanding attest</text>
-<text x="908.0" y="511.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+M · co-chair election</text>
+<g id="doughnut-arc">
+<path d="M 1455.18,374.82 A 672.00,672.00 0 0 0 980.00,178.00 L 980.00,222.00 A 628.00,628.00 0 0 1 1424.06,405.94 Z" fill="url(#overshootGrad)"/>
+<path d="M 1057.78,772.22 A 110.00,110.00 0 0 0 980.00,740.00 L 980.00,849.50 A 0.50,0.50 0 0 1 980.35,849.65 Z" fill="url(#shortfallGrad)"/>
+<path d="M 1086.07,743.93 A 150.00,150.00 0 0 0 980.00,700.00 L 980.00,740.00 A 110.00,110.00 0 0 1 1057.78,772.22 Z" fill="#0F6A38"/>
+<path d="M 1386.59,443.41 A 575.00,575.00 0 0 0 980.00,275.00 L 980.00,700.00 A 150.00,150.00 0 0 1 1086.07,743.93 Z" fill="url(#safeGrad)"/>
+<path d="M 1424.06,405.94 A 628.00,628.00 0 0 0 980.00,222.00 L 980.00,275.00 A 575.00,575.00 0 0 1 1386.59,443.41 Z" fill="#0D4F2B"/>
+<path d="M 1057.78,772.22 A 110.00,110.00 0 0 0 980.00,740.00" fill="none" stroke="#FAF8F2" stroke-width="1.6"/>
+<path d="M 1086.07,743.93 A 150.00,150.00 0 0 0 980.00,700.00" fill="none" stroke="#FAF8F2" stroke-width="1.6"/>
+<path d="M 1386.59,443.41 A 575.00,575.00 0 0 0 980.00,275.00" fill="none" stroke="#FAF8F2" stroke-width="1.6"/>
+<path d="M 1424.06,405.94 A 628.00,628.00 0 0 0 980.00,222.00" fill="none" stroke="#FAF8F2" stroke-width="1.6"/>
+<line x1="980.0" y1="850.0" x2="1455.2" y2="374.8" stroke="#FAF8F2" stroke-width="2"/>
+<line x1="980.0" y1="850.0" x2="980.0" y2="178.0" stroke="#FAF8F2" stroke-width="2"/>
+<circle cx="1003.0" cy="794.6" r="27" fill="#FFFFFF" stroke="#E8822A" stroke-width="2.4"/>
+<text x="1003.0" y="804.6" text-anchor="middle" font-size="28" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
+<text x="1003.0" y="838.6" font-size="7.8" font-weight="800" fill="#6B3F06" text-anchor="middle" >L0 · human</text>
+<circle cx="1383.3" cy="333.9" r="0.9" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="1303.0" cy="290.5" r="0.7" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="1227.2" cy="238.1" r="0.8" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="1137.2" cy="219.3" r="0.7" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="1048.7" cy="196.6" r="0.9" fill="#FFFFFF" opacity="0.75"/>
 </g>
-<g>
-<rect x="56" y="545" width="1028" height="66" rx="8" fill="#4FAE55"/>
-<text x="84" y="586.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
-<text x="106.0" y="575.0" font-size="14" font-weight="800" fill="#133A26" >L3</text>
-<text x="106.0" y="589.0" font-size="7.4" font-weight="700" fill="#3F5C46" >Step 3</text>
-<text x="144.0" y="576.0" font-size="11.2" font-weight="800" fill="#133A26" >City / Municipality</text>
-<text x="144.0" y="590.0" font-size="7.7" font-weight="700" fill="#3F5C46" >compare · readings</text>
-<text x="476.0" y="575.0" font-size="11.0" font-weight="800" fill="#133A26" text-anchor="middle" >~17</text>
-<text x="476.0" y="590.0" font-size="8.2" font-weight="700" fill="#3F5C46" text-anchor="middle" >log₂ n 4.09</text>
-<rect x="543.0" y="568.0" width="46" height="20" rx="10" fill="#133A26"/>
-<text x="566.0" y="581.5" font-size="9.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >51 %</text>
-<text x="616.0" y="581.2" font-size="9.0" font-weight="700" fill="#133A26" >Planetary boundaries ↗</text>
-<text x="778.0" y="581.2" font-size="8.8" font-weight="800" fill="#133A26" >R+A · comparison attest</text>
-<text x="908.0" y="581.2" font-size="8.8" font-weight="800" fill="#133A26" >R+M · co-chair election</text>
+<g id="band-labels">
+<path d="M 1455.2,374.8 L 1472.0,455.0 L 1482.0,455.0" fill="none" stroke="#7A8A7C" stroke-width="1.2"/>
+<circle cx="1455.2" cy="374.8" r="2.6" fill="#EFA88B" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1490" y="446.0" width="10" height="10" rx="2" fill="#EFA88B"/>
+<text x="1508.0" y="455.0" font-size="10.6" font-weight="800" fill="#133A26" >Overshoot</text>
+<text x="1508.0" y="469.0" font-size="8.4" font-weight="600" fill="#6F8578" >L8 · space beyond the ceiling</text>
+<path d="M 1424.1,405.9 L 1472.0,520.0 L 1482.0,520.0" fill="none" stroke="#7A8A7C" stroke-width="1.2"/>
+<circle cx="1424.1" cy="405.9" r="2.6" fill="#0D4F2B" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1490" y="511.0" width="10" height="10" rx="2" fill="#0D4F2B"/>
+<text x="1508.0" y="520.0" font-size="10.6" font-weight="800" fill="#133A26" >Ecological ceiling</text>
+<text x="1508.0" y="534.0" font-size="8.4" font-weight="600" fill="#6F8578" >L8 · biosphere → atmosphere</text>
+<path d="M 1386.6,443.4 L 1472.0,600.0 L 1482.0,600.0" fill="none" stroke="#7A8A7C" stroke-width="1.2"/>
+<circle cx="1386.6" cy="443.4" r="2.6" fill="#5EAA42" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1490" y="591.0" width="10" height="10" rx="2" fill="#5EAA42"/>
+<text x="1508.0" y="600.0" font-size="10.6" font-weight="800" fill="#133A26" >Safe and just space for humanity</text>
+<text x="1508.0" y="614.0" font-size="8.4" font-weight="600" fill="#6F8578" >L2–L7 · biosphere</text>
+<path d="M 1086.1,743.9 L 1472.0,700.0 L 1482.0,700.0" fill="none" stroke="#7A8A7C" stroke-width="1.2"/>
+<circle cx="1086.1" cy="743.9" r="2.6" fill="#0F6A38" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1490" y="691.0" width="10" height="10" rx="2" fill="#0F6A38"/>
+<text x="1508.0" y="700.0" font-size="10.6" font-weight="800" fill="#133A26" >Social foundation</text>
+<text x="1508.0" y="714.0" font-size="8.4" font-weight="600" fill="#6F8578" >L0→L1 · earth’s crust</text>
+<path d="M 1057.8,772.2 L 1472.0,790.0 L 1482.0,790.0" fill="none" stroke="#7A8A7C" stroke-width="1.2"/>
+<circle cx="1057.8" cy="772.2" r="2.6" fill="#D9822B" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1490" y="781.0" width="10" height="10" rx="2" fill="#D9822B"/>
+<text x="1508.0" y="790.0" font-size="10.6" font-weight="800" fill="#133A26" >Personal shortfall protection</text>
+<text x="1508.0" y="804.0" font-size="8.4" font-weight="600" fill="#6F8578" >L0 · the hole in the doughnut</text>
 </g>
-<g>
-<rect x="56" y="615" width="1028" height="66" rx="8" fill="#F2C14E"/>
-<text x="84" y="656.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
-<text x="106.0" y="645.0" font-size="14" font-weight="800" fill="#133A26" >L2</text>
-<text x="106.0" y="659.0" font-size="7.4" font-weight="700" fill="#3F5C46" >Step 2</text>
-<text x="144.0" y="646.0" font-size="11.2" font-weight="800" fill="#133A26" >Quarter / Citizen Office</text>
-<text x="144.0" y="660.0" font-size="7.7" font-weight="700" fill="#3F5C46" >check · wording</text>
-<text x="476.0" y="645.0" font-size="11.0" font-weight="800" fill="#133A26" text-anchor="middle" >~17</text>
-<text x="476.0" y="660.0" font-size="8.2" font-weight="700" fill="#3F5C46" text-anchor="middle" >log₂ n 4.09</text>
-<rect x="543.0" y="638.0" width="46" height="20" rx="10" fill="#133A26"/>
-<text x="566.0" y="651.5" font-size="9.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >51 %</text>
-<text x="616.0" y="651.2" font-size="9.0" font-weight="700" fill="#133A26" >Doughnut Economics ↗</text>
-<text x="778.0" y="651.2" font-size="8.8" font-weight="800" fill="#133A26" >R+A · wording check</text>
-<text x="908.0" y="651.2" font-size="8.8" font-weight="800" fill="#133A26" >R+M · co-chair election</text>
+<g id="icon-arc">
+<path d="M 1751.74,348.26 A 752.00,752.00 0 0 0 1220.00,128.00 L 1220.00,230.00 A 650.00,650.00 0 0 1 1679.62,420.38 Z" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
+<path d="M 1679.6,420.4 A 650.0,650.0 0 0 0 1220.0,230.0" fill="none" stroke="#DDE5D8" stroke-width="1.2"/>
+<path d="M 1751.7,348.3 A 752.0,752.0 0 0 0 1220.0,128.0" fill="none" stroke="#DDE5D8" stroke-width="1.2"/>
+<text x="1748.0" y="150.0" font-size="11.4" font-weight="800" fill="#133A26" text-anchor="end" >ICON LAYER · L8 → L0</text>
+<text x="1748.0" y="166.0" font-size="8.6" font-weight="600" fill="#7A8A7C" text-anchor="end" >halo = doughnut band</text>
+<circle cx="1695.2" cy="363.3" r="24.5" fill="#FFFFFF" stroke="#D9822B" stroke-width="5.2"/>
+<text x="1695.2" y="371.1" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
+<text x="1695.2" y="401.3" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L0</text>
+<circle cx="1648.1" cy="323.6" r="24.5" fill="#FFFFFF" stroke="#0F6A38" stroke-width="5.2"/>
+<text x="1648.1" y="331.4" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👥</text>
+<text x="1648.1" y="361.6" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L1</text>
+<circle cx="1597.7" cy="288.3" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1597.7" y="296.1" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
+<text x="1597.7" y="326.3" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L2</text>
+<circle cx="1544.4" cy="257.5" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1544.4" y="265.3" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
+<text x="1544.4" y="295.5" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L3</text>
+<circle cx="1488.6" cy="231.4" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1488.6" y="239.2" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏫</text>
+<text x="1488.6" y="269.4" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L4</text>
+<circle cx="1430.8" cy="210.4" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1430.8" y="218.2" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
+<text x="1430.8" y="248.4" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L5</text>
+<circle cx="1371.3" cy="194.5" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1371.3" y="202.3" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🤝</text>
+<text x="1371.3" y="232.5" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L6</text>
+<circle cx="1310.7" cy="183.9" r="24.5" fill="#FFFFFF" stroke="#6CB54E" stroke-width="5.2"/>
+<text x="1310.7" y="191.7" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">⚖️</text>
+<text x="1310.7" y="221.9" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L7</text>
+<circle cx="1249.4" cy="178.6" r="24.5" fill="#FFFFFF" stroke="#0D4F2B" stroke-width="5.2"/>
+<text x="1249.4" y="186.4" text-anchor="middle" font-size="23" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
+<text x="1249.4" y="216.6" font-size="9.6" font-weight="800" fill="#4E685A" text-anchor="middle" >L8</text>
 </g>
-<g>
-<rect x="56" y="685" width="1028" height="66" rx="8" fill="#E8822A"/>
-<text x="84" y="726.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
-<text x="106.0" y="715.0" font-size="14" font-weight="800" fill="#133A26" >L1</text>
-<text x="106.0" y="729.0" font-size="7.4" font-weight="700" fill="#3F5C46" >Step 1</text>
-<text x="144.0" y="716.0" font-size="11.2" font-weight="800" fill="#133A26" >Plenum · Council</text>
-<text x="144.0" y="730.0" font-size="7.7" font-weight="700" fill="#3F5C46" >believe · report</text>
-<text x="476.0" y="715.0" font-size="11.0" font-weight="800" fill="#133A26" text-anchor="middle" >18</text>
-<text x="476.0" y="730.0" font-size="8.2" font-weight="700" fill="#3F5C46" text-anchor="middle" >log₂ n 4.17</text>
-<rect x="531.0" y="708.0" width="70" height="20" rx="10" fill="#FCEBC8" stroke="#9A5E0C" stroke-width="1.2"/>
-<text x="566.0" y="721.5" font-size="8.6" font-weight="800" fill="#6B3F06" text-anchor="middle" >Handshake</text>
-<text x="616.0" y="714.5" font-size="8.8" font-weight="700" fill="#133A26" >Political voice ↗</text>
-<text x="616.0" y="727.5" font-size="8.8" font-weight="700" fill="#133A26" >Social equity ↗</text>
-<text x="778.0" y="714.5" font-size="8.8" font-weight="800" fill="#133A26" >R+W · council commit</text>
-<text x="778.0" y="727.5" font-size="7.5" font-weight="700" fill="#3F5C46" >the only binding decision</text>
-<text x="908.0" y="714.5" font-size="8.8" font-weight="800" fill="#133A26" >R+M · co-chair</text>
-<text x="908.0" y="727.5" font-size="7.5" font-weight="700" fill="#3F5C46" >SAS co-sign</text>
-</g>
-<g>
-<rect x="56" y="755" width="1028" height="66" rx="8" fill="#C9362B"/>
-<text x="84" y="796.0" text-anchor="middle" font-size="22" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
-<text x="106.0" y="785.0" font-size="14" font-weight="800" fill="#FAF8F2" >L0</text>
-<text x="106.0" y="799.0" font-size="7.4" font-weight="700" fill="#D7E3F6" >Base</text>
-<text x="144.0" y="786.0" font-size="11.2" font-weight="800" fill="#FAF8F2" >human</text>
-<text x="144.0" y="800.0" font-size="7.7" font-weight="700" fill="#D7E3F6" >means · cannot fully say</text>
-<text x="476.0" y="785.0" font-size="11.0" font-weight="800" fill="#FAF8F2" text-anchor="middle" >—</text>
-<text x="476.0" y="800.0" font-size="8.2" font-weight="700" fill="#D7E3F6" text-anchor="middle" >log₂ n —</text>
-<text x="566.0" y="791.5" font-size="11" font-weight="700" fill="#FAF8F2" text-anchor="middle" >—</text>
-<text x="616.0" y="791.2" font-size="9.0" font-weight="700" fill="#FAF8F2" >Human rights ↗</text>
-<text x="778.0" y="791.2" font-size="8.8" font-weight="800" fill="#FAF8F2" >R · public norms</text>
-<text x="908.0" y="784.5" font-size="8.8" font-weight="800" fill="#FAF8F2" >R+M · identity / relocation</text>
-<text x="908.0" y="797.5" font-size="7.5" font-weight="700" fill="#D7E3F6" >SAS-attested</text>
-</g>
-</g>
-<g id="arc-panel">
-<rect x="1120" y="100" width="764" height="440" rx="18" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
-<text x="1136.0" y="128.0" font-size="14" font-weight="800" fill="#133A26" >QUARTER-ARC · L8 top → L0 bottom × 6 steps</text>
-<text x="1136.0" y="146.0" font-size="8.8" font-weight="600" fill="#4E685A" >9 concentric rings (hue = level) · 6 vertical step strips · emoji layer on the 45° diagonal · Doughnut capsules</text>
-<g clip-path="url(#arcClip)">
-<circle cx="1180" cy="516" r="39.8" fill="none" stroke="#C9362B" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="73.2" fill="none" stroke="#E8822A" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="106.8" fill="none" stroke="#F2C14E" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="140.2" fill="none" stroke="#4FAE55" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="173.8" fill="none" stroke="#2C7FD6" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="207.2" fill="none" stroke="#4A44A5" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="240.8" fill="none" stroke="#7B3FA0" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="274.2" fill="none" stroke="#1672BD" stroke-width="31.5"/>
-<circle cx="1180" cy="516" r="307.8" fill="none" stroke="url(#spaceGrad)" stroke-width="31.5"/>
-<circle cx="1481.0" cy="452.0" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1456.6" cy="381.1" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1419.2" cy="322.3" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1356.5" cy="263.9" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1300.2" cy="232.7" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1233.4" cy="212.9" r="0.8" fill="#FAF8F2" opacity="0.75"/>
-<circle cx="1180" cy="516" r="56.5" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="90.0" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="123.5" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="157.0" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="190.5" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="224.0" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="257.5" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="291.0" fill="none" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1180" cy="516" r="323.5" fill="none" stroke="#FAF8F2" stroke-width="2"/>
-<line x1="1235.0" y1="516" x2="1235.0" y2="176" stroke="#FAF8F2" stroke-width="1.4" opacity="0.9"/>
-<line x1="1290.0" y1="516" x2="1290.0" y2="176" stroke="#FAF8F2" stroke-width="1.4" opacity="0.9"/>
-<line x1="1345.0" y1="516" x2="1345.0" y2="176" stroke="#FAF8F2" stroke-width="1.4" opacity="0.9"/>
-<line x1="1400.0" y1="516" x2="1400.0" y2="176" stroke="#FAF8F2" stroke-width="1.4" opacity="0.9"/>
-<line x1="1455.0" y1="516" x2="1455.0" y2="176" stroke="#FAF8F2" stroke-width="1.4" opacity="0.9"/>
-</g>
-<line x1="1180" y1="516" x2="1512" y2="516" stroke="#133A26" stroke-width="2.4" stroke-linecap="round"/>
-<line x1="1180" y1="516" x2="1180" y2="184" stroke="#133A26" stroke-width="2.4" stroke-linecap="round"/>
-<text x="1207.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >1</text>
-<text x="1262.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >2</text>
-<text x="1317.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >3</text>
-<text x="1372.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >4</text>
-<text x="1427.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >5</text>
-<text x="1482.5" y="533.0" font-size="9.0" font-weight="800" fill="#4E685A" text-anchor="middle" >6</text>
-<text x="1513.0" y="533.0" font-size="8.4" font-weight="700" fill="#7A8A7C" >x = steps L1–L6 →</text>
-<circle cx="1208.1" cy="487.9" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1208.1" y="492.3" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
-<circle cx="1231.8" cy="464.2" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1231.8" y="468.6" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
-<circle cx="1255.5" cy="440.5" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1255.5" y="444.9" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
-<circle cx="1279.2" cy="416.8" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1279.2" y="421.2" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
-<circle cx="1302.9" cy="393.1" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1302.9" y="397.5" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
-<circle cx="1326.5" cy="369.5" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1326.5" y="373.9" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
-<circle cx="1350.2" cy="345.8" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1350.2" y="350.2" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
-<circle cx="1373.9" cy="322.1" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1373.9" y="326.5" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
-<circle cx="1397.6" cy="298.4" r="12.5" fill="url(#emojiDisk)" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="1397.6" y="302.8" text-anchor="middle" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
-<text x="1375.0" y="224.0" font-size="8.4" font-weight="800" fill="#4E685A" >45° · translation /</text>
-<text x="1375.0" y="235.0" font-size="8.4" font-weight="800" fill="#4E685A" >discussion layers</text>
-<rect x="1544" y="158" width="324" height="26" rx="7" fill="url(#spaceGrad)" stroke="#FAF8F2" stroke-width="1"/>
-<circle cx="1830" cy="165" r="1.0" fill="#FAF8F2" opacity="0.7"/><circle cx="1844" cy="177" r="0.8" fill="#FAF8F2" opacity="0.7"/>
-<text x="1555" y="175" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
-<text x="1576.0" y="171.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L8</text>
-<text x="1594.0" y="171.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >Council of 12 · Codex</text>
-<text x="1860.0" y="171.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >n 12 · 3.59 b</text>
-<rect x="1544" y="188" width="324" height="26" rx="7" fill="#1672BD" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="205" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
-<text x="1576.0" y="201.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L7</text>
-<text x="1594.0" y="201.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >Syntax consensus</text>
-<text x="1860.0" y="201.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >n ~200 · 7.64 b</text>
-<rect x="1544" y="218" width="324" height="26" rx="7" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="235" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
-<text x="1576.0" y="231.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L6</text>
-<text x="1594.0" y="231.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >National</text>
-<text x="1860.0" y="231.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >n ~17 · 4.09 b</text>
-<rect x="1544" y="248" width="324" height="26" rx="7" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="265" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
-<text x="1576.0" y="261.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L5</text>
-<text x="1594.0" y="261.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >Region</text>
-<text x="1860.0" y="261.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >n ~17 · 4.09 b</text>
-<rect x="1544" y="278" width="324" height="26" rx="7" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="295" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
-<text x="1576.0" y="291.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L4</text>
-<text x="1594.0" y="291.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >District</text>
-<text x="1860.0" y="291.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >n ~17 · 4.09 b</text>
-<rect x="1544" y="308" width="324" height="26" rx="7" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="325" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
-<text x="1576.0" y="321.5" font-size="9.8" font-weight="800" fill="#133A26" >L3</text>
-<text x="1594.0" y="321.5" font-size="8.7" font-weight="800" fill="#133A26" >City / Municipality</text>
-<text x="1860.0" y="321.5" font-size="8.2" font-weight="700" fill="#133A26" text-anchor="end" >n ~17 · 4.09 b</text>
-<rect x="1544" y="338" width="324" height="26" rx="7" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="355" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
-<text x="1576.0" y="351.5" font-size="9.8" font-weight="800" fill="#133A26" >L2</text>
-<text x="1594.0" y="351.5" font-size="8.7" font-weight="800" fill="#133A26" >Quarter / Citizen Office</text>
-<text x="1860.0" y="351.5" font-size="8.2" font-weight="700" fill="#133A26" text-anchor="end" >n ~17 · 4.09 b</text>
-<rect x="1544" y="368" width="324" height="26" rx="7" fill="#E8822A" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="385" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
-<text x="1576.0" y="381.5" font-size="9.8" font-weight="800" fill="#133A26" >L1</text>
-<text x="1594.0" y="381.5" font-size="8.7" font-weight="800" fill="#133A26" >Plenum · Council</text>
-<text x="1860.0" y="381.5" font-size="8.2" font-weight="700" fill="#133A26" text-anchor="end" >n 18 · 4.17 b</text>
-<rect x="1544" y="398" width="324" height="26" rx="7" fill="#C9362B" stroke="#FAF8F2" stroke-width="1"/>
-<text x="1555" y="415" font-size="13" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
-<text x="1576.0" y="411.5" font-size="9.8" font-weight="800" fill="#FAF8F2" >L0</text>
-<text x="1594.0" y="411.5" font-size="8.7" font-weight="800" fill="#FAF8F2" >human</text>
-<text x="1860.0" y="411.5" font-size="8.2" font-weight="700" fill="#FAF8F2" text-anchor="end" >no n</text>
-<rect x="1544" y="436" width="160" height="22" rx="11" fill="#FAF8F2" stroke="#3B6B2E" stroke-width="1.4"/>
-<text x="1624.0" y="450.5" font-size="8.0" font-weight="800" fill="#2F5D24" text-anchor="middle" >4 → 3 · social foundation</text>
-<rect x="1712" y="436" width="156" height="22" rx="11" fill="#FAF8F2" stroke="#1F4E7A" stroke-width="1.4"/>
-<text x="1790.0" y="450.5" font-size="8.0" font-weight="800" fill="#1F4E7A" text-anchor="middle" >4 → 5 · ecological ceiling</text>
-<text x="1544.0" y="474.0" font-size="7.8" font-weight="700" fill="#4E685A" >3 Yellow = social foundation · 4 Green = safe and just space for humanity</text>
-<text x="1544.0" y="487.0" font-size="7.8" font-weight="700" fill="#4E685A" >5 Blue = learning limits · 6 Indigo = initiative · 7 Violet = verification</text>
-<text x="1544.0" y="500.0" font-size="7.8" font-weight="800" fill="#133A26" >capsules: 3 → 4 → 5 → 6 → 7 · bounds 4 → 3 and 4 → 5</text>
-</g>
-<g id="zopf-panel">
-<rect x="1120" y="552" width="764" height="300" rx="18" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
-<text x="1136.0" y="580.0" font-size="14" font-weight="800" fill="#133A26" >ZOPF (BRAID) · 9 input strands → log₂ n scale</text>
-<text x="1136.0" y="598.0" font-size="8.8" font-weight="600" fill="#4E685A" >input layer: hue = level · strands re-sort into bits (0 = base → 8 = limit) · n = council size</text>
-<rect x="1151.0" y="610" width="70" height="58" rx="7" fill="#C9362B" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1186.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">👤</text>
-<text x="1186.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L0</text>
-<text x="1186.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n —</text>
-<rect x="1230.0" y="610" width="70" height="58" rx="7" fill="#E8822A" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1265.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏠</text>
-<text x="1265.0" y="645.0" font-size="10.5" font-weight="800" fill="#133A26" text-anchor="middle" >L1</text>
-<text x="1265.0" y="658.0" font-size="7.4" font-weight="700" fill="#3F5C46" text-anchor="middle" >n 18</text>
-<rect x="1309.0" y="610" width="70" height="58" rx="7" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1344.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏘️</text>
-<text x="1344.0" y="645.0" font-size="10.5" font-weight="800" fill="#133A26" text-anchor="middle" >L2</text>
-<text x="1344.0" y="658.0" font-size="7.4" font-weight="700" fill="#3F5C46" text-anchor="middle" >n ~17</text>
-<rect x="1388.0" y="610" width="70" height="58" rx="7" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1423.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏙️</text>
-<text x="1423.0" y="645.0" font-size="10.5" font-weight="800" fill="#133A26" text-anchor="middle" >L3</text>
-<text x="1423.0" y="658.0" font-size="7.4" font-weight="700" fill="#3F5C46" text-anchor="middle" >n ~17</text>
-<rect x="1467.0" y="610" width="70" height="58" rx="7" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1502.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏢</text>
-<text x="1502.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L4</text>
-<text x="1502.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n ~17</text>
-<rect x="1546.0" y="610" width="70" height="58" rx="7" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1581.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🗺️</text>
-<text x="1581.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L5</text>
-<text x="1581.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n ~17</text>
-<rect x="1625.0" y="610" width="70" height="58" rx="7" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1660.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🏛️</text>
-<text x="1660.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L6</text>
-<text x="1660.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n ~17</text>
-<rect x="1704.0" y="610" width="70" height="58" rx="7" fill="#1672BD" stroke="#FAF8F2" stroke-width="1.6"/>
-<text x="1739.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌃</text>
-<text x="1739.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L7</text>
-<text x="1739.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n ~200</text>
-<rect x="1783.0" y="610" width="70" height="58" rx="7" fill="url(#spaceGrad)" stroke="#FAF8F2" stroke-width="1.6"/>
-<circle cx="1795.0" cy="620" r="0.9" fill="#FAF8F2" opacity="0.8"/><circle cx="1839.0" cy="654" r="0.8" fill="#FAF8F2" opacity="0.8"/>
-<text x="1818.0" y="630" text-anchor="middle" font-size="15" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif">🌌</text>
-<text x="1818.0" y="645.0" font-size="10.5" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L8</text>
-<text x="1818.0" y="658.0" font-size="7.4" font-weight="700" fill="#D7E3F6" text-anchor="middle" >n 12</text>
-<line x1="1150" y1="770" x2="1854" y2="770" stroke="#9FB39F" stroke-width="2"/>
-<line x1="1150.0" y1="764" x2="1150.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1150.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >0</text>
-<line x1="1238.0" y1="764" x2="1238.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1238.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >1</text>
-<line x1="1326.0" y1="764" x2="1326.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1326.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >2</text>
-<line x1="1414.0" y1="764" x2="1414.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1414.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >3</text>
-<line x1="1502.0" y1="764" x2="1502.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1502.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >4</text>
-<line x1="1590.0" y1="764" x2="1590.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1590.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >5</text>
-<line x1="1678.0" y1="764" x2="1678.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1678.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >6</text>
-<line x1="1766.0" y1="764" x2="1766.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1766.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >7</text>
-<line x1="1854.0" y1="764" x2="1854.0" y2="776" stroke="#9FB39F" stroke-width="1.3"/>
-<text x="1854.0" y="789.0" font-size="9.5" font-weight="700" fill="#7A8A7C" text-anchor="middle" >8</text>
-<text x="1856.0" y="804.0" font-size="8.5" font-weight="700" fill="#7A8A7C" text-anchor="end" >log₂ n bits</text>
-<path d="M 1186.0,668 C 1186.0,696 1150.0,722 1150.0,760" fill="none" stroke="#C9362B" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1265.0,668 C 1265.0,696 1517.0,722 1517.0,760" fill="none" stroke="#E8822A" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1344.0,668 C 1344.0,696 1506.7,722 1506.7,760" fill="none" stroke="#F2C14E" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1423.0,668 C 1423.0,696 1508.3,722 1508.3,760" fill="none" stroke="#4FAE55" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1502.0,668 C 1502.0,696 1509.9,722 1509.9,760" fill="none" stroke="#2C7FD6" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1581.0,668 C 1581.0,696 1511.5,722 1511.5,760" fill="none" stroke="#4A44A5" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1660.0,668 C 1660.0,696 1513.1,722 1513.1,760" fill="none" stroke="#7B3FA0" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1739.0,668 C 1739.0,696 1822.3,722 1822.3,760" fill="none" stroke="#1672BD" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<path d="M 1818.0,668 C 1818.0,696 1465.9,722 1465.9,760" fill="none" stroke="#14245A" stroke-width="3.6" stroke-linecap="round" opacity="0.86"/>
-<rect x="1144.0" y="760.0" width="12" height="12" rx="2" transform="rotate(45 1150.0 766.0)" fill="#FAF8F2" stroke="#C9362B" stroke-width="2.6"/>
-<circle cx="1465.9" cy="760.0" r="6.5" fill="#14245A" stroke="#FAF8F2" stroke-width="1.8"/>
-<circle cx="1465.9" cy="760.0" r="1.8" fill="#FAF8F2" opacity="0.85"/>
-<circle cx="1506.7" cy="760.0" r="5.2" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1508.3" cy="760.0" r="5.2" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1509.9" cy="760.0" r="5.2" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1511.5" cy="760.0" r="5.2" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1513.1" cy="760.0" r="5.2" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1517.0" cy="760.0" r="5.2" fill="#E8822A" stroke="#FAF8F2" stroke-width="1.5"/>
-<circle cx="1822.3" cy="760.0" r="5.2" fill="#1672BD" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1146.0" y="740.0" font-size="7.8" font-weight="800" fill="#A62B22" >L0 · base · no n</text>
-<text x="1451.9" y="692.0" font-size="7.8" font-weight="800" fill="#14245A" >L8 · 3.59</text>
-<text x="1509.9" y="708.0" font-size="7.8" font-weight="800" fill="#2E6B1F" text-anchor="middle" >L2–L6 · 4.09</text>
-<text x="1525.0" y="724.0" font-size="7.8" font-weight="800" fill="#8A6A16" >L1 · 4.17</text>
-<text x="1854.0" y="708.0" font-size="7.8" font-weight="800" fill="#1672BD" text-anchor="end" >L7 · 7.64</text>
-<text x="1136.0" y="842.0" font-size="8.4" font-weight="600" fill="#4E685A" >Position on scale = log₂ n bits: L0 — · L8 3.59 · L2–L6 4.09 · L1 4.17 · L7 7.64 · quorum: L1 handshake · L2–L5 51 % · L6–L7 2/3 · L8 100 %</text>
-</g>
-<g id="decision-flow">
-<rect x="40" y="860" width="1844" height="188" rx="18" fill="#FFFFFF" stroke="#E3E9DF" stroke-width="1.5"/>
-<text x="56.0" y="884.0" font-size="13" font-weight="800" fill="#133A26" >WHO DECIDES · creation is L1's monopoly · prevention is distributed</text>
-<text x="56.0" y="900.0" font-size="8.2" font-weight="600" fill="#4E685A" >Committees (executive · seven per council): Housing · Health · Education · Production · Transportation · Justice · Planetary stewardship — elected by the L1 decision, not appointed; no address · no signature</text>
-<rect x="153.5" y="910" width="150" height="52" rx="8" fill="#C9362B" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="228.5" y="931.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L0 · human</text>
-<text x="228.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >means, cannot fully say</text>
-<line x1="303.5" y1="936.0" x2="313.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="316.5" y="910" width="150" height="52" rx="8" fill="#E8822A" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="391.5" y="931.0" font-size="9.4" font-weight="800" fill="#133A26" text-anchor="middle" >L1 · council</text>
-<text x="391.5" y="947.0" font-size="6.9" font-weight="600" fill="#133A26" text-anchor="middle" >believes, may not check</text>
-<line x1="466.5" y1="936.0" x2="476.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="479.5" y="910" width="150" height="52" rx="8" fill="#133A26" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="554.5" y="931.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >Decision</text>
-<text x="554.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >council commit — the only signature</text>
-<line x1="629.5" y1="936.0" x2="639.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="642.5" y="910" width="150" height="52" rx="8" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="717.5" y="931.0" font-size="9.4" font-weight="800" fill="#133A26" text-anchor="middle" >L2 · quarter</text>
-<text x="717.5" y="947.0" font-size="6.9" font-weight="600" fill="#133A26" text-anchor="middle" >checks</text>
-<line x1="792.5" y1="936.0" x2="802.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="805.5" y="910" width="150" height="52" rx="8" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="880.5" y="931.0" font-size="9.4" font-weight="800" fill="#133A26" text-anchor="middle" >L3 · city</text>
-<text x="880.5" y="947.0" font-size="6.9" font-weight="600" fill="#133A26" text-anchor="middle" >compares</text>
-<line x1="955.5" y1="936.0" x2="965.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="968.5" y="910" width="150" height="52" rx="8" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1043.5" y="931.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L4 · district</text>
-<text x="1043.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >understands</text>
-<line x1="1118.5" y1="936.0" x2="1128.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="1131.5" y="910" width="150" height="52" rx="8" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1206.5" y="931.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L5 · region</text>
-<text x="1206.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >explains</text>
-<line x1="1281.5" y1="936.0" x2="1291.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="1294.5" y="910" width="150" height="52" rx="8" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1369.5" y="931.0" font-size="9.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L6 · national</text>
-<text x="1369.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >coheres</text>
-<line x1="1444.5" y1="936.0" x2="1454.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="1457.5" y="910" width="150" height="52" rx="8" fill="#1672BD" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1532.5" y="931.0" font-size="8.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L7 · syntax consensus</text>
-<text x="1532.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >200 nations · 2/3 attestations</text>
-<line x1="1607.5" y1="936.0" x2="1617.5" y2="936.0" stroke="#133A26" stroke-width="1.7" marker-end="url(#arrowDark)"/>
-<rect x="1620.5" y="910" width="150" height="52" rx="8" fill="#14245A" stroke="#FAF8F2" stroke-width="1.5"/>
-<text x="1695.5" y="931.0" font-size="8.4" font-weight="800" fill="#FAF8F2" text-anchor="middle" >L8 · ceiling · council of 12</text>
-<text x="1695.5" y="947.0" font-size="6.9" font-weight="600" fill="#FAF8F2" text-anchor="middle" >global limit · refutes</text>
-<text x="310.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >report</text>
-<text x="473.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >handshake quorum</text>
-<text x="636.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="799.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="962.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="1125.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="1288.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="1451.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<text x="1614.0" y="906.0" font-size="6.4" font-weight="700" fill="#6B8A74" text-anchor="middle" >pass</text>
-<rect x="56" y="978" width="1812" height="28" rx="8" fill="#FBEEE1" stroke="#D9822B" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="70.0" y="996.0" font-size="8.4" font-weight="800" fill="#A65E18" >FAIL / NO QUORUM</text>
-<text x="200.0" y="996.0" font-size="8.4" font-weight="700" fill="#A65E18" >L1 no quorum · L2–L7 fail → refused · no counter-decision   |   refused → nothing exists · never decidable, not overruled   |   L8 survived 8 rounds ↔ refutes</text>
-<text x="56.0" y="1024.0" font-size="8.4" font-weight="600" fill="#4E685A" >L1–L6: each council elects two co-chairs (imperative mandate, recallable at any time) who carry its voice upward. L2–L8 and every committee may check, refuse to attest, or fail a handshake. None of them may decide.</text>
-<text x="56.0" y="1038.0" font-size="8.2" font-weight="600" fill="#7A8A7C" >Commit classes: R read/verify · A append-only attest/refutation · M mandate/membership (SAS) · W binding norm commit (L1 only) · /norms = R+A check/refuse (executive, no address) · /wot = R only</text>
-</g>
-<text x="48" y="1072" font-size="9.4" font-weight="500" fill="#7A8A7C">Merged static SVG · Doughnut Economics (Kate Raworth) &amp; DEAL · canon: docs/CONCEPT.md · levels L0–L8 = u8 cascade (human = true → false / refute)</text>
+<line x1="48" y1="1016" x2="1872" y2="1016" stroke="#DDE5D8" stroke-width="1"/>
+<text x="48.0" y="1046.0" font-size="9.4" font-weight="600" fill="#6F8578" >Sources: Elinor Ostrom, Governing the Commons (1990) · Kate Raworth, Doughnut Economics (2017) · Hans Kelsen, Pure Theory of Law (1934) · R38ET, docs/CONCEPT.md</text>
+<text x="48.0" y="1062.0" font-size="8.8" font-weight="500" fill="#7A8A7C" >Reading direction: table (L8→L0) → row bands → doughnut bands; separate upper arc: level icons. Colours follow doughnut-u8-ladder.svg.</text>
 </svg>
