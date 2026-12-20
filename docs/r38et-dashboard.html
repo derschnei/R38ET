@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R38ET · Architecture Dashboard &amp; Ladder Explorer</title>
-<meta name="description" content="R38ET architecture consolidated: the nine values L0–L8 between Ostrom's commons, Doughnut Economics and Kelsen's Stufenbau — poster, interactive ladder, braid to log₂ n, and who decides.">
+<title>R38ET · Architecture Dashboard · 1080p</title>
+<meta name="description" content="R38ET architecture at 1080p: interactive nine-values ladder L0–L8, the doughnut from shortfall to overshoot once, braid to log₂ n, who decides, and Ostrom's eight design principles.">
 <style>
   :root {
     --bg: #FAF8F2;
@@ -13,634 +13,515 @@
     --muted: #52695D;
     --faint: #7B8C81;
     --line: #E1DCCD;
-    --soft: #F3EFE4;
+    --soft: #F4F1E8;
     --orange: #C8641E;
     --orange-soft: #FBEEE1;
     --green: #0F6A38;
-    --safe: #6CB54E;
-    --ceiling: #0D4F2B;
-    --space: #0C163C;
-    --radius: 18px;
+    --radius: 14px;
     --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html, body { height: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font);
-    line-height: 1.55;
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+    overflow: hidden;
   }
-  a { color: inherit; text-decoration-color: #9AB3A4; text-underline-offset: 3px; }
-  a:hover { text-decoration-color: var(--orange); color: #0C2A1B; }
-  .wrap { width: min(1320px, calc(100% - 48px)); margin: 0 auto; }
-  @media (max-width: 680px) { .wrap { width: calc(100% - 28px); } }
+  a { color: inherit; text-decoration-color: #9AB3A4; text-underline-offset: 2px; }
+  a:hover { color: #0C2A1B; text-decoration-color: var(--orange); }
 
-  /* ---------- header ---------- */
-  header.top {
-    padding: 30px 0 18px;
+  /* ---------- 1920 x 1080 stage ---------- */
+  .app {
+    width: 100%;
+    height: 100vh;
+    padding: 12px 20px 8px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .topbar {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
+    gap: 18px;
+    min-height: 40px;
   }
-  .brandline { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-  .brandline svg { flex: none; }
-  .eyebrow {
-    font-size: 11.5px; font-weight: 800; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--muted);
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { flex: none; }
+  .brand h1 { margin: 0; font-size: 23px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+  .brand .lede { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .brand .ticker {
+    font-size: 9.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--orange); margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line);
   }
-  h1 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; }
-  .lede { margin: 10px 0 0; max-width: 72ch; color: var(--muted); font-size: 16.5px; }
-  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
   .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--card); text-decoration: none; font-weight: 700; font-size: 13px; color: var(--ink);
-    transition: border-color .15s, background .15s, transform .15s;
+    display: inline-flex; align-items: center; height: 29px; padding: 0 12px; border-radius: 99px;
+    border: 1px solid var(--line); background: var(--card); text-decoration: none;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap; transition: border-color .15s, transform .15s;
   }
-  .btn:hover { border-color: #B6C9BD; background: #FFFFFF; transform: translateY(-1px); }
+  .btn:hover { border-color: #AFC4B7; transform: translateY(-1px); }
   .btn.primary { background: var(--ink); border-color: var(--ink); color: #FAF8F2; }
-  .btn.primary:hover { background: #0C2A1B; }
-  nav.jump {
-    display: flex; flex-wrap: wrap; gap: 6px 18px;
-    padding: 12px 0 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    font-size: 13.5px; font-weight: 700;
+
+  .grid {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 12px;
   }
-  nav.jump a { text-decoration: none; color: var(--muted); }
-  nav.jump a:hover { color: var(--ink); }
+  .grid > :nth-child(1) { grid-column: 1; grid-row: 1; } /* ladder */
+  .grid > :nth-child(2) { grid-column: 2; grid-row: 1; } /* detail */
+  .grid > :nth-child(3) { grid-column: 1; grid-row: 2; } /* doughnut */
+  .grid > :nth-child(4) { grid-column: 2; grid-row: 2; } /* tabs */
 
-  /* ---------- sections ---------- */
-  section { padding: 38px 0 6px; }
-  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-  .sec-head h2 { margin: 0; font-size: clamp(22px, 2.5vw, 30px); letter-spacing: -0.015em; line-height: 1.15; }
-  .sec-head p { margin: 6px 0 0; max-width: 78ch; color: var(--muted); font-size: 14.5px; }
-  .kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--orange); margin-bottom: 5px; }
-
-  .card {
+  .panel {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: 0 1px 0 rgba(19, 58, 38, 0.03);
+    padding: 11px 14px 12px; min-height: 0; min-width: 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(19, 58, 38, .025);
   }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 7px; flex: none; }
+  .kicker { display: block; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 1px; }
+  h2 { margin: 0; font-size: 17px; line-height: 1.12; letter-spacing: -0.015em; font-weight: 800; }
+  .hint { margin: 0; color: var(--muted); font-size: 10.5px; text-align: right; }
 
-  /* ---------- poster ---------- */
-  .poster { padding: 10px; overflow: hidden; }
-  .poster img { display: block; width: 100%; height: auto; border-radius: 11px; background: #FAF8F2; }
-  .poster figcaption {
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 10px 8px 4px; color: var(--muted); font-size: 12.5px;
+  /* ---------- ladder table ---------- */
+  .table-wrap { flex: 1; min-height: 0; overflow: auto; border-radius: 9px; }
+  table.ladder { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 720px; }
+  table.ladder thead th {
+    position: sticky; top: 0; z-index: 1;
+    text-align: left; background: var(--ink); color: #F0F6F1; padding: 8px 10px;
+    font-size: 9.2px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
   }
-
-  /* ---------- ladder table + detail ---------- */
-  .ladder-grid { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(300px, .9fr); gap: 18px; align-items: start; }
-  @media (max-width: 1180px) { .ladder-grid { grid-template-columns: 1fr; } }
-  .table-card { overflow: hidden; }
-  .table-scroll { overflow-x: auto; }
-  table.ladder { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 840px; }
-  table.ladder th {
-    text-align: left; padding: 11px 10px; background: var(--ink); color: #EFF5EF;
-    font-size: 10px; letter-spacing: .09em; text-transform: uppercase; font-weight: 800; white-space: nowrap;
-  }
-  table.ladder td { padding: 10px 10px; border-top: 1px solid #EEEAE0; vertical-align: top; }
-  table.ladder tbody tr { cursor: pointer; transition: background .12s; }
+  table.ladder thead th:first-child { border-radius: 8px 0 0 0; }
+  table.ladder thead th:last-child { border-radius: 0 8px 0 0; }
+  table.ladder td { padding: 9px 10px; border-bottom: 1px solid #EEEAE0; vertical-align: middle; }
+  table.ladder tbody tr { cursor: pointer; transition: background .12s; outline: none; }
   table.ladder tbody tr:hover { background: #FAFBF8; }
-  table.ladder tbody tr:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+  table.ladder tbody tr:focus-visible { background: #F6F4EC; box-shadow: inset 0 0 0 2px var(--orange); }
   table.ladder tbody tr.active { background: #F7F5EE; box-shadow: inset 4px 0 0 var(--row-chip, var(--ink)); }
-  .lv-badge {
-    display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  .lv-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .swatch { width: 8px; height: 28px; border-radius: 3px; flex: none; border: 1px solid rgba(19,58,38,.10); }
+  .board-name { font-weight: 800; display: block; line-height: 1.15; white-space: nowrap; }
+  .board-sub { color: var(--faint); font-size: 10.5px; display: block; margin-top: 1px; white-space: nowrap; }
+  .ostrom-ref { font-weight: 700; display: block; line-height: 1.2; }
+  .open-tag {
+    display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 99px;
+    background: var(--orange-soft); border: 1px solid #E7C5A5; color: #9A531C;
+    font-size: 9px; font-weight: 800; white-space: nowrap;
   }
-  .swatch { width: 11px; height: 30px; border-radius: 4px; flex: none; border: 1px solid rgba(19,58,38,.12); }
-  .board-name { font-weight: 800; display: block; line-height: 1.25; }
-  .board-sub { display: block; color: var(--faint); font-size: 11.5px; margin-top: 2px; }
-  .ostrom-tag { display: block; font-weight: 700; }
-  .ostrom-open { display: inline-block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #A85A1E; background: var(--orange-soft); border: 1px solid #E7C5A5; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
-  .pill { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: var(--soft); border: 1px solid var(--line); white-space: nowrap; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
 
-  .detail { padding: 18px 18px 16px; position: sticky; top: 12px; }
-  @media (max-width: 1180px) { .detail { position: static; } }
-  .detail-head { display: flex; align-items: flex-start; gap: 13px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
-  .detail-chip { width: 47px; height: 47px; border-radius: 13px; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 13.5px; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
-  .detail-head h3 { margin: 0; font-size: 20px; line-height: 1.15; letter-spacing: -0.01em; }
-  .detail-head p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
-  .detail dl { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 8px 12px; margin: 13px 0 0; font-size: 12.8px; }
-  .detail dt { margin: 0; color: var(--faint); font-weight: 800; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; padding-top: 2px; }
-  .detail dd { margin: 0; font-weight: 600; }
-  .detail dd small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 1px; }
-  .detail .band-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .band-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid rgba(0,0,0,.12); }
-  .detail-foot { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-  .detail-foot code { font-size: 11.5px; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+  /* ---------- detail ---------- */
+  .detail-head { display: flex; align-items: center; gap: 11px; padding-bottom: 8px; border-bottom: 1px solid var(--line); flex: none; }
+  .detail-chip { width: 40px; height: 40px; border-radius: 11px; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 12px; flex: none; }
+  .detail-head h3 { margin: 0; font-size: 19px; line-height: 1.08; letter-spacing: -0.01em; }
+  .detail-head p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+  .detail-props { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 7px; margin-top: 8px; }
+  .prop { background: var(--soft); border: 1px solid #EBE6DA; border-radius: 9px; padding: 6px 9px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .prop dt { font-size: 8.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .prop dd { margin: 2px 0 0; font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .prop dd small { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; margin-top: 1px; }
 
-  /* ---------- doughnut bands ---------- */
-  .doughnut-grid { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); gap: 22px; align-items: center; padding: 20px 22px; }
-  @media (max-width: 820px) { .doughnut-grid { grid-template-columns: 1fr; } }
-  .doughnut-fig { width: 100%; max-width: 330px; margin: 0 auto; }
-  .doughnut-fig svg { display: block; width: 100%; height: auto; }
-  .bands { display: grid; gap: 8px; }
-  .band-row {
-    display: grid; grid-template-columns: 12px 224px minmax(0, 1fr); gap: 12px; align-items: center;
-    border: 1px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #FFFEFB;
+  /* ---------- doughnut: shortfall -> overshoot ---------- */
+  .band-summary { margin: 0 0 5px; color: var(--muted); font-size: 11px; line-height: 1.35; flex: none; }
+  .doughnut-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .doughnut-fig { margin: 0; display: grid; place-items: center; }
+  .doughnut-fig svg { width: 218px; height: 218px; display: block; }
+  ol.band-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: center; }
+  .band-step {
+    display: grid; grid-template-columns: 20px 9px 150px minmax(0, 1fr); gap: 7px; align-items: center;
+    padding: 4px 7px; border: 1px solid #EFEBE0; border-radius: 8px; background: #FFFEFB;
   }
-  @media (max-width: 640px) { .band-row { grid-template-columns: 12px minmax(0, 1fr); } .band-row .band-zone { grid-column: 2; } }
-  .band-row .bar { align-self: stretch; border-radius: 99px; }
-  .band-row strong { font-size: 14px; }
-  .band-row .band-def { color: var(--muted); font-size: 13px; }
-  .band-row .band-zone { font-size: 11px; font-weight: 800; color: var(--faint); letter-spacing: .03em; }
+  .band-step .num { font-size: 9.5px; font-weight: 800; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .band-step .dot { width: 9px; height: 22px; border-radius: 3px; border: 1px solid rgba(19,58,38,.1); }
+  .band-step strong { font-size: 11.5px; line-height: 1.15; }
+  .band-step .def { color: var(--muted); font-size: 10.5px; line-height: 1.2; }
+  .band-step.main { background: #F4F9F2; border-color: #D4E5D6; }
 
-  /* ---------- braid ---------- */
-  .braid-card { padding: 18px 20px 16px; overflow: hidden; }
-  .braid-scroll { overflow-x: auto; }
-  .braid-fig { display: block; width: 100%; min-width: 760px; max-width: 1180px; height: auto; margin: 4px auto 0; }
-  .braid-dot { cursor: pointer; transition: r .15s, stroke-width .15s; }
-  .braid-dot:hover { stroke: var(--ink); stroke-width: 2; }
-  .braid-dot.active { stroke: var(--ink); stroke-width: 2.4; }
-  .braid-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-  @media (max-width: 820px) { .braid-notes { grid-template-columns: 1fr; } }
-  .note { background: var(--soft); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; color: var(--muted); }
-  .note strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 12.5px; }
-
-  /* ---------- who decides ---------- */
-  .flow-grid { display: grid; grid-template-columns: minmax(270px, .85fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
-  @media (max-width: 960px) { .flow-grid { grid-template-columns: 1fr; } }
-  .committees { padding: 18px 18px 16px; }
-  .committees h3 { margin: 0 0 3px; font-size: 17px; }
-  .committees .sub { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; }
-  .committees .tagline { font-size: 12px; color: var(--muted); margin: 0 0 12px; padding: 8px 10px; border-radius: 10px; background: #F5F8F3; border: 1px dashed #BFD4C4; }
-  .domain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .domain-list li { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid #EEEAE0; font-size: 12.8px; }
-  .domain-list li:first-child { border-top: 0; }
-  .domain-list b { font-weight: 800; }
-  .domain-list span { color: var(--muted); }
-  .committees .fine { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-
-  .flow-card { padding: 18px 18px 16px; }
-  .flow-card h3 { margin: 0 0 3px; font-size: 17px; }
-  .flow-card .sub { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
-  .flow-layout { display: grid; grid-template-columns: minmax(0, 1fr) 158px; gap: 14px; align-items: start; }
-  @media (max-width: 640px) { .flow-layout { grid-template-columns: 1fr; } }
-  .flow-path { position: relative; display: grid; gap: 0; }
-  .flow-step {
-    position: relative; border: 1.5px solid #D5E3D8; background: #FBFDF9; border-radius: 11px;
-    padding: 8px 11px 8px 13px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 9px; align-items: center;
+  /* ---------- tabs ---------- */
+  .tabs-panel { padding-bottom: 10px; }
+  .tabs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; flex: none; }
+  .tabs { display: flex; gap: 3px; background: var(--soft); border: 1px solid #EAE5D8; padding: 3px; border-radius: 10px; }
+  .tab {
+    appearance: none; background: transparent; border: 0; cursor: pointer; color: var(--muted);
+    font: inherit; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 7px; white-space: nowrap;
+    transition: background .12s, color .12s;
   }
-  .flow-step .lv { font-weight: 800; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .flow-step b { display: block; font-size: 13px; line-height: 1.25; }
-  .flow-step small { display: block; color: var(--muted); font-size: 11.5px; }
-  .flow-step .verdict { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #8A5A34; background: var(--orange-soft); border-radius: 99px; padding: 2px 7px; white-space: nowrap; }
-  .flow-arrow { height: 17px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .flow-arrow::before { content: ""; width: 1.5px; height: 100%; background: #C8D9CC; }
-  .flow-diamond { border-color: #BBD3C2; background: #F6FAF5; }
-  .flow-decision { border-color: #133A26; background: #133A26; color: #F4FAF5; }
-  .flow-decision .lv { color: #A9C9B2; }
-  .flow-decision small { color: #C4DACB; }
-  .flow-decision .verdict { color: #133A26; background: #F7E8D9; }
-  .flow-refused {
-    border: 1.5px solid #E8B98A; background: #FFF7EE; border-radius: 12px; padding: 14px 12px;
-    text-align: center; position: sticky; top: 12px;
-  }
-  .flow-refused strong { display: block; color: var(--orange); font-size: 14px; }
-  .flow-refused span { display: block; color: #8A6B52; font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
-  .flow-rule { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-  .flow-rule b { color: var(--ink); }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); color: #FAF8F2; }
+  .tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+  .panes { flex: 1; min-height: 0; position: relative; }
+  .pane { position: absolute; inset: 0; display: none; min-height: 0; }
+  .pane.active { display: flex; flex-direction: column; }
 
-  /* ---------- Ostrom ---------- */
-  .ostrom-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 1000px) { .ostrom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ostrom-grid { grid-template-columns: 1fr; } }
-  .op { padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 13px; background: #FFFEFB; }
-  .op .num { display: inline-grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: var(--soft); font-weight: 800; font-size: 12px; margin-bottom: 6px; }
-  .op strong { display: block; font-size: 13.5px; line-height: 1.25; }
-  .op p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-  .op .where { display: inline-block; margin-top: 8px; font-size: 10.5px; font-weight: 800; color: var(--green); background: #E9F2E8; padding: 2px 7px; border-radius: 99px; }
+  /* braid pane */
+  .braid-fig { width: 100%; max-width: 730px; height: auto; display: block; margin: 6px auto 0; flex: none; }
+  .braid-hit { cursor: pointer; transition: stroke-width .12s, r .12s; }
+  .braid-hit:hover { stroke: var(--ink); stroke-width: 2; }
+  .braid-hit.active { stroke: var(--ink); stroke-width: 2.5; }
+  .pane-note { margin: 6px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.3; flex: none; }
+
+  /* flow pane */
+  .flow-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 11px; }
+  .mini-title { font-size: 11px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .mini-title span { font-size: 9.5px; color: var(--faint); font-weight: 700; }
+  .mini-committees { display: flex; flex-direction: column; min-height: 0; }
+  .mini-committees ul { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; align-content: start; }
+  .mini-committees li { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid #EEEAE0; font-size: 10.5px; }
+  .mini-committees li b { font-weight: 800; white-space: nowrap; }
+  .mini-committees li span { color: var(--muted); font-size: 9.5px; text-align: right; line-height: 1.15; }
+  .mini-committees .fine { margin: 6px 0 0; padding-top: 5px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9.5px; line-height: 1.3; }
+  .mini-flow { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .flow-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 106px; gap: 8px; align-items: stretch; }
+  ol.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+  .chain li {
+    display: grid; grid-template-columns: 25px minmax(0, 1fr) auto; gap: 5px; align-items: baseline;
+    padding: 2px 5px; border-radius: 6px; font-size: 10.5px; line-height: 1.15; background: #FBFCF9;
+  }
+  .chain li:nth-child(even) { background: #F6F9F4; }
+  .chain li.decision { background: var(--ink); color: #F4FAF5; }
+  .chain li.decision .lv { color: #A9C9B2; }
+  .chain li.decision .desc { color: #C8DDCF; }
+  .chain .lv { font-weight: 800; font-size: 9.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .chain b { font-weight: 800; }
+  .chain .desc { color: var(--muted); font-size: 9.8px; }
+  .chain .flag { font-size: 8.5px; font-weight: 800; letter-spacing: .03em; color: #9A531C; background: var(--orange-soft); border-radius: 99px; padding: 0 5px; white-space: nowrap; }
+  .chain li.decision .flag { background: #F7E8D9; }
+  .refused {
+    border: 1px solid #E8B98A; background: #FFF7EE; border-radius: 9px; padding: 7px 7px;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+  }
+  .refused strong { color: var(--orange); font-size: 11.5px; }
+  .refused span { color: #8A6B52; font-size: 9.3px; line-height: 1.3; margin-top: 3px; }
+  .flow-fine { margin: 5px 0 0; padding-top: 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9.5px; line-height: 1.3; flex: none; }
+
+  /* Ostrom pane */
+  .ostrom-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .op { border: 1px solid #EAE5D8; background: #FFFEFB; border-radius: 9px; padding: 9px 10px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .op .top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .op .num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--soft); font-size: 10px; font-weight: 800; flex: none; }
+  .op strong { font-size: 12px; line-height: 1.15; }
+  .op p { margin: 2px 0 0; color: var(--muted); font-size: 10.8px; line-height: 1.32; }
+  .op .tag { margin-top: 5px; display: inline-block; align-self: flex-start; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: #E9F2E8; color: var(--green); }
   .op.open { border-color: #E6BC8F; background: #FFF9F1; }
-  .op.open .where { color: #9A531C; background: #FBE8D6; }
+  .op.open .tag { background: #FBE8D6; color: #9A531C; }
 
-  /* ---------- sources / footer ---------- */
-  .sources { padding: 20px 22px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
-  @media (max-width: 760px) { .sources { grid-template-columns: 1fr; } }
-  .sources h3 { margin: 0 0 9px; font-size: 14px; letter-spacing: .01em; }
-  .sources ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-  .sources li { margin: 3px 0; }
-  .filelist { list-style: none; padding: 0 !important; }
-  .filelist li { padding: 7px 0; border-top: 1px solid #EEEAE0; }
-  .filelist li:first-child { border-top: 0; padding-top: 0; }
-  .filelist code { background: var(--soft); padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
-  footer.page { padding: 26px 0 38px; color: var(--faint); font-size: 12px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  footer.page .right { text-align: right; }
+  /* ---------- footer ---------- */
+  .footbar { display: flex; justify-content: space-between; gap: 14px; color: var(--faint); font-size: 9.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+  .footbar span { overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- smaller screens: fall back to scrollable page ---------- */
+  @media (max-width: 1500px), (max-height: 850px) {
+    body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    .grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .grid > :nth-child(n) { grid-column: 1; grid-row: auto; }
+    .panel { min-height: 0; }
+    .ladder-panel { min-height: 520px; }
+    .detail-panel { min-height: 360px; }
+    .doughnut-panel { min-height: 330px; }
+    .tabs-panel { min-height: 390px; }
+    .footbar { white-space: normal; flex-wrap: wrap; }
+  }
+  @media (max-width: 700px) {
+    .app { padding: 12px; }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .brand .ticker { display: none; }
+    .doughnut-body { grid-template-columns: 1fr; }
+    .flow-grid { grid-template-columns: 1fr; }
+    .ostrom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media print {
-    .top-actions, nav.jump { display: none; }
-    body { background: #FFFFFF; }
-    .card { box-shadow: none; }
+    body { overflow: visible; background: #FFFFFF; }
+    .app { height: auto; }
+    .actions { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
 
-  <header class="top">
-    <div>
-      <div class="brandline">
-        <svg width="58" height="24" viewBox="0 0 58 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="10" cy="12" r="7.4" stroke="#133A26" stroke-width="1.8"/>
-          <circle cx="10" cy="12" r="2.4" fill="#133A26"/>
-          <circle cx="23" cy="12" r="7.4" stroke="#133A26" stroke-width="1.8"/>
-        </svg>
-        <span class="eyebrow">R38ET · docs/CONCEPT.md</span>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="52" height="22" viewBox="0 0 52 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="9" cy="11" r="6.6" stroke="#133A26" stroke-width="1.7"/>
+        <circle cx="9" cy="11" r="2.1" fill="#133A26"/>
+        <circle cx="21" cy="11" r="6.6" stroke="#133A26" stroke-width="1.7"/>
+      </svg>
+      <div>
+        <h1>Architecture dashboard <span class="ticker">R38ET · 1080p</span></h1>
+        <p class="lede">Nine values L0–L8 between commons, doughnut and Stufenbau — interactive, one screen.</p>
       </div>
-      <h1>Architecture dashboard</h1>
-      <p class="lede">Nine values <strong>L0–L8</strong> between Ostrom's commons, Raworth's doughnut and Kelsen's <em>Stufenbau</em> — one static poster and one interactive explorer.</p>
     </div>
-    <div class="top-actions">
+    <nav class="actions" aria-label="Files">
       <a class="btn primary" href="r38et-merged-1080p.svg">Poster SVG</a>
       <a class="btn" href="CONCEPT.md">CONCEPT.md</a>
-      <a class="btn" href="#ladder">Ladder L0–L8</a>
-      <a class="btn" href="#sources">Sources</a>
-    </div>
+      <a class="btn" href="archive/">Archive</a>
+    </nav>
   </header>
 
-  <nav class="jump" aria-label="Sections">
-    <a href="#poster">Poster</a>
-    <a href="#ladder">Ladder · L0–L8</a>
-    <a href="#doughnut">Doughnut bands</a>
-    <a href="#braid">Braid · n → log₂ n</a>
-    <a href="#decides">Who decides</a>
-    <a href="#ostrom">Ostrom P1–P8</a>
-    <a href="#sources">Sources &amp; files</a>
-  </nav>
+  <main class="grid">
 
-  <!-- ================= POSTER ================= -->
-  <section id="poster">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">One poster</span>
-        <h2>The norm ladder between commons, doughnut and Stufenbau</h2>
+    <!-- ============ 1. LADDER ============ -->
+    <section class="panel ladder-panel" aria-labelledby="ladder-title">
+      <div class="p-head">
+        <div>
+          <span class="kicker">Interactive ladder</span>
+          <h2 id="ladder-title">The nine values · L0–L8</h2>
+        </div>
+        <p class="hint">Select a row — the remaining contract appears at right.</p>
       </div>
-    </div>
-    <figure class="card poster" style="margin:0">
-      <img src="r38et-merged-1080p.svg" width="1920" height="1080" alt="R38ET norm ladder poster: table rows L8 to L0 with architectural aspects and Ostrom references on the left; a 90-degree fan of doughnut bands whose pastel row bands continue into nine icons with board names on the right.">
-      <figcaption>
-        <span><strong>r38et-merged-1080p.svg</strong> · 1920×1080 · all lettering and emoji outlined as vector paths</span>
-        <span>Left: ladder + Kelsen Stufenbau + Ostrom P1–P8. Right: doughnut fan with nine icon bands.</span>
-      </figcaption>
-    </figure>
-  </section>
+      <div class="table-wrap">
+        <table class="ladder" aria-label="R38ET ladder L0 to L8">
+          <thead>
+            <tr>
+              <th scope="col">Level</th>
+              <th scope="col">Board</th>
+              <th scope="col">Architectural aspect</th>
+              <th scope="col">Ostrom reference</th>
+              <th scope="col">Quorum</th>
+            </tr>
+          </thead>
+          <tbody id="ladder-body"></tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- ================= LADDER ================= -->
-  <section id="ladder">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Interactive</span>
-        <h2>The ladder · nine values L0–L8</h2>
-        <p>Select a row to inspect its duty, norm, committee, need, judicial instance and commit rights. The swatch is the pastel band that flows from the table to the icon on the poster.</p>
-      </div>
-    </div>
-    <div class="ladder-grid">
-      <div class="card table-card">
-        <div class="table-scroll">
-          <table class="ladder" aria-label="R38ET ladder L0 to L8">
-            <thead>
-              <tr>
-                <th scope="col">Level</th>
-                <th scope="col">Board</th>
-                <th scope="col">Architectural aspect</th>
-                <th scope="col">Ostrom</th>
-                <th scope="col">Quorum</th>
-                <th scope="col">Needs guaranteed</th>
-                <th scope="col">Judicial instance</th>
-              </tr>
-            </thead>
-            <tbody id="ladder-body"></tbody>
-          </table>
+    <!-- ============ 2. DETAIL ============ -->
+    <aside class="panel detail-panel" id="detail" aria-live="polite"></aside>
+
+    <!-- ============ 3. DOUGHNUT ============ -->
+    <section class="panel doughnut-panel" aria-labelledby="doughnut-title">
+      <div class="p-head">
+        <div>
+          <span class="kicker">Doughnut Economics · Kate Raworth</span>
+          <h2 id="doughnut-title">Shortfall → overshoot</h2>
         </div>
       </div>
-      <aside class="card detail" id="detail" aria-live="polite"></aside>
-    </div>
-  </section>
-
-  <!-- ================= DOUGHNUT ================= -->
-  <section id="doughnut">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Doughnut Economics · Kate Raworth</span>
-        <h2>Five bands around the commons</h2>
-        <p>An order is judged both by what it fails to provide (the shortfall below the social foundation) and by what it consumes to provide it (the overshoot beyond the ecological ceiling). Neither measure excuses the other.</p>
+      <p class="band-summary">An order is judged both by what it fails to provide and by what it consumes to provide it; neither measure excuses the other. Between floor and ceiling lies the safe and just space for humanity.</p>
+      <div class="doughnut-body">
+        <figure class="doughnut-fig">
+          <svg viewBox="0 0 260 260" role="img" aria-label="Doughnut cross-section from the shortfall hole through the social foundation and safe and just space to the ecological ceiling and outer overshoot.">
+            <defs>
+              <radialGradient id="holeGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFFDF7"/>
+                <stop offset="0.55" stop-color="#FBE7C2"/>
+                <stop offset="1" stop-color="#EFA88B"/>
+              </radialGradient>
+              <radialGradient id="safeGrad" gradientUnits="userSpaceOnUse" cx="130" cy="130" r="112">
+                <stop offset="0.25" stop-color="#A8D98A"/>
+                <stop offset="0.62" stop-color="#7CC25F"/>
+                <stop offset="1" stop-color="#5FAE48"/>
+              </radialGradient>
+              <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#060B20"/>
+                <stop offset="0.55" stop-color="#0C163C"/>
+                <stop offset="1" stop-color="#1A2C68"/>
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="128" fill="url(#spaceGrad)"/>
+            <g fill="#FFFFFF">
+              <circle cx="130" cy="4" r="1" opacity=".75"/><circle cx="205" cy="21" r=".8" opacity=".55"/>
+              <circle cx="247" cy="84" r="1" opacity=".7"/><circle cx="42" cy="37" r=".9" opacity=".55"/>
+              <circle cx="16" cy="111" r=".9" opacity=".65"/><circle cx="245" cy="176" r=".9" opacity=".55"/>
+              <circle cx="75" cy="250" r=".9" opacity=".55"/><circle cx="185" cy="246" r=".8" opacity=".6"/>
+              <circle cx="172" cy="11" r=".8" opacity=".65"/>
+            </g>
+            <circle cx="130" cy="130" r="119" fill="#0D4F2B"/>
+            <circle cx="130" cy="130" r="109" fill="url(#safeGrad)"/>
+            <circle cx="130" cy="130" r="28.5" fill="#0F6A38"/>
+            <circle cx="130" cy="130" r="20.8" fill="url(#holeGrad)"/>
+            <!-- clean separators -->
+            <circle cx="130" cy="130" r="119" fill="none" stroke="#FAF8F2" stroke-width="1.2" opacity=".85"/>
+            <circle cx="130" cy="130" r="109" fill="none" stroke="#FAF8F2" stroke-width="1.1" opacity=".85"/>
+            <circle cx="130" cy="130" r="28.5" fill="none" stroke="#FAF8F2" stroke-width="1" opacity=".85"/>
+            <circle cx="130" cy="130" r="20.8" fill="none" stroke="#FAF8F2" stroke-width="1" opacity=".85"/>
+            <text x="130" y="134" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="9" font-weight="800" fill="#7A3E00">L0</text>
+            <text x="130" y="76" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#0E3B16" letter-spacing="1.1">SAFE AND JUST SPACE</text>
+          </svg>
+        </figure>
+        <ol class="band-list" aria-label="From shortfall to overshoot">
+          <li class="band-step">
+            <span class="num">1</span><span class="dot" style="background:linear-gradient(135deg,#FBE7C2,#EFA88B)"></span>
+            <strong>Shortfall</strong>
+            <span class="def">deprivation below the floor — the hole at the centre</span>
+          </li>
+          <li class="band-step">
+            <span class="num">2</span><span class="dot" style="background:#0F6A38"></span>
+            <strong>Social foundation</strong>
+            <span class="def">essentials of a good life — no one falls below</span>
+          </li>
+          <li class="band-step main">
+            <span class="num">3</span><span class="dot" style="background:linear-gradient(135deg,#A8D98A,#5FAE48)"></span>
+            <strong>Safe and just space for humanity</strong>
+            <span class="def">socially just · ecologically safe</span>
+          </li>
+          <li class="band-step">
+            <span class="num">4</span><span class="dot" style="background:#0D4F2B"></span>
+            <strong>Ecological ceiling</strong>
+            <span class="def">nine planetary boundaries — no level crosses</span>
+          </li>
+          <li class="band-step">
+            <span class="num">5</span><span class="dot" style="background:linear-gradient(135deg,#060B20,#1A2C68)"></span>
+            <strong>Overshoot</strong>
+            <span class="def">beyond the ecological ceiling — earth-system damage</span>
+          </li>
+        </ol>
       </div>
-    </div>
-    <div class="card doughnut-grid">
-      <figure class="doughnut-fig" style="margin:0">
-        <svg viewBox="0 0 320 320" role="img" aria-label="Doughnut cross-section with shortfall at the centre, social foundation, safe and just space, ecological ceiling and starry overshoot outside.">
-          <defs>
-            <radialGradient id="holeGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#FFFDF7"/>
-              <stop offset="0.55" stop-color="#FBE7C2"/>
-              <stop offset="1" stop-color="#EFA88B"/>
-            </radialGradient>
-            <radialGradient id="safeGrad" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="140">
-              <stop offset="0.24" stop-color="#A8D98A"/>
-              <stop offset="0.62" stop-color="#7CC25F"/>
-              <stop offset="1" stop-color="#5FAE48"/>
-            </radialGradient>
-            <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#060B20"/>
-              <stop offset="0.55" stop-color="#0C163C"/>
-              <stop offset="1" stop-color="#1A2C68"/>
-            </linearGradient>
-          </defs>
-          <circle cx="160" cy="160" r="160" fill="url(#spaceGrad)"/>
-          <g fill="#FFFFFF">
-            <circle cx="160" cy="12" r="1.2" opacity=".8"/><circle cx="236" cy="27" r="1" opacity=".6"/>
-            <circle cx="293" cy="80" r="1.3" opacity=".75"/><circle cx="63" cy="46" r="1" opacity=".55"/>
-            <circle cx="33" cy="110" r="1.1" opacity=".7"/><circle cx="286" cy="170" r=".9" opacity=".55"/>
-            <circle cx="49" cy="232" r="1.2" opacity=".6"/><circle cx="108" cy="300" r="1" opacity=".65"/>
-            <circle cx="224" cy="296" r="1.1" opacity=".55"/><circle cx="222" cy="20" r=".85" opacity=".7"/>
-            <circle cx="298" cy="128" r=".8" opacity=".5"/><circle cx="27" cy="178" r=".85" opacity=".5"/>
-          </g>
-          <circle cx="160" cy="160" r="149.5" fill="#0D4F2B"/>
-          <circle cx="160" cy="160" r="136.9" fill="url(#safeGrad)"/>
-          <circle cx="160" cy="160" r="35.7" fill="#0F6A38"/>
-          <circle cx="160" cy="160" r="26.2" fill="url(#holeGrad)" stroke="#F6D7B0" stroke-width="1.5"/>
-          <circle cx="160" cy="160" r="149.5" fill="none" stroke="#FAF8F2" stroke-width="1.4" opacity=".8"/>
-          <circle cx="160" cy="160" r="136.9" fill="none" stroke="#FAF8F2" stroke-width="1.3" opacity=".8"/>
-          <circle cx="160" cy="160" r="35.7" fill="none" stroke="#FAF8F2" stroke-width="1.2" opacity=".8"/>
-          <circle cx="160" cy="160" r="26.2" fill="none" stroke="#FAF8F2" stroke-width="1.2" opacity=".8"/>
-          <text x="160" y="164" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="800" fill="#7A3E00">L0</text>
-          <text x="160" y="112" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="800" fill="#0E3B16" letter-spacing="1.5">SAFE AND JUST SPACE</text>
-        </svg>
-      </figure>
-      <div class="bands" id="bands"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= BRAID ================= -->
-  <section id="braid">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">n → log₂ n</span>
-        <h2>Braid (Zopf) · council size to bits</h2>
-        <p>The rainbow table bends through a 90° arc into the input layer; nine strands braid down to the output scale. The position on the axis is log₂ of council size, 0–8 bits. Select a marker or a table row to highlight the same level.</p>
+    <!-- ============ 4. TABS ============ -->
+    <section class="panel tabs-panel" aria-label="Mechanism details">
+      <div class="tabs-head">
+        <div class="tabs" role="tablist" aria-label="Mechanism views">
+          <button class="tab" id="tab-braid" role="tab" aria-selected="false" aria-controls="pane-braid" data-tab="braid">Braid · n → log₂ n</button>
+          <button class="tab" id="tab-flow" role="tab" aria-selected="false" aria-controls="pane-flow" data-tab="flow">Who decides</button>
+          <button class="tab" id="tab-ostrom" role="tab" aria-selected="true" aria-controls="pane-ostrom" data-tab="ostrom">Ostrom P1–P8</button>
+        </div>
       </div>
-    </div>
-    <div class="card braid-card">
-      <div class="braid-scroll">
-        <svg class="braid-fig" viewBox="0 0 1040 230" role="img" aria-label="Output scale from 0 to 8 bits with level markers: L0 at 0, L8 at 3.59, L2 to L6 near 4.09, L1 at 4.17 and L7 at 7.64.">
-          <!-- scale -->
-          <line x1="60" y1="150" x2="990" y2="150" stroke="#B9C8BD" stroke-width="2"/>
-          <g font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#7B8C81" text-anchor="middle">
-            <line x1="70" y1="150" x2="70" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="70" y="178">0</text>
-            <line x1="183.75" y1="150" x2="183.75" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="183.75" y="178">1</text>
-            <line x1="297.5" y1="150" x2="297.5" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="297.5" y="178">2</text>
-            <line x1="411.25" y1="150" x2="411.25" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="411.25" y="178">3</text>
-            <line x1="525" y1="150" x2="525" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="525" y="178">4</text>
-            <line x1="638.75" y1="150" x2="638.75" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="638.75" y="178">5</text>
-            <line x1="752.5" y1="150" x2="752.5" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="752.5" y="178">6</text>
-            <line x1="866.25" y1="150" x2="866.25" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="866.25" y="178">7</text>
-            <line x1="980" y1="150" x2="980" y2="160" stroke="#B9C8BD" stroke-width="1.5"/><text x="980" y="178">8</text>
-          </g>
-          <text x="60" y="204" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#7B8C81" letter-spacing=".12em">OUTPUT · log₂ n in bits · 0 = base · 8 = limit</text>
 
-          <!-- L0 base diamond -->
-          <g data-braid="L0">
-            <path class="braid-dot" data-r="7" d="M70 137 L83 150 L70 163 L57 150 Z" fill="#C9362B" stroke="#FAF8F2" stroke-width="1.5"/>
-            <text x="70" y="113" text-anchor="start" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#133A26">L0 · base · no n</text>
-          </g>
+      <div class="panes">
 
-          <!-- L1 slightly above the axis -->
-          <g data-braid="L1">
-            <line x1="544.4" y1="122" x2="544.4" y2="150" stroke="#E8822A" stroke-width="2"/>
-            <circle class="braid-dot" data-r="7" cx="544.4" cy="122" r="7" fill="#E8822A" stroke="#FAF8F2" stroke-width="1.8"/>
-            <text x="544.4" y="92" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#133A26">L1 · 18 → 4.17</text>
-          </g>
+        <!-- BRAID -->
+        <div class="pane" id="pane-braid" role="tabpanel" aria-labelledby="tab-braid">
+          <svg class="braid-fig" viewBox="0 0 760 218" role="img" aria-label="Braid output scale: log₂ of council size, 0 to 8 bits. L0 base at 0; L8 at 3.59; L2 to L6 near 4.09; L1 at 4.17; L7 at 7.64.">
+            <line x1="45" y1="140" x2="735" y2="140" stroke="#B9C8BD" stroke-width="2"/>
+            <g font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#7B8C81" text-anchor="middle">
+              <line x1="45" y1="140" x2="45" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="45" y="161">0</text>
+              <line x1="131.25" y1="140" x2="131.25" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="131.25" y="161">1</text>
+              <line x1="217.5" y1="140" x2="217.5" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="217.5" y="161">2</text>
+              <line x1="303.75" y1="140" x2="303.75" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="303.75" y="161">3</text>
+              <line x1="390" y1="140" x2="390" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="390" y="161">4</text>
+              <line x1="476.25" y1="140" x2="476.25" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="476.25" y="161">5</text>
+              <line x1="562.5" y1="140" x2="562.5" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="562.5" y="161">6</text>
+              <line x1="648.75" y1="140" x2="648.75" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="648.75" y="161">7</text>
+              <line x1="735" y1="140" x2="735" y2="148" stroke="#B9C8BD" stroke-width="1.4"/><text x="735" y="161">8</text>
+            </g>
+            <text x="45" y="207" font-family="Segoe UI, system-ui, sans-serif" font-size="9" font-weight="800" fill="#7B8C81" letter-spacing=".12em">OUTPUT · log₂ n in bits · 0 base · 8 limit</text>
 
-          <!-- L8 -->
-          <g data-braid="L8">
-            <circle class="braid-dot" data-r="7" cx="478.4" cy="150" r="7" fill="#14245A" stroke="#FAF8F2" stroke-width="1.8"/>
-            <text x="478.4" y="192" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#133A26">L8 · 12 → 3.59</text>
-          </g>
+            <!-- L0 -->
+            <path class="braid-hit" data-lv="L0" d="M45 130 L56 140 L45 150 L34 140 Z" fill="#C9362B" stroke="#FAF8F2" stroke-width="1.4"/>
+            <text x="45" y="103" text-anchor="start" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#133A26">L0 · base · no n</text>
 
-          <!-- L2–L6 cluster -->
-          <g>
-            <circle class="braid-dot" data-lv="L2" cx="527" cy="150" r="5.4" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1.4"/>
-            <circle class="braid-dot" data-lv="L3" cx="531" cy="150" r="5.4" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1.4"/>
-            <circle class="braid-dot" data-lv="L4" cx="535" cy="150" r="5.4" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1.4"/>
-            <circle class="braid-dot" data-lv="L5" cx="539" cy="150" r="5.4" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1.4"/>
-            <circle class="braid-dot" data-lv="L6" cx="543" cy="150" r="5.4" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1.4"/>
-            <text x="548" y="192" text-anchor="start" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#133A26">L2–L6 · ~17 → 4.09</text>
-          </g>
+            <!-- L1 -->
+            <line x1="404.7" y1="112" x2="404.7" y2="140" stroke="#E8822A" stroke-width="1.8"/>
+            <circle class="braid-hit" data-lv="L1" cx="404.7" cy="112" r="6.4" fill="#E8822A" stroke="#FAF8F2" stroke-width="1.6"/>
+            <text x="404.7" y="92" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#133A26">L1 · 18 → 4.17</text>
 
-          <!-- L7 -->
-          <g data-braid="L7">
-            <circle class="braid-dot" data-r="7" cx="939.2" cy="150" r="7" fill="#1672BD" stroke="#FAF8F2" stroke-width="1.8"/>
-            <text x="939.2" y="126" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#133A26">L7 · ~200 → 7.64</text>
-          </g>
-        </svg>
-      </div>
-      <div class="braid-notes">
-        <div class="note"><strong>Reading the scale</strong>Hue = level (L0 red → L8 midnight blue). Position = log₂ n; the white core is the input layer at the left of the braid. L0 has no council size and sits at the base diamond.</div>
-        <div class="note"><strong>Six close points</strong>L2–L6 all sit near ~17 members → 4.09 bits, L1 at 18 → 4.17 bits. L8 = 12 → 3.59 bits, L7 = ~200 → 7.64 bits.</div>
-        <div class="note"><strong>Seven continents, grouping only</strong>L7 is ~200 national councils grouped over 7 continents; the group is not stored, only the scale value is. n is council size in bits.</div>
-      </div>
-    </div>
-  </section>
+            <!-- L8 -->
+            <circle class="braid-hit" data-lv="L8" cx="354.6" cy="140" r="6.4" fill="#14245A" stroke="#FAF8F2" stroke-width="1.6"/>
+            <text x="354.6" y="184" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#133A26">L8 · 12 → 3.59</text>
 
-  <!-- ================= WHO DECIDES ================= -->
-  <section id="decides">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Who decides</span>
-        <h2>Creation is L1's monopoly. Prevention is distributed.</h2>
-        <p>Only the handshake between L0 and an L1 plenum decides. L2–L8 and every committee may check, refuse to attest, or fail a handshake — none of them may decide.</p>
-      </div>
-    </div>
-    <div class="flow-grid">
-      <div class="card committees">
-        <h3>Committees</h3>
-        <p class="sub">The executive · seven per council</p>
-        <p class="tagline">Elected by the L1 decision — not appointed by the level it serves. Mandated by the council; executes what the council decided; recallable at any time.</p>
-        <ul class="domain-list">
-          <li><b>Housing</b><span>shelter, tenure, land</span></li>
-          <li><b>Health</b><span>care, water, sanitation</span></li>
-          <li><b>Education</b><span>schooling, research, libraries</span></li>
-          <li><b>Production</b><span>food, goods, energy</span></li>
-          <li><b>Transportation</b><span>roads, rail, shipping</span></li>
-          <li><b>Justice</b><span>dispute, sanction, remedy</span></li>
-          <li><b>Planetary stewardship</b><span>boundaries, climate, biodiversity</span></li>
-        </ul>
-        <p class="fine">Domains follow Doughnut Economics: social foundation inside, ecological ceiling outside. No address · no signature — a field in the council record, recalled by the council that made it.</p>
-      </div>
-      <div class="card flow-card">
-        <h3>The decision path</h3>
-        <p class="sub">A decision is a council commit at L1; above it every stage is a check, never a counter-decision.</p>
-        <div class="flow-layout">
-          <ol class="flow-path" style="list-style:none;margin:0;padding:0">
-            <li class="flow-step">
-              <span class="lv">L0</span>
-              <span><b>Human</b><small>means, cannot fully say</small></span>
-              <span></span>
-            </li>
-            <li class="flow-arrow">report</li>
-            <li class="flow-step">
-              <span class="lv">L1</span>
-              <span><b>Plenum Council</b><small>believes, may not check · co-chair ×2</small></span>
-              <span></span>
-            </li>
-            <li class="flow-arrow">handshake quorum</li>
-            <li class="flow-step flow-decision">
-              <span class="lv">●</span>
-              <span><b>Decision</b><small>council commit — the only signature · mandates committees</small></span>
-              <span class="verdict">binding</span>
-            </li>
-            <li class="flow-arrow">passes upward through checks</li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L2</span>
-              <span><b>Citizen Office</b><small>checks · co-chair ×2</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L3</span>
-              <span><b>City Municipality</b><small>compares · co-chair ×2</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L4</span>
-              <span><b>District</b><small>understands · co-chair ×2</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L5</span>
-              <span><b>Region</b><small>explains · co-chair ×2</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L6</span>
-              <span><b>National</b><small>coheres · co-chair ×2</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L7</span>
-              <span><b>Syntax Consensus</b><small>200 nations · 2/3 attestations</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-            <li class="flow-arrow"></li>
-            <li class="flow-step flow-diamond">
-              <span class="lv">L8</span>
-              <span><b>Council Codex</b><small>Council of 12 · global limit · refutes · survived 8 rounds</small></span>
-              <span class="verdict">fail →</span>
-            </li>
-          </ol>
-          <div class="flow-refused">
-            <strong>Refused</strong>
-            <span>no counter-decision<br>nothing exists<br>never decidable,<br>not overruled</span>
+            <!-- L2-L6 cluster -->
+            <circle class="braid-hit" data-lv="L2" cx="385" cy="140" r="4.7" fill="#F2C14E" stroke="#FAF8F2" stroke-width="1.2"/>
+            <circle class="braid-hit" data-lv="L3" cx="390" cy="140" r="4.7" fill="#4FAE55" stroke="#FAF8F2" stroke-width="1.2"/>
+            <circle class="braid-hit" data-lv="L4" cx="395" cy="140" r="4.7" fill="#2C7FD6" stroke="#FAF8F2" stroke-width="1.2"/>
+            <circle class="braid-hit" data-lv="L5" cx="400" cy="140" r="4.7" fill="#4A44A5" stroke="#FAF8F2" stroke-width="1.2"/>
+            <circle class="braid-hit" data-lv="L6" cx="405" cy="140" r="4.7" fill="#7B3FA0" stroke="#FAF8F2" stroke-width="1.2"/>
+            <text x="440" y="184" text-anchor="start" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#133A26">L2–L6 · ~17 → 4.09</text>
+
+            <!-- L7 -->
+            <circle class="braid-hit" data-lv="L7" cx="704" cy="140" r="6.4" fill="#1672BD" stroke="#FAF8F2" stroke-width="1.6"/>
+            <text x="704" y="113" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#133A26">L7 · ~200 → 7.64</text>
+          </svg>
+          <p class="pane-note">The rainbow table bends 90° into the input layer; nine strands braid down to the output scale. Position is log₂ of council size — hue is the level. Click a marker to select it in the ladder.</p>
+        </div>
+
+        <!-- FLOW -->
+        <div class="pane" id="pane-flow" role="tabpanel" aria-labelledby="tab-flow">
+          <div class="flow-grid">
+            <div class="mini-committees">
+              <div class="mini-title">Committees <span>the executive · seven per council</span></div>
+              <ul>
+                <li><b>Housing</b><span>shelter, tenure, land</span></li>
+                <li><b>Health</b><span>care, water, sanitation</span></li>
+                <li><b>Education</b><span>schooling, research, libraries</span></li>
+                <li><b>Production</b><span>food, goods, energy</span></li>
+                <li><b>Transportation</b><span>roads, rail, shipping</span></li>
+                <li><b>Justice</b><span>dispute, sanction, remedy</span></li>
+                <li><b>Planetary stewardship</b><span>boundaries, climate, biodiversity</span></li>
+              </ul>
+              <p class="fine">Elected by the L1 decision, not appointed by the level it serves. No address, no signature — a field in the council record, recalled by the council that made it.</p>
+            </div>
+            <div class="mini-flow">
+              <div class="mini-title">The decision path <span>creation is L1's monopoly · prevention is distributed</span></div>
+              <div class="flow-body">
+                <ol class="chain">
+                  <li><span class="lv">L0</span><span><b>Human</b> <span class="desc">means, cannot fully say</span></span><span class="flag">report</span></li>
+                  <li><span class="lv">L1</span><span><b>Plenum Council</b> <span class="desc">believes, may not check</span></span><span class="flag">handshake quorum</span></li>
+                  <li class="decision"><span class="lv">●</span><span><b>Decision</b> <span class="desc">council commit — the only signature</span></span><span class="flag">binding</span></li>
+                  <li><span class="lv">L2</span><span><b>Citizen Office</b> <span class="desc">checks</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L3</span><span><b>City Municipality</b> <span class="desc">compares</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L4</span><span><b>District</b> <span class="desc">understands</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L5</span><span><b>Region</b> <span class="desc">explains</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L6</span><span><b>National</b> <span class="desc">coheres</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L7</span><span><b>Syntax Consensus</b> <span class="desc">200 nations · 2/3 attestations</span></span><span class="flag">fail →</span></li>
+                  <li><span class="lv">L8</span><span><b>Council Codex</b> <span class="desc">Council of 12 · refutes</span></span><span class="flag">fail →</span></li>
+                </ol>
+                <div class="refused">
+                  <strong>Refused</strong>
+                  <span>no counter-decision<br>nothing exists<br>never decidable,<br>not overruled</span>
+                </div>
+              </div>
+              <p class="flow-fine">L1–L6: each council elects two co-chair delegates who carry its voice upward under imperative mandate, recallable at any time. A failed check anywhere above L1, or no quorum at the handshake, leads to the same refusal.</p>
+            </div>
           </div>
         </div>
-        <p class="flow-rule"><b>Imperative mandate.</b> L1–L6: each council elects two co-chairs who carry its voice upward — recallable at any time. <b>No quorum</b> at L1 or a failed handshake anywhere above leads to the same refusal: no counter-decision, nothing exists.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= OSTROM ================= -->
-  <section id="ostrom">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Elinor Ostrom · Governing the Commons (1990)</span>
-        <h2>Eight design principles · mapped onto the ladder</h2>
-        <p>The principles are the argument for the shape, not an extra layer. Nested enterprises (P8) is not merely a precursor — it is the ladder itself.</p>
-      </div>
-    </div>
-    <div class="ostrom-grid">
-      <div class="op">
-        <span class="num">1</span>
-        <strong>Clearly defined boundaries</strong>
-        <p>Who is in, what is governed, where the ceiling is.</p>
-        <span class="where">L8 defined ceiling · L0 boundary of the person</span>
-      </div>
-      <div class="op">
-        <span class="num">2</span>
-        <strong>Congruence with local conditions</strong>
-        <p>Rules fit the people and scale they govern.</p>
-        <span class="where">L6 framework scale · L3 local conditions</span>
-      </div>
-      <div class="op">
-        <span class="num">3</span>
-        <strong>Participation of the affected</strong>
-        <p>Those affected take part in making and modifying the rules.</p>
-        <span class="where">L5 affected participation</span>
-      </div>
-      <div class="op">
-        <span class="num">4</span>
-        <strong>Accountable monitoring</strong>
-        <p>Monitoring is accountable to the community, not to a rank.</p>
-        <span class="where">L4 accountable interpretation · L2 monitoring</span>
-      </div>
-      <div class="op open">
-        <span class="num">5</span>
-        <strong>Graduated sanctions</strong>
-        <p>Who may impose them, and how a judicial function works across levels, is currently open.</p>
-        <span class="where">Open question · L8 ceiling note</span>
-      </div>
-      <div class="op">
-        <span class="num">6</span>
-        <strong>Accessible conflict resolution</strong>
-        <p>Dispute resolution appears at L1; from there it runs up the ladder to the courts.</p>
-        <span class="where">L7 accessible conflict resolution</span>
-      </div>
-      <div class="op">
-        <span class="num">7</span>
-        <strong>Right to organise</strong>
-        <p>The recognised right of self-organisation, carried upward by mandate.</p>
-        <span class="where">L1 recognised right to organise</span>
-      </div>
-      <div class="op">
-        <span class="num">8</span>
-        <strong>Nested enterprises</strong>
-        <p>Decisions with consequences one level up are resolved by nesting rather than centralisation.</p>
-        <span class="where">All nine levels L0–L8 · bracket</span>
-      </div>
-    </div>
-  </section>
+        <!-- OSTROM -->
+        <div class="pane active" id="pane-ostrom" role="tabpanel" aria-labelledby="tab-ostrom">
+          <div class="ostrom-grid">
+            <article class="op">
+              <div class="top"><span class="num">1</span><strong>Defined boundaries</strong></div>
+              <p>Who is in, what is governed, where the boundary lies.</p>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">2</span><strong>Congruence with local conditions</strong></div>
+              <p>Rules fit the people and the scale they govern.</p>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">3</span><strong>Participation of the affected</strong></div>
+              <p>Those affected take part in making and modifying the rules.</p>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">4</span><strong>Accountable monitoring</strong></div>
+              <p>Monitoring answers to the community, not to rank.</p>
+            </article>
+            <article class="op open">
+              <div class="top"><span class="num">5</span><strong>Graduated sanctions</strong></div>
+              <p>Who may impose sanctions, and how, is currently open.</p>
+              <span class="tag">open question</span>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">6</span><strong>Accessible conflict resolution</strong></div>
+              <p>Dispute resolution runs up the ladder from dialogue at L1.</p>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">7</span><strong>Right to organise</strong></div>
+              <p>Recognised self-organisation, carried upward by mandate.</p>
+            </article>
+            <article class="op">
+              <div class="top"><span class="num">8</span><strong>Nested enterprises</strong></div>
+              <p>Consequences one level up are resolved by nesting, not centralisation.</p>
+              <span class="tag">all levels L0–L8</span>
+            </article>
+          </div>
+        </div>
 
-  <!-- ================= SOURCES ================= -->
-  <section id="sources">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Sources &amp; canonical files</span>
-        <h2>One SVG, one HTML</h2>
-        <p>Everything else lives in <a href="archive/">docs/archive/</a> as history. The active pair shares one vocabulary and one dataset.</p>
       </div>
-    </div>
-    <div class="card sources">
-      <div>
-        <h3>Sources</h3>
-        <ul>
-          <li>Elinor Ostrom, <em>Governing the Commons</em> (1990) — design principles P1–P8, nested enterprises.</li>
-          <li>Kate Raworth, <em>Doughnut Economics</em> (2017) · Doughnut Economics Action Lab — social foundation and ecological ceiling; planetary boundaries (Rockström et al., 2009; updated 2023).</li>
-          <li>Hans Kelsen, <em>Pure Theory of Law</em> (1934) — <em>Stufenbau</em>: <em>lex superior</em> downward, subsidiarity upward.</li>
-          <li>R38ET, <a href="CONCEPT.md">docs/CONCEPT.md</a> — the norm ladder, 15-sentence relational summary, <a href="CONCEPT.md#open-questions">Open Questions</a>.</li>
-          <li>Band colours: <code>docs/archive/doughnut-u8-ladder.svg</code> · starfield: <code>docs/archive/r38et-rainbow-roygbi-preview.svg</code>.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Canonical files</h3>
-        <ul class="filelist">
-          <li><a href="r38et-merged-1080p.svg"><code>docs/r38et-merged-1080p.svg</code></a><br>static poster · 1920×1080 · outlined text</li>
-          <li><a href="r38et-dashboard.html"><code>docs/r38et-dashboard.html</code></a><br>this interactive explorer · single file · offline</li>
-          <li><a href="CONCEPT.md"><code>docs/CONCEPT.md</code></a><br>the written mechanism · L0–L8 table + prose</li>
-          <li><a href="archive/"><code>docs/archive/</code></a><br>all retired previews and prototypes</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="page">
-    <span>R38ET · Architecture dashboard · docs/CONCEPT.md · one SVG + one HTML</span>
-    <span class="right">Doughnut Economics (Raworth) · Governing the Commons (Ostrom) · Pure Theory of Law (Kelsen)</span>
+  </main>
+
+  <footer class="footbar">
+    <span>Sources: Elinor Ostrom, Governing the Commons (1990) · Kate Raworth, Doughnut Economics (2017) · Hans Kelsen, Pure Theory of Law (1934) · R38ET docs/CONCEPT.md · one poster SVG + this HTML</span>
+    <span>Band colours &amp; starfield: docs/archive/</span>
   </footer>
 </div>
 
@@ -649,165 +530,150 @@ const LEVELS = [
   {
     lv: "L0", board: "Human", sub: "foundation · no council",
     duty: "means — cannot fully say",
-    norm: "Axiom: human = true · the person is the foundation",
-    committee: "— (no committee)",
-    need: "Human rights — the floor",
-    judicial: "—",
     ostrom: "P1 · boundary of the person", ostromSub: "",
-    n: "—", log2: "—", quorum: "—", cadence: "—",
+    quorum: "—",
+    norm: "Axiom: human = true · the person is the foundation",
+    need: "Human rights — the floor",
+    committee: "— (no committee)",
+    judicial: "—",
+    n: "—", log2: "—", cadence: "—",
     norms: "R · public norms",
     wot: "R+M · identity / relocation · SAS-attested",
-    band: "Shortfall", bandColor: "#D9822B", bandDesc: "personal shortfall protection · the hole",
-    fill: "#EFC3C6", chip: "#C9362B"
+    tint: "#EFC3C6", chip: "#C9362B"
   },
   {
     lv: "L1", board: "Plenum Council", sub: "plenum of 18 · two co-chairs",
     duty: "believe · report",
-    norm: "Local Agreements — densest norm",
-    committee: "Political Voice",
-    need: "Self-determination",
-    judicial: "Dialogue, no procedure",
     ostrom: "P7 · recognised right to organise", ostromSub: "",
-    n: "18", log2: "4.17", quorum: "Handshake", cadence: "event-driven",
+    quorum: "Handshake",
+    norm: "Local Agreements — densest norm",
+    need: "Self-determination",
+    committee: "Political Voice",
+    judicial: "Dialogue, no procedure",
+    n: "18", log2: "4.17", cadence: "event-driven",
     norms: "R+W · council commit — the only binding decision",
     wot: "R+M · co-chair · SAS co-sign",
-    band: "Social foundation", bandColor: "#0F6A38", bandDesc: "earth crust · essentials of a good life",
-    fill: "#F1D2BB", chip: "#E8822A"
+    tint: "#F1D2BB", chip: "#E8822A"
   },
   {
     lv: "L2", board: "Citizen Office", sub: "quarter · citizen office",
     duty: "check · wording",
-    norm: "District Directives",
-    committee: "Resource Distribution Workgroups",
-    need: "Belonging",
-    judicial: "Neighbourhood Council",
     ostrom: "P4 · accountable monitoring", ostromSub: "",
-    n: "~17", log2: "4.09", quorum: "51 %", cadence: "week",
+    quorum: "51 %",
+    norm: "District Directives",
+    need: "Belonging",
+    committee: "Resource Distribution Workgroups",
+    judicial: "Neighbourhood Council",
+    n: "~17", log2: "4.09", cadence: "week",
     norms: "R+A · wording check",
     wot: "R+M · co-chair election",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#EEE0B5", chip: "#F0B63C"
+    tint: "#EEE0B5", chip: "#F0B63C"
   },
   {
     lv: "L3", board: "City Municipality", sub: "city / municipality",
     duty: "compare · readings",
-    norm: "City Codes",
-    committee: "Housing, Health, Education Services",
-    need: "Belonging",
-    judicial: "Lay Assessor Court",
     ostrom: "P2 · congruence with local conditions", ostromSub: "",
-    n: "~17", log2: "4.09", quorum: "51 %", cadence: "month",
+    quorum: "51 %",
+    norm: "City Codes",
+    need: "Belonging",
+    committee: "Housing, Health, Education Services",
+    judicial: "Lay Assessor Court",
+    n: "~17", log2: "4.09", cadence: "month",
     norms: "R+A · comparison attest",
     wot: "R+M · co-chair election",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#C0E3C3", chip: "#3E9B4A"
+    tint: "#C0E3C3", chip: "#3E9B4A"
   },
   {
     lv: "L4", board: "District", sub: "district",
     duty: "understand · interpretation",
-    norm: "Regional Statutes",
-    committee: "Production & Infrastructure",
-    need: "Recognition",
-    judicial: "Administrative Tribunal",
     ostrom: "P4 · accountable interpretation", ostromSub: "",
-    n: "~17", log2: "4.09", quorum: "51 %", cadence: "month",
+    quorum: "51 %",
+    norm: "Regional Statutes",
+    need: "Recognition",
+    committee: "Production & Infrastructure",
+    judicial: "Administrative Tribunal",
+    n: "~17", log2: "4.09", cadence: "month",
     norms: "R+A · understanding attest",
     wot: "R+M · co-chair election",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#C0E8E2", chip: "#2C7FD6"
+    tint: "#C0E8E2", chip: "#2C7FD6"
   },
   {
     lv: "L5", board: "Region", sub: "bioregion",
     duty: "explain · formulation",
-    norm: "State Acts",
-    committee: "Transportation & Networks",
-    need: "Safety",
-    judicial: "Criminal / Civil Court",
     ostrom: "P3 · affected participation", ostromSub: "",
-    n: "~17", log2: "4.09", quorum: "51 %", cadence: "month",
+    quorum: "51 %",
+    norm: "State Acts",
+    need: "Safety",
+    committee: "Transportation & Networks",
+    judicial: "Criminal / Civil Court",
+    n: "~17", log2: "4.09", cadence: "month",
     norms: "R+A · explanation attest",
     wot: "R+M · co-chair election",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#BFDBEE", chip: "#4A44A5"
+    tint: "#BFDBEE", chip: "#4A44A5"
   },
   {
     lv: "L6", board: "National", sub: "earth · 7 continents",
     duty: "cohere · form",
-    norm: "Federal Law",
-    committee: "Justice & Social Equity",
-    need: "Education",
-    judicial: "Administrative Court",
     ostrom: "P2 · congruence at framework scale", ostromSub: "",
-    n: "~17", log2: "4.09", quorum: "2/3", cadence: "month",
+    quorum: "2/3",
+    norm: "Federal Law",
+    need: "Education",
+    committee: "Justice & Social Equity",
+    judicial: "Administrative Court",
+    n: "~17", log2: "4.09", cadence: "month",
     norms: "R+A · coherence attest",
     wot: "R+M · co-chair election",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#C5CBED", chip: "#7B3FA0"
+    tint: "#C5CBED", chip: "#7B3FA0"
   },
   {
     lv: "L7", board: "Syntax Consensus", sub: "~200 national councils",
     duty: "question · admissibility",
-    norm: "Continental Accords",
-    committee: "Peace / Continental Coordination",
-    need: "Health",
-    judicial: "Court of Appeal",
     ostrom: "P6 · accessible conflict resolution", ostromSub: "",
-    n: "~200", log2: "7.64", quorum: "2/3", cadence: "quarter",
+    quorum: "2/3",
+    norm: "Continental Accords",
+    need: "Health",
+    committee: "Peace / Continental Coordination",
+    judicial: "Court of Appeal",
+    n: "~200", log2: "7.64", cadence: "quarter",
     norms: "R+A · 2/3 syntax attest · no norm text",
     wot: "R+M · elect/recall Council 12 · ~200 national councils",
-    band: "Safe and just space for humanity", bandColor: "#6CB54E", bandDesc: "biosphere · L2–L7",
-    fill: "#D1C6EB", chip: "#1672BD"
+    tint: "#D1C6EB", chip: "#1672BD"
   },
   {
     lv: "L8", board: "Council Codex", sub: "Council of 12 · global ceiling",
     duty: "refute ¬text — binding limit",
-    norm: "Basic Human Rights — thinnest norm",
-    committee: "Planetary Committee",
-    need: "Basic needs (food, water, shelter)",
-    judicial: "Constitutional Court",
     ostrom: "P1 · defined ceiling", ostromSub: "P5 · open question",
-    n: "12", log2: "3.59", quorum: "100 %", cadence: "year",
+    quorum: "100 %",
+    norm: "Basic Human Rights — thinnest norm",
+    need: "Basic needs (food, water, shelter)",
+    committee: "Planetary Committee",
+    judicial: "Constitutional Court",
+    n: "12", log2: "3.59", cadence: "year",
     norms: "R+A · refutation ¬text · canon read-only",
     wot: "R · verify only · mandate only by L7",
-    band: "Ecological ceiling", bandColor: "#0D4F2B", bandDesc: "nine planetary boundaries · L8",
-    fill: "#DFC4E9", chip: "#14245A"
+    tint: "#DFC4E9", chip: "#14245A"
   }
-];
-
-const BANDS = [
-  { name: "Shortfall", def: "deprivation · below the floor", zone: "hole · 0–110", color: "linear-gradient(135deg,#FBE7C2,#EFA88B)", text: "#7A3E00" },
-  { name: "Social foundation", def: "essentials of a good life", zone: "110–150", color: "#0F6A38", text: "#FAF8F2" },
-  { name: "Safe and just space for humanity", def: "socially just · ecologically safe", zone: "150–575", color: "linear-gradient(135deg,#A8D98A,#5FAE48)", text: "#0E3B16" },
-  { name: "Ecological ceiling", def: "nine planetary boundaries", zone: "575–628", color: "#0D4F2B", text: "#FAF8F2" },
-  { name: "Overshoot", def: "beyond the ecological ceiling", zone: "628–672", color: "linear-gradient(135deg,#060B20,#1A2C68)", text: "#DCE6FF" }
 ];
 
 const byLv = Object.fromEntries(LEVELS.map(l => [l.lv, l]));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// ---------- bands ----------
-document.getElementById("bands").innerHTML = BANDS.map(b => `
-  <div class="band-row">
-    <span class="bar" style="background:${b.color}"></span>
-    <div><strong>${esc(b.name)}</strong><div class="band-def">${esc(b.def)}</div></div>
-    <div class="band-zone">radius ${esc(b.zone)}</div>
-  </div>`).join("");
-
-// ---------- table ----------
+// ---------- ladder table ----------
 const tbody = document.getElementById("ladder-body");
 tbody.innerHTML = LEVELS.slice().reverse().map(l => `
   <tr tabindex="0" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-label="${l.lv} ${esc(l.board)}">
-    <td><span class="lv-badge"><span class="swatch" style="background:${l.fill}"></span><span>${l.lv}</span></span></td>
+    <td><span class="lv-badge"><span class="swatch" style="background:${l.tint}"></span><span>${l.lv}</span></span></td>
     <td><span class="board-name">${esc(l.board)}</span><span class="board-sub">${esc(l.sub)}</span></td>
     <td>${esc(l.duty)}</td>
-    <td><span class="ostrom-tag">${esc(l.ostrom)}</span>${l.ostromSub ? `<span class="ostrom-open">${esc(l.ostromSub)}</span>` : ""}</td>
+    <td><span class="ostrom-ref">${esc(l.ostrom)}</span>${l.ostromSub ? `<span class="open-tag">${esc(l.ostromSub)}</span>` : ""}</td>
     <td><span class="pill">${esc(l.quorum)}</span></td>
-    <td>${esc(l.need)}</td>
-    <td>${esc(l.judicial)}</td>
   </tr>`).join("");
 
 // ---------- detail ----------
 const detail = document.getElementById("detail");
+const prop = (label, value, extra = "") =>
+  `<div class="prop"><dt>${label}</dt><dd>${esc(value)}${extra ? `<small>${esc(extra)}</small>` : ""}</dd></div>`;
+
 function renderDetail(lv) {
   const l = byLv[lv];
   detail.innerHTML = `
@@ -815,23 +681,16 @@ function renderDetail(lv) {
       <div class="detail-chip" style="background:${l.chip}">${l.lv}</div>
       <div><h3>${esc(l.board)}</h3><p>${esc(l.sub)}</p></div>
     </div>
-    <dl>
-      <dt>Duty</dt><dd>${esc(l.duty)}</dd>
-      <dt>Norm hierarchy</dt><dd>${esc(l.norm)}</dd>
-      <dt>Committee</dt><dd>${esc(l.committee)}</dd>
-      <dt>Needs guaranteed</dt><dd>${esc(l.need)}</dd>
-      <dt>Judicial instance</dt><dd>${esc(l.judicial)}</dd>
-      <dt>Ostrom</dt><dd>${esc(l.ostrom)}${l.ostromSub ? `<small>${esc(l.ostromSub)}</small>` : ""}</dd>
-      <dt>n · log₂ n</dt><dd>${esc(l.n)}${l.log2 !== "—" ? ` · log₂ ${esc(l.log2)} bits` : ""}</dd>
-      <dt>Quorum</dt><dd>${esc(l.quorum)}</dd>
-      <dt>Cadence</dt><dd>${esc(l.cadence)}</dd>
-      <dt>/norms</dt><dd>${esc(l.norms)}</dd>
-      <dt>/wot</dt><dd>${esc(l.wot)}</dd>
-      <dt>Doughnut band</dt><dd><span class="band-line"><span class="band-dot" style="background:${l.bandColor}"></span><span>${esc(l.band)}</span><small>${esc(l.bandDesc)}</small></span></dd>
-    </dl>
-    <div class="detail-foot">
-      Row fill <code>${l.fill}</code> · chip <code>${l.chip}</code> · highlight colour continues from the table into the icon band on the poster.
-    </div>`;
+    <dl class="detail-props">
+      ${prop("Norm hierarchy", l.norm)}
+      ${prop("Needs guaranteed", l.need)}
+      ${prop("Executive committee", l.committee)}
+      ${prop("Judicial instance", l.judicial)}
+      ${prop("n · log₂ n", l.n, l.log2 === "—" ? "" : `log₂ ${l.log2} bits`)}
+      ${prop("Cadence", l.cadence)}
+      ${prop("/norms", l.norms)}
+      ${prop("/wot", l.wot)}
+    </dl>`;
 }
 
 let current = "L8";
@@ -843,10 +702,7 @@ function selectLevel(lv) {
     tr.classList.toggle("active", on);
     tr.setAttribute("aria-selected", on ? "true" : "false");
   });
-  document.querySelectorAll(".braid-dot").forEach(d => {
-    const dlv = d.dataset.lv || (d.closest("[data-braid]") && d.closest("[data-braid]").dataset.braid);
-    d.classList.toggle("active", dlv === lv);
-  });
+  document.querySelectorAll(".braid-hit").forEach(d => d.classList.toggle("active", d.dataset.lv === lv));
   renderDetail(lv);
 }
 
@@ -860,13 +716,28 @@ tbody.addEventListener("keydown", e => {
     if (tr) { e.preventDefault(); selectLevel(tr.dataset.lv); }
   }
 });
-document.querySelectorAll(".braid-dot").forEach(d => {
-  d.addEventListener("click", () => {
-    const lv = d.dataset.lv || (d.closest("[data-braid]") && d.closest("[data-braid]").dataset.braid);
-    if (lv) selectLevel(lv);
-  });
+document.querySelectorAll(".braid-hit").forEach(d => {
+  d.addEventListener("click", () => selectLevel(d.dataset.lv));
 });
 
+// ---------- tabs ----------
+const tabs = [...document.querySelectorAll(".tab")];
+const panes = [...document.querySelectorAll(".pane")];
+function activateTab(name) {
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+  panes.forEach(p => p.classList.toggle("active", p.id === "pane-" + name));
+}
+tabs.forEach(t => t.addEventListener("click", () => activateTab(t.dataset.tab)));
+document.querySelector(".tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+  const next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[next].focus();
+  activateTab(tabs[next].dataset.tab);
+});
+
+const initialTab = new URLSearchParams(location.search).get("tab");
+activateTab(tabs.some(t => t.dataset.tab === initialTab) ? initialTab : "ostrom");
 selectLevel(current);
 </script>
 </body>
