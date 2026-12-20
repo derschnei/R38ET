@@ -5,51 +5,33 @@ Mermaid-Quelle für `CONCEPT.md`. GitHub rendert den Block direkt.
 ```mermaid
 flowchart TD
     H["L0 · human [alice, bob, charlie]"]
-    P["L1 · plenum of 18 — believes, may not check"]
-    D["Decision — council commit, the only signature"]
+    M["L1–7 · intermediate levels"]
+    Q8{"L8 · veto"}
     S["stable — survived 8 rounds"]
     K["Committees — attest, no address, no signature"]
 
-    H -->|report| P
-    P -->|handshake quorum| D
-
-    D -->|pass| Q2{"L2 · wording"}
-    Q2 -->|pass| Q3{"L3 · local ordinances"}
-    Q3 -->|pass| Q4{"L4–L6 · district, region, nation"}
-    Q4 -->|pass| Q7{"L7 · syntax consensus 2/3"}
-    Q7 -->|pass| Q8{"L8 · veto"}
+    H -->|report · handshake quorum| M
+    M -->|pass| Q8
     Q8 -->|pass| S
 
-    K -.->|attest| Q2
+    K -.->|attest| M
 
     %% Norm hierarchy connectors: lex superior (downward) and subsidiarity (upward)
-    H -->|lex superior| P
-    P -->|subsidiarity| H
-    P -->|lex superior| Q2
-    Q2 -->|subsidiarity| P
-    Q2 -->|lex superior| Q3
-    Q3 -->|subsidiarity| Q2
-    Q3 -->|lex superior| Q4
-    Q4 -->|subsidiarity| Q3
-    Q4 -->|lex superior| Q7
-    Q7 -->|subsidiarity| Q4
-    Q7 -->|lex superior| Q8
-    Q8 -->|subsidiarity| Q7
+    H -->|lex superior| M
+    M -->|subsidiarity| H
+    M -->|lex superior| Q8
+    Q8 -->|subsidiarity| M
 
-    linkStyle 10,12,14,16,18,20 stroke:#4a7fb5,stroke-width:2
-    linkStyle 11,13,15,17,19,21 stroke:#C8641E,stroke-width:2
+    linkStyle 5,7 stroke:#4a7fb5,stroke-width:2
+    linkStyle 6,8 stroke:#C8641E,stroke-width:2
 
     classDef human fill:#16202e,stroke:#4a7fb5,stroke-width:1.5px,color:#e6e9ef
-    classDef plenum fill:#1a2433,stroke:#5b8fc7,stroke-width:1.5px,color:#e6e9ef
-    classDef decision fill:#1d2b22,stroke:#4f9a6a,stroke-width:1.5px,color:#e6e9ef
     classDef gate fill:#1b1f2a,stroke:#7a86a0,stroke-width:1.5px,color:#e6e9ef
     classDef stable fill:#1d2b22,stroke:#4f9a6a,stroke-width:1.5px,color:#e6e9ef
     classDef committees fill:#1a1a22,stroke:#8a86a0,stroke-width:1.5px,stroke-dasharray:4 3,color:#e6e9ef
 
     class H human
-    class P plenum
-    class D decision
-    class Q2,Q3,Q4,Q7,Q8 gate
+    class M,Q8 gate
     class S stable
     class K committees
 ```
