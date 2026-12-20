@@ -1,0 +1,17 @@
+flowchart TD
+    H["L0 · human<br/>means, cannot fully say"] -->|report| P["L1 · plenum of 18<br/>believes, may not check"]
+    P -->|handshake quorum| D["Decision<br/>council commit — the only signature"]
+    P -->|no quorum| R["refused"]
+    D --> Q2{"L2 · wording"}
+    Q2 -->|pass| Q3{"L3 · local ordinances"}
+    Q2 -->|fail| R
+    Q3 -->|pass| Q4{"L4–L6<br/>district · region · nation"}
+    Q3 -->|fail| R
+    Q4 -->|pass| Q7{"L7 · syntax consensus<br/>2/3 attestations"}
+    Q4 -->|fail| R
+    Q7 -->|pass| Q8{"L8 · veto"}
+    Q7 -->|fail| R
+    Q8 -->|pass| S["stable<br/>survived 8 rounds"]
+    Q8 -->|fail| R
+    R --> N["nothing exists<br/>never decidable, not overruled"]
+    K["Committees<br/>attest, no address, no signature"] -.-> Q2
