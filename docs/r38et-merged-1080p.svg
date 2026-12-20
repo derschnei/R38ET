@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>R38ET · Norm ladder between commons, doughnut and Stufenbau</title>
-<desc>Overview diagram connecting four concepts. Left: table of nine levels L8 top to L0 bottom with icon, board, architectural aspect and Ostrom design-principle reference; Kelsen Stufenbau as vertical axis, Ostrom P8 as bracket, P5 marked open. Right: one 90-degree fan around the lower-right corner of the table, rotating clockwise from vertical to horizontal. First 45 degrees (vertical to the 45-degree ray): the nine row bands sweep inward and end at nine large level icons placed on the 45-degree ray (L0 innermost, L8 outermost). Second 45 degrees (diagonal to horizontal): the five Doughnut Economics bands unfold: personal shortfall protection (L0, the hole), social foundation (earth crust), safe and just space for humanity (L2-L7, biosphere), ecological ceiling (L8), overshoot (space).</desc>
+<desc>Overview diagram connecting four concepts. Left: table of nine levels L8 top to L0 bottom with icon, board, architectural aspect and Ostrom design-principle reference; Kelsen Stufenbau as vertical axis, Ostrom P8 as bracket, P5 marked open. Right: one 90-degree fan around the lower-right corner of the table, rotating clockwise from vertical to horizontal. First 45 degrees (vertical to the 45-degree ray): the nine row bands sweep inward and end at nine large level icons placed on the 45-degree ray (L0 innermost, L8 outermost). Second 45 degrees (diagonal to horizontal): the five Doughnut Economics bands unfold: personal shortfall protection (L0, the hole), social foundation (earth crust), safe and just space for humanity (L2-L7, biosphere), ecological ceiling (L8), and overshoot: a deep-blue starfield taken from r38et-rainbow-roygbi-preview.svg.</desc>
 <defs>
   <radialGradient id="shortfallGrad" cx="50%" cy="50%" r="50%">
     <stop offset="0" stop-color="#FFFDF7"/>
@@ -13,12 +13,11 @@
     <stop offset="0.62" stop-color="#7CC25F"/>
     <stop offset="1" stop-color="#5FAE48"/>
   </radialGradient>
-  <radialGradient id="overshootGrad" gradientUnits="userSpaceOnUse" cx="980" cy="850" r="690">
-    <stop offset="0.90" stop-color="#F2B8A2" stop-opacity="0.0"/>
-    <stop offset="0.92" stop-color="#F2B8A2" stop-opacity="0.85"/>
-    <stop offset="0.97" stop-color="#F7D8CB" stop-opacity="0.45"/>
-    <stop offset="1" stop-color="#FAF8F2" stop-opacity="0"/>
-  </radialGradient>
+  <linearGradient id="spaceGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#060B20"/>
+    <stop offset="0.55" stop-color="#0C163C"/>
+    <stop offset="1" stop-color="#1A2C68"/>
+  </linearGradient>
   <linearGradient id="rib0" gradientUnits="userSpaceOnUse" x1="900" y1="232.0" x2="1417.0" y2="413.0">
     <stop offset="0" stop-color="#14245A"/><stop offset="1" stop-color="#0D4F2B"/>
   </linearGradient>
@@ -180,7 +179,8 @@
 <path d="M 900,808.0 L 980.0,808.0 A 42.00,42.00 0 0 1 1009.70,820.30" fill="none" stroke="url(#rib8)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g id="doughnut-arc">
-<path d="M 1652.00,850.00 A 672.00,672.00 0 0 0 1455.18,374.82 L 1424.06,405.94 A 628.00,628.00 0 0 1 1608.00,850.00 Z" fill="url(#overshootGrad)"/>
+<path d="M 1652.00,850.00 A 672.00,672.00 0 0 0 1455.18,374.82 L 1424.06,405.94 A 628.00,628.00 0 0 1 1608.00,850.00 Z" fill="url(#spaceGrad)"/>
+<path d="M 1610.50,850.00 A 630.50,630.50 0 0 0 1425.83,404.17" fill="none" stroke="#F2B8A2" stroke-width="2.4" opacity="0.55"/>
 <path d="M 1090.00,850.00 A 110.00,110.00 0 0 0 1057.78,772.22 L 980.35,849.65 A 0.50,0.50 0 0 1 980.50,850.00 Z" fill="url(#shortfallGrad)"/>
 <path d="M 1130.00,850.00 A 150.00,150.00 0 0 0 1086.07,743.93 L 1057.78,772.22 A 110.00,110.00 0 0 1 1090.00,850.00 Z" fill="#0F6A38"/>
 <path d="M 1555.00,850.00 A 575.00,575.00 0 0 0 1386.59,443.41 L 1086.07,743.93 A 150.00,150.00 0 0 1 1130.00,850.00 Z" fill="url(#safeGrad)"/>
@@ -191,11 +191,28 @@
 <path d="M 1608.00,850.00 A 628.00,628.00 0 0 0 1424.06,405.94" fill="none" stroke="#FAF8F2" stroke-width="1.7"/>
 <line x1="980.5" y1="850.0" x2="1652.0" y2="850.0" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
 <line x1="980.4" y1="849.6" x2="1455.2" y2="374.8" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
-<circle cx="1625.9" cy="747.7" r="0.9" fill="#FFFFFF" opacity="0.8"/>
-<circle cx="1596.8" cy="661.4" r="0.7" fill="#FFFFFF" opacity="0.8"/>
-<circle cx="1578.2" cy="571.1" r="0.8" fill="#FFFFFF" opacity="0.8"/>
-<circle cx="1526.0" cy="495.4" r="0.7" fill="#FFFFFF" opacity="0.8"/>
-<circle cx="1484.1" cy="427.0" r="0.9" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="1629.1" cy="816.0" r="1.0" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="1642.5" cy="792.0" r="0.6" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="1616.5" cy="783.1" r="0.5" fill="#FFFFFF" opacity="0.5"/>
+<circle cx="1611.8" cy="761.2" r="0.8" fill="#FFFFFF" opacity="0.7"/>
+<circle cx="1625.9" cy="724.4" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="1606.8" cy="693.7" r="0.6" fill="#FFFFFF" opacity="0.55"/>
+<circle cx="1591.4" cy="686.2" r="0.5" fill="#FFFFFF" opacity="0.45"/>
+<circle cx="1617.9" cy="655.0" r="0.8" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="1577.6" cy="632.5" r="0.9" fill="#FFFFFF" opacity="0.65"/>
+<circle cx="1604.6" cy="610.3" r="0.5" fill="#FFFFFF" opacity="0.55"/>
+<circle cx="1582.0" cy="594.5" r="1.3" fill="#FFFFFF" opacity="0.92"/>
+<circle cx="1557.9" cy="568.1" r="0.7" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="1575.2" cy="546.7" r="0.6" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="1559.9" cy="528.6" r="1.0" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="1530.4" cy="506.1" r="0.6" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="1532.7" cy="491.1" r="0.5" fill="#FFFFFF" opacity="0.5"/>
+<circle cx="1501.8" cy="484.6" r="0.9" fill="#FFFFFF" opacity="0.7"/>
+<circle cx="1504.8" cy="440.0" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="1483.6" cy="442.2" r="0.5" fill="#FFFFFF" opacity="0.5"/>
+<circle cx="1475.8" cy="419.0" r="0.7" fill="#FFFFFF" opacity="0.6"/>
+<path d="M 1616.5,705.7 L 1617.2,708.2 L 1619.7,708.9 L 1617.2,709.6 L 1616.5,712.1 L 1615.8,709.6 L 1613.3,708.9 L 1615.8,708.2 Z" fill="#FFFFFF" opacity="0.9"/>
+<path d="M 1533.2,521.6 L 1533.7,523.6 L 1535.8,524.2 L 1533.7,524.7 L 1533.2,526.8 L 1532.6,524.7 L 1530.6,524.2 L 1532.6,523.6 Z" fill="#FFFFFF" opacity="0.9"/>
 </g>
 <g id="band-labels">
 <path d="M 1035.0,854 L 1035.0,888 L 972.0,888" fill="none" stroke="#7A8A7C" stroke-width="1.1"/>
@@ -219,10 +236,10 @@
 <text x="1547.0" y="897.5" font-size="10.4" font-weight="800" fill="#133A26" >Ecological ceiling</text>
 <text x="1547.0" y="912.0" font-size="8.3" font-weight="600" fill="#6F8578" >L8 · biosphere → atmosphere</text>
 <path d="M 1630.0,854 L 1630.0,888 L 1682.0,888" fill="none" stroke="#7A8A7C" stroke-width="1.1"/>
-<circle cx="1630.0" cy="850" r="2.8" fill="#EFA88B" stroke="#FFFFFF" stroke-width="1"/>
-<rect x="1686.0" y="888" width="10" height="10" rx="2" fill="#EFA88B"/>
+<circle cx="1630.0" cy="850" r="2.8" fill="url(#spaceGrad)" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1686.0" y="888" width="10" height="10" rx="2" fill="url(#spaceGrad)"/>
 <text x="1702.0" y="897.5" font-size="10.4" font-weight="800" fill="#133A26" >Overshoot</text>
-<text x="1702.0" y="912.0" font-size="8.3" font-weight="600" fill="#6F8578" >L8 · space beyond the ceiling</text>
+<text x="1702.0" y="912.0" font-size="8.3" font-weight="600" fill="#6F8578" >L8 · starry space beyond the ceiling</text>
 </g>
 <g id="icon-arc">
 <circle cx="1009.7" cy="820.3" r="25" fill="#FFFFFF" stroke="#D9822B" stroke-width="5.2"/>
@@ -255,5 +272,5 @@
 </g>
 <line x1="48" y1="1016" x2="1872" y2="1016" stroke="#DDE5D8" stroke-width="1"/>
 <text x="48.0" y="1046.0" font-size="9.4" font-weight="600" fill="#6F8578" >Sources: Elinor Ostrom, Governing the Commons (1990) · Kate Raworth, Doughnut Economics (2017) · Hans Kelsen, Pure Theory of Law (1934) · R38ET, docs/CONCEPT.md</text>
-<text x="48.0" y="1062.0" font-size="8.8" font-weight="500" fill="#7A8A7C" >Reading direction: table (L8→L0) → row bands sweep 45° into level icons on the 45° ray → doughnut bands unfold 45° to the horizontal. Colours follow doughnut-u8-ladder.svg.</text>
+<text x="48.0" y="1062.0" font-size="8.8" font-weight="500" fill="#7A8A7C" >Reading direction: table (L8→L0) → row bands sweep 45° into level icons on the 45° ray → doughnut bands unfold 45° to the horizontal. Colours follow doughnut-u8-ladder.svg; overshoot starfield from r38et-rainbow-roygbi-preview.svg.</text>
 </svg>
