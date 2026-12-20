@@ -60,22 +60,6 @@
   .tab[aria-selected="true"] .t-name { color: #FAF8F2; }
   .tab[aria-selected="true"] .t-sub { color: #A9C9B2; }
 
-  /* ---------- tag navigation bar ---------- */
-  .tagbar-wrap { display: flex; align-items: center; gap: 10px; min-height: 34px; }
-  .tagbar-label {
-    flex: none; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
-    color: var(--faint); width: 98px; white-space: nowrap;
-  }
-  .tagbar { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
-  .tag-pill {
-    appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
-    border-radius: 99px; padding: 4px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
-    white-space: nowrap; transition: background .12s, color .12s, border-color .12s;
-  }
-  .tag-pill:hover { color: var(--ink); border-color: #AFC4B7; }
-  .tag-pill:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
-  .tag-pill[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
-
   /* ---------- main grid: level rail + viewport ---------- */
   .main { min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 11px; }
   .rail {
@@ -279,14 +263,8 @@
         <p class="lede">One viewport, three coordinates — level L0–L8 × tag × theory tab.</p>
       </div>
     </div>
+    <nav class="mainnav" role="tablist" aria-label="Theory tabs" id="mainnav"></nav>
   </header>
-
-  <nav class="mainnav" role="tablist" aria-label="Theory tabs" id="mainnav"></nav>
-
-  <div class="tagbar-wrap">
-    <span class="tagbar-label" id="tag-label">Tags</span>
-    <div class="tagbar" id="tagbar" role="group" aria-labelledby="tag-label"></div>
-  </div>
 
   <main class="main">
     <nav class="rail" id="rail" aria-label="Levels L0 to L8"></nav>
@@ -513,8 +491,6 @@ rail.innerHTML = `<div class="rail-title">Levels <span>L0–L8</span></div>` + L
     <span><span class="lvname">${esc(l.board)}</span><span class="lvsub">${esc(l.sub)}</span></span>
   </button>`).join("");
 
-const tagbar = document.getElementById("tagbar");
-const tagLabel = document.getElementById("tag-label");
 const viewport = document.getElementById("viewport");
 
 // ---------- views ----------
@@ -693,11 +669,6 @@ function render() {
     b.setAttribute("aria-current", String(on));
     b.style.setProperty("--row-chip", byLv[b.dataset.lv].chip);
   });
-  // tags
-  tagLabel.textContent = tab.label + " tags";
-  tagbar.innerHTML = TAGS[state.tab].map(t =>
-    `<button class="tag-pill" data-tag="${t.id}" aria-pressed="${t.id === state.tag}">${esc(t.label)}</button>`
-  ).join("");
 
   const tagObj = TAGS[state.tab].find(t => t.id === state.tag);
   const facts = [
@@ -740,10 +711,6 @@ mainnav.addEventListener("click", e => {
   const b = e.target.closest(".tab[data-tab]");
   if (!b) return;
   setState({ tab: b.dataset.tab, tag: TAGS[b.dataset.tab][0].id });
-});
-tagbar.addEventListener("click", e => {
-  const b = e.target.closest(".tag-pill[data-tag]");
-  if (b) setState({ tag: b.dataset.tag });
 });
 rail.addEventListener("click", e => {
   const b = e.target.closest(".lvl[data-lv]");
