@@ -485,10 +485,9 @@ mainnav.innerHTML = Object.values(TABS).map(t => `
 
 const rail = document.getElementById("rail");
 rail.innerHTML = `<div class="rail-title">Levels <span>L0–L8</span></div>` + LEVELS.slice().reverse().map(l => `
-  <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv} ${esc(l.board)}">
+  <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv}">
     <span class="sw" style="background:${l.tint}"></span>
     <span class="lvnum">${l.lv}</span>
-    <span><span class="lvname">${esc(l.board)}</span><span class="lvsub">${esc(l.sub)}</span></span>
   </button>`).join("");
 
 const viewport = document.getElementById("viewport");
