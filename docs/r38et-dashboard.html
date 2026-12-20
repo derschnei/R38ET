@@ -45,13 +45,8 @@
   }
   .brand .lede { margin: 1px 0 0; color: var(--muted); font-size: 11.5px; }
 
-  /* ---------- main navigation: domain + scale ---------- */
-  .mainnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-  .nav-group { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-  .nav-group-title {
-    width: 100%; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
-    color: var(--faint); padding: 1px 2px;
-  }
+  /* ---------- primary tabs ---------- */
+  .mainnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .tab {
     display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
     background: var(--card); border: 1px solid var(--line); border-radius: 11px;
@@ -81,6 +76,30 @@
   .tag-pill:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
   .tag-pill[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
 
+  /* ---------- main grid: level rail + viewport ---------- */
+  .main { min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 11px; }
+  .rail {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 9px 9px 9px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: auto;
+  }
+  .rail-title {
+    font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--orange); padding: 1px 5px 3px; display: flex; justify-content: space-between;
+  }
+  .rail-title span { color: var(--faint); }
+  .lvl {
+    appearance: none; border: 1px solid transparent; background: transparent; border-radius: 9px;
+    padding: 4px 7px; cursor: pointer; display: grid; grid-template-columns: 8px 27px minmax(0, 1fr);
+    gap: 8px; align-items: center; text-align: left; flex: 1; min-height: 0;
+    transition: background .12s, border-color .12s; outline: none;
+  }
+  .lvl:hover { background: #FAFBF8; border-color: #E9E4D8; }
+  .lvl:focus-visible { border-color: var(--orange); }
+  .lvl .sw { width: 8px; height: 26px; border-radius: 3px; border: 1px solid rgba(19,58,38,.10); }
+  .lvl .lvnum { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lvl .lvname { font-size: 11.5px; font-weight: 800; line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvl .lvsub { font-size: 9px; color: var(--faint); display: block; line-height: 1.1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvl[aria-current="true"] { background: #F7F5EE; border-color: var(--row-chip, var(--ink)); box-shadow: inset 4px 0 0 var(--row-chip, var(--ink)); }
 
   /* ---------- viewport ---------- */
   .viewport {
@@ -223,6 +242,10 @@
   @media (max-width: 1500px), (max-height: 850px) {
     body { overflow: auto; }
     .app { height: auto; min-height: 100vh; }
+    .main { grid-template-columns: 1fr; }
+    .rail { flex-direction: row; flex-wrap: wrap; overflow: visible; }
+    .rail-title { width: 100%; }
+    .lvl { flex: 0 0 auto; min-width: 150px; }
     .viewport { min-height: 560px; }
     .deal-grid, .commons-grid, .norms-grid, .wot-grid { grid-template-columns: 1fr; }
     .footbar { white-space: normal; flex-wrap: wrap; }
@@ -230,6 +253,7 @@
   @media (max-width: 760px) {
     .app { padding: 10px; }
     .topbar { align-items: flex-start; flex-direction: column; }
+    .mainnav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .op-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
     .band-step { grid-template-columns: 16px 9px minmax(0, 1fr); }
     .band-step .def { grid-column: 2 / -1; }
@@ -237,7 +261,6 @@
   @media print {
     body { overflow: visible; background: #FFFFFF; }
     .app { height: auto; }
-    .actions { display: none; }
   }
 </style>
 </head>
@@ -258,12 +281,7 @@
     </div>
   </header>
 
-  <div class="mainnav" id="mainnav">
-    <div class="nav-group" id="domain-nav" aria-label="Domain">
-      <div class="nav-group-title">Domain</div>
-    </div>
-    <div class="nav-group" id="scale-nav" aria-label="Scale"></div>
-  </div>
+  <nav class="mainnav" role="tablist" aria-label="Theory tabs" id="mainnav"></nav>
 
   <div class="tagbar-wrap">
     <span class="tagbar-label" id="tag-label">Tags</span>
@@ -271,6 +289,7 @@
   </div>
 
   <main class="main">
+    <nav class="rail" id="rail" aria-label="Levels L0 to L8"></nav>
     <section class="viewport" id="viewport" aria-live="polite" aria-label="Detail view"></section>
   </main>
 
@@ -480,14 +499,14 @@ function writeHash() {
 }
 
 // ---------- static chrome ----------
-const domainNav = document.getElementById("domain-nav");
-domainNav.innerHTML = Object.values(TABS).map(t => `
+const mainnav = document.getElementById("mainnav");
+mainnav.innerHTML = Object.values(TABS).map(t => `
   <button class="tab" role="tab" id="tab-${t.name}" data-tab="${t.name}" aria-selected="false" aria-controls="viewport">
     <span class="t-name">${esc(t.name)}</span><span class="t-sub">${esc(t.sub)}</span>
   </button>`).join("");
 
-const scaleNav = document.getElementById("scale-nav");
-scaleNav.innerHTML = `<div class="nav-group-title">Scale · L0–L8</div>` + LEVELS.map(l => `
+const rail = document.getElementById("rail");
+rail.innerHTML = `<div class="rail-title">Levels <span>L0–L8</span></div>` + LEVELS.slice().reverse().map(l => `
   <button class="lvl" data-lv="${l.lv}" style="--row-chip:${l.chip}" aria-current="false" aria-label="${l.lv} ${esc(l.board)}">
     <span class="sw" style="background:${l.tint}"></span>
     <span class="lvnum">${l.lv}</span>
@@ -667,9 +686,9 @@ function render() {
   const tab = TABS[state.tab];
 
   // tabs
-  domainNav.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
-  // scale levels
-  scaleNav.querySelectorAll(".lvl").forEach(b => {
+  mainnav.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+  // level rail
+  rail.querySelectorAll(".lvl").forEach(b => {
     const on = b.dataset.lv === state.lv;
     b.setAttribute("aria-current", String(on));
     b.style.setProperty("--row-chip", byLv[b.dataset.lv].chip);
@@ -717,7 +736,7 @@ function setState(patch) {
   render();
 }
 
-domainNav.addEventListener("click", e => {
+mainnav.addEventListener("click", e => {
   const b = e.target.closest(".tab[data-tab]");
   if (!b) return;
   setState({ tab: b.dataset.tab, tag: TAGS[b.dataset.tab][0].id });
@@ -726,7 +745,7 @@ tagbar.addEventListener("click", e => {
   const b = e.target.closest(".tag-pill[data-tag]");
   if (b) setState({ tag: b.dataset.tag });
 });
-scaleNav.addEventListener("click", e => {
+rail.addEventListener("click", e => {
   const b = e.target.closest(".lvl[data-lv]");
   if (b) setState({ lv: b.dataset.lv });
 });
@@ -750,7 +769,7 @@ viewport.addEventListener("keydown", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-  if (!e.target.closest("#domain-nav")) return;
+  if (!e.target.closest("#mainnav")) return;
   const order = Object.keys(TABS);
   const i = order.indexOf(state.tab);
   const next = order[(i + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
