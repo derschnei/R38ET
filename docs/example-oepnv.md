@@ -43,4 +43,11 @@ flowchart TD
 
     COMM -->|"Phase 5 · bindender Beschluss"| IMPL
     IMPL -.->|"Vollzugsmeldung / Ergebnisbericht"| RC
+
+    %% Phasen farbig: Linie + Edge-Label
+    linkStyle 0,1,2 stroke:#2B6CB0,stroke-width:2.2px,color:#2B6CB0
+    linkStyle 3 stroke:#7C3AED,stroke-width:2.2px,color:#7C3AED
+    linkStyle 4 stroke:#0F766E,stroke-width:2.2px,color:#0F766E
+    linkStyle 5,6 stroke:#C8641E,stroke-width:2.2px,color:#C8641E
+    linkStyle 7,8 stroke:#9F1239,stroke-width:2.2px,color:#9F1239
 ```
