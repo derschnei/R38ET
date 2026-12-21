@@ -6,8 +6,8 @@ ledgers: read from and append to `/wot` and `/norms`.
 ```mermaid
 sequenceDiagram
     autonumber
-    participant H as Human
-    participant M as Member
+    participant H as Human A
+    participant M as Human B
     participant B as Board
     participant C as Committee
     participant W as /wot
