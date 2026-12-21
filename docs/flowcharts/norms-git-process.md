@@ -38,6 +38,18 @@ flowchart TD
         N["Replica verification<br/>signatures · parent hashes · history"]
     end
 
+    subgraph ND["Norm data type · level L1–L8"]
+        NR["Norm record<br/>level · text · scope · author · signature"]
+        N8["L8 · Basic Human Rights<br/>thinnest norm · Council Codex"]
+        N7["L7 · Continental Accords"]
+        N6["L6 · Federal Law"]
+        N5["L5 · State Acts"]
+        N4["L4 · Regional Statutes"]
+        N3["L3 · City Codes"]
+        N2["L2 · District Directives"]
+        N1["L1 · Local Agreements<br/>densest norm · Plenum Council"]
+    end
+
     %% Human -> optional validation -> proposal branch
     A -->|"start proposal"| B
     A -.->|"option: validate first"| D
@@ -66,6 +78,17 @@ flowchart TD
     %% Later lifecycle events are ordinary signed commits
     K -.->|"delegation / revocation / recall"| L["Subsequent commits<br/>recall runs downward"]
 
+    %% Every norm carries its level (L1-L8 norm hierarchy)
+    K -->|"norm records grouped by level"| NR
+    NR --> N8
+    N8 -->|"lex superior ↓ · lower norms satisfy higher invariants"| N7
+    N7 --> N6
+    N6 --> N5
+    N5 --> N4
+    N4 --> N3
+    N3 --> N2
+    N2 -->|"subsidiarity ↑ · unclaimed matters fall downward"| N1
+
     %% Optional validation / recall edges
     linkStyle 1,2,4,6 stroke:#C8641E,stroke-width:2px,color:#C8641E
 
@@ -74,6 +97,9 @@ flowchart TD
 
     %% Committees and lifecycle
     linkStyle 18,19 stroke:#7C3AED,stroke-width:1.8px,color:#7C3AED
+
+    %% Norm data type and level hierarchy L1-L8
+    linkStyle 20,21,22,23,24,25,26,27,28 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef board fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
@@ -85,7 +111,7 @@ flowchart TD
     class G,Q board
     class AT committee
     class S,N wot
-    class B,C,D,E,F,I,J,K,R,L norms
+    class B,C,D,E,F,I,J,K,R,L,NR,N8,N7,N6,N5,N4,N3,N2,N1 norms
 ```
 
 **Roles**
@@ -94,6 +120,6 @@ flowchart TD
 - **Optional validation:** `catala check` and the NormLinter are assisting checks only; in doubt the linter reports the doubt and fails closed, but never decides. A **conflict flag** is a recall to the author (revise and resubmit); validation is never mandatory.
 - **Proposal branch:** plain-text drafts become signed commits with author, parent, timestamp and Reticulum Ed25519 signature.
 - **Deliberation:** the only deciders are people in council; quorum follows reversibility, and co-chairs ratify via the SAS commit-reveal handshake.
-- **Ledger:** the ratified norm enters `/norms` as signed commits and a merge commit; the canonical HEAD is content-addressed and attributable.
+- **Ledger:** the ratified norm enters `/norms` as signed commits and a merge commit; the canonical HEAD is content-addressed and attributable. Each norm is a typed record carrying its `level` (L1–L8): L8 Basic Human Rights is the thinnest, most binding norm, L1 Local Agreements the densest. The hierarchy applies *lex superior* downward (lower norms must satisfy higher invariants) and subsidiarity upward (unclaimed matters fall to the lowest competent level).
 - **Sync and audit:** `rngit` replicates the DAG over Reticulum/LXMF; replicas verify signatures and parent hashes independently.
 - **Lifecycle:** delegations, revocations and recalls are subsequent signed commits; recall runs downward and committees attest without address or signature.

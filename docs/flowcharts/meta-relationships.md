@@ -18,7 +18,7 @@ flowchart TB
 
     subgraph LEDGER["Ledger · Git DAG"]
         WOT["/wot<br/>attestations · membership<br/>relocation · removal · deceased"]
-        NORMS["/norms<br/>norm amendments · delegation<br/>revocation · recall"]
+        NORMS["/norms · level L1–L8<br/>norm amendments · delegation<br/>revocation · recall"]
     end
 
     %% Humans <-> Ledger

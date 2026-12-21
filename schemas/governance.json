@@ -73,6 +73,43 @@
         }
       },
       "additionalProperties": false
+    },
+    "NormRecord": {
+      "type": "object",
+      "required": [
+        "level",
+        "norm_hash",
+        "text",
+        "author_hash",
+        "timestamp",
+        "signature"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"],
+          "description": "Norm hierarchy level L1 (Local Agreements, densest) to L8 (Basic Human Rights, thinnest and most binding)"
+        },
+        "norm_hash": {
+          "type": "string",
+          "description": "Content-addressed hash of the norm text"
+        },
+        "text": {
+          "type": "string",
+          "description": "Plain-text norm or amendment"
+        },
+        "author_hash": { "$ref": "#/$defs/ReticulumIdentityHash" },
+        "timestamp": { "type": "integer" },
+        "parent_hash": {
+          "type": ["string", "null"],
+          "description": "Parent commit hash in the /norms Git DAG"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Hex-encoded Ed25519 signature by the author's RNS identity key"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
