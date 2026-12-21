@@ -41,10 +41,12 @@ flowchart TB
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef organ fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
+    classDef committee fill:#F3EEFB,stroke:#7C3AED,stroke-width:1.8px,color:#3B1A6E
     classDef ledger fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
 
     class H human
-    class L1,BOARDS,COMMITTEE organ
+    class L1,BOARDS organ
+    class COMMITTEE committee
     class WOT,NORMS ledger
 ```
 
