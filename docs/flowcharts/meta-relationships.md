@@ -1,8 +1,8 @@
 # R38ET · Meta Chart: Organs, Seats and Operations
 
 Distilled Mermaid overview: where a human can sit, the co-chair cascade from L1 to L8,
-and how the elements interact through bidirectional operations (propose / respond,
-mandate / advise, query / answer, …).
+and how the elements interact through paired calls and responses (propose → call vote,
+mandate → advise, query → verify, …).
 
 ```mermaid
 flowchart TB
@@ -26,30 +26,53 @@ flowchart TB
         NORMS["norm amendments · delegation<br/>revocation · recall<br/>lex superior ↓ · subsidiarity ↑<br/>sync: rngit over Reticulum / LXMF"]
     end
 
-    %% Human interactions
-    H <-->|"propose · vote · mandate (sits in L1) ⇄ decide · report · recall"| BOARD
-    H <-->|"serve · query ⇄ advise · prepare options · report"| COMMITTEE
-    H <-->|"attest · relocate · remove (SAS) ⇄ verify identity · confirm admission"| WOT
-    H <-->|"propose · sign · ratify ⇄ query · response · bind"| NORMS
+    %% Human <-> Board
+    H -->|"propose · vote · mandate · sit in L1"| BOARD
+    BOARD -->|"call vote · decide · report · recall"| H
 
-    %% Organ interactions
-    BOARD <-->|"mandate · instruct · recall ⇄ advise · execute · report"| COMMITTEE
-    BOARD <-->|"deliberate · decide · co-sign via SAS ⇄ record · bind (lex superior)"| NORMS
-    BOARD <-->|"query identity & mandate ⇄ verified delegation chain"| WOT
-    COMMITTEE <-->|"attest (no signature) · report ⇄ read · respond"| NORMS
-    WOT <-->|"verified identities · delegation chain ⇄ delegation / revocation commits"| NORMS
+    %% Human <-> Committee
+    H -->|"serve · query"| COMMITTEE
+    COMMITTEE -->|"advise · prepare options · report"| H
+
+    %% Human <-> /wot
+    H -->|"attest · relocate · remove (SAS)"| WOT
+    WOT -->|"verify identity · confirm admission"| H
+
+    %% Human <-> /norms
+    H -->|"propose · sign · ratify"| NORMS
+    NORMS -->|"answer query · bind"| H
+
+    %% Board <-> Committee
+    BOARD -->|"mandate · instruct · recall"| COMMITTEE
+    COMMITTEE -->|"advise · execute · report"| BOARD
+
+    %% Board <-> /norms
+    BOARD -->|"deliberate · decide · co-sign via SAS"| NORMS
+    NORMS -->|"record · bind (lex superior)"| BOARD
+
+    %% Board <-> /wot
+    BOARD -->|"query identity & mandate"| WOT
+    WOT -->|"verified delegation chain"| BOARD
+
+    %% Committee <-> /norms
+    COMMITTEE -->|"attest (no signature) · report"| NORMS
+    NORMS -->|"read · respond"| COMMITTEE
+
+    %% /wot <-> /norms
+    WOT -->|"verified identities · delegation chain"| NORMS
+    NORMS -->|"delegation / revocation commits"| WOT
 
     %% Human edges
-    linkStyle 0,1,2,3 stroke:#C9362B,stroke-width:2px,color:#C9362B
+    linkStyle 0,1,2,3,4,5,6,7 stroke:#C9362B,stroke-width:2px,color:#C9362B
 
     %% Board <-> committee
-    linkStyle 4 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
+    linkStyle 8,9 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
 
     %% Norms interactions
-    linkStyle 5,7 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
+    linkStyle 10,11,14,15 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
 
     %% WoT interactions
-    linkStyle 6,8 stroke:#C8641E,stroke-width:2px,color:#C8641E
+    linkStyle 12,13,16,17 stroke:#C8641E,stroke-width:2px,color:#C8641E
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef board fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
@@ -77,23 +100,22 @@ HTML `<table>` inside a node is not portable.
   L(n+1); the L7 co-chairs sit in the L8 Council Codex.
 - **Committee · L=n:** domain committees at every level, mandated by their board.
 
-**Bidirectional operations**
+**Paired operations**
 
-- **Human ↔ Board:** propose, vote and mandate upward; the board decides, reports back
-  and can recall downward.
-- **Human ↔ Committee:** serve in or query the committee; the committee advises, prepares
-  options and reports outcomes.
-- **Human ↔ `/wot`:** attest, relocate or remove via SAS handshake; the ledger verifies
-  identity and confirms admission.
-- **Human ↔ `/norms`:** propose, sign and ratify; the ledger answers queries, returns
-  responses and binds through norms.
-- **Board ↔ Committee:** mandate, instruct and recall; the committee advises, executes
-  and reports.
-- **Board ↔ `/norms`:** deliberate, decide and co-sign via SAS; the ledger records and
-  binds decisions (*lex superior*).
-- **Board ↔ `/wot`:** query identity and mandate; the ledger returns the verified
-  delegation chain.
-- **Committee ↔ `/norms`:** attest (without signature) and report; the ledger is read and
-  responds.
-- **`/wot` ↔ `/norms`:** verified identities and delegation chain flow into norms;
-  delegation and revocation commits flow back.
+- **Human → Board / Board → Human:** propose, vote, mandate, sit in L1 → call vote,
+  decide, report, recall.
+- **Human → Committee / Committee → Human:** serve, query → advise, prepare options,
+  report.
+- **Human → `/wot` / `/wot` → Human:** attest, relocate, remove via SAS → verify identity,
+  confirm admission.
+- **Human → `/norms` / `/norms` → Human:** propose, sign, ratify → answer query, bind.
+- **Board → Committee / Committee → Board:** mandate, instruct, recall → advise, execute,
+  report.
+- **Board → `/norms` / `/norms` → Board:** deliberate, decide, co-sign via SAS → record,
+  bind (*lex superior*).
+- **Board → `/wot` / `/wot` → Board:** query identity and mandate → verified delegation
+  chain.
+- **Committee → `/norms` / `/norms` → Committee:** attest (without signature), report →
+  read, respond.
+- **`/wot` → `/norms` / `/norms` → `/wot`:** verified identities and delegation chain →
+  delegation and revocation commits.
