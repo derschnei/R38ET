@@ -5,14 +5,25 @@ and the operations of each organ as arrows to their target elements.
 
 ```mermaid
 flowchart TB
-    H["Human · L0<br/>one person, one voice · Reticulum Ed25519 identity"]
+    subgraph HUMAN["Human"]
+        H["L0 · Human<br/>one person, one voice · Reticulum Ed25519 identity"]
+    end
 
-    BOARD["Boards · co-chair cascade L(n) → L(n+1)<br/>L1 Plenum Council<br/>L2 Citizen Office<br/>L3 City Municipality<br/>L4 District<br/>L5 Region<br/>L6 National<br/>L7 Syntax Consensus<br/>L8 Council Codex"]
+    subgraph BOARDS["Boards · co-chair cascade L(n) → L(n+1)"]
+        BOARD["L1 Plenum Council<br/>L2 Citizen Office<br/>L3 City Municipality<br/>L4 District<br/>L5 Region<br/>L6 National<br/>L7 Syntax Consensus<br/>L8 Council Codex"]
+    end
 
-    COMMITTEE["Committee · L=n<br/>domain committees"]
+    subgraph COMMITTEEG["Committee"]
+        COMMITTEE["Committee · L=n<br/>domain committees"]
+    end
 
-    WOT["/wot · Ledger<br/>attestations · membership · relocation · removal · deceased<br/>sync: rngit over Reticulum / LXMF"]
-    NORMS["/norms · Ledger · level L1–L8<br/>norm amendments · delegation · revocation · recall<br/>lex superior ↓ · subsidiarity ↑ · sync: rngit over Reticulum / LXMF"]
+    subgraph WOTG["/wot · Ledger"]
+        WOT["attestations · membership<br/>relocation · removal · deceased<br/>sync: rngit over Reticulum / LXMF"]
+    end
+
+    subgraph NORMSG["/norms · Ledger · level L1–L8"]
+        NORMS["norm amendments · delegation<br/>revocation · recall<br/>lex superior ↓ · subsidiarity ↑<br/>sync: rngit over Reticulum / LXMF"]
+    end
 
     %% Human -> organs and ledger
     H -->|"sits in L1 (all citizens)<br/>co-chairs sit in L(n+1)"| BOARD
