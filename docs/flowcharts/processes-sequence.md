@@ -1,6 +1,7 @@
 # R38ET · Process Sequence Overview
 
-Compact sequence view of the core R38ET processes, with one or two variables per step.
+Compact sequence view of the core R38ET processes as operations on two append-only Git
+ledgers: read from and append to `/wot` and `/norms`.
 
 ```mermaid
 sequenceDiagram
@@ -20,7 +21,7 @@ sequenceDiagram
         M->>H: reveal nonce · nonce_a
         H->>M: reveal nonce · nonce_b
         M->>H: compare code · sas_code
-        M->>W: signed attestation · attestor_hash, sas_hash
+        M->>W: append signed attestation · attestor_hash, sas_hash
         W-->>H: confirmation · is_admitted
     end
 
@@ -29,7 +30,7 @@ sequenceDiagram
         H->>B: request relocation · board_tile
         B->>H: SAS handshakes · sas_hash
         B->>B: board quorum · new_board_tile
-        B->>W: signed relocation · subject_hash, signature
+        B->>W: append signed relocation · subject_hash, signature
         W-->>H: updated record · board_tile, gha_tile
     end
 
@@ -38,7 +39,7 @@ sequenceDiagram
         H->>B: stand for election · identity_hash
         B->>H: call vote · level
         H->>B: vote · mandate
-        B->>N: delegation commit · author_hash, parent_hash
+        B->>N: append delegation commit · author_hash, parent_hash
         B->>H: mandate co-chair
         Note over H,B: co-chairs of L(n) sit in L(n+1)
     end
@@ -48,29 +49,33 @@ sequenceDiagram
         H->>C: request seat · identity_hash
         C-->>B: request mandate
         B->>C: mandate seat · level
-        B->>N: delegation commit · signature, parent_hash
+        B->>N: append delegation commit · signature, parent_hash
         Note over B,C: recall at any time
     end
 
     rect rgb(253, 237, 233)
         Note over H,N: 5 · Propose norm
+        H->>N: read current norms · level, norm_hash
+        N-->>H: parent norm · parent_hash
         H->>H: draft norm · text, level
         opt optional validation
+            H->>N: read higher norms · level
+            N-->>H: norm text · norm_hash
             H->>H: catala · NormLinter · conflict flag
         end
-        H->>B: proposal branch · norm_hash, parent_hash
+        H->>B: propose branch · norm_hash, parent_hash
         B->>H: call vote · quorum
         H->>B: vote
-        B->>N: decision commit · author_hash, signature
+        B->>N: append decision commit · author_hash, signature
         N-->>B: canonical HEAD · lex superior
-        C-->>N: outcome attestation · no signature
+        C-->>N: append outcome attestation · no signature
     end
 
     rect rgb(240, 240, 240)
         Note over H,W: 6 · Recall / leave
         B->>C: recall committee · quorum
-        B->>N: recall commit · parent_hash, signature
-        H->>W: relocation / removal · board_tile, sas_hash
+        B->>N: append recall commit · parent_hash, signature
+        H->>W: append relocation / removal · board_tile, sas_hash
         W-->>H: availability · is_admitted, gha_tile
     end
 
