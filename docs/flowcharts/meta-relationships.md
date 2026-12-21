@@ -1,8 +1,8 @@
-# R38ET · Meta Chart: Human, Ledger, Mesh
+# R38ET · Meta Chart: Organs, Seats and Operations
 
-Mermaid overview of the relationships between the three layers: **Human** (L0, one person
-one voice), the **Git ledger** (`/wot`, `/norms`), and the **Reticulum/LXMF mesh**
-(boards and committees).
+Distilled Mermaid overview: where a human can sit (board at L1, co-chair at L≥2,
+committee at L=n), what each organ may do, and which ledger commits those operations
+produce.
 
 ```mermaid
 flowchart TB
@@ -10,10 +10,16 @@ flowchart TB
         H["Human<br/>one person, one voice<br/>Reticulum Ed25519 identity"]
     end
 
-    subgraph MESH["Mesh · Reticulum / LXMF"]
-        RNS["Reticulum / LXMF transport<br/>store-and-forward · rngit sync"]
-        BOARD["Board · Council<br/>OSM layer · BoardTile · RRC channel"]
-        COMMITTEE["Committee<br/>mandated executive"]
+    subgraph ORG["Organs · where a human can sit"]
+        BOARD1["Board · L1<br/>Plenum Council · all citizens sit"]
+        COCHAIR["Co-chair · L≥2<br/>elected / mandated delegate seat"]
+        COMMITTEE["Committee · L=n<br/>domain committee at each level"]
+    end
+
+    subgraph OPS["Operations organs can perform"]
+        B_OPS["Board operations<br/>deliberate · decide · propose norms<br/>mandate delegates · recall committee"]
+        C_OPS["Co-chair operations<br/>confirm adopted motion<br/>SAS handshake ratification"]
+        K_OPS["Committee operations<br/>execute board decision · prepare options<br/>attest without signature · report"]
     end
 
     subgraph LEDGER["Ledger · Git DAG"]
@@ -21,24 +27,28 @@ flowchart TB
         NORMS["/norms · level L1–L8<br/>norm amendments · delegation<br/>revocation · recall"]
     end
 
-    %% Humans <-> Ledger
+    subgraph MESH["Mesh · Reticulum / LXMF"]
+        RNS["Reticulum / LXMF transport<br/>rngit sync"]
+    end
+
+    %% Human -> organs and ledger
+    H -->|"sits in"| BOARD1
+    H -->|"elected / mandated as"| COCHAIR
+    H -->|"serves in"| COMMITTEE
     H -->|"SAS handshake:<br/>admit / relocate / remove / deceased"| WOT
     H -->|"drafts · signs commits"| NORMS
 
-    %% Humans <-> Mesh
-    H -->|"is member of base · mandates upward"| BOARD
-    BOARD -.->|"OSM coordinates · LXMF contact"| H
+    %% Organs -> their operations
+    BOARD1 --> B_OPS
+    COCHAIR --> C_OPS
+    COMMITTEE --> K_OPS
 
-    %% Mesh internal
-    BOARD -->|"mandates · recalls any time"| COMMITTEE
-    COMMITTEE -->|"executes board decisions"| BOARD
-    BOARD <-->|"LXMF · RRC channel"| RNS
-    COMMITTEE <-->|"LXMF"| RNS
-
-    %% Mesh <-> Ledger
-    BOARD -->|"deliberates · co-chairs ratify via SAS"| NORMS
-    NORMS -->|"norms bind decisions · recall runs downward"| BOARD
-    COMMITTEE -.->|"attests (no address, no signature)"| NORMS
+    %% Operations -> ledger and reporting
+    BOARD1 -->|"mandates · recalls any time"| COMMITTEE
+    B_OPS -->|"signed decision commit"| NORMS
+    C_OPS -->|"SAS co-signature"| NORMS
+    K_OPS -.->|"attestation (no address, no signature)"| NORMS
+    K_OPS -.->|"outcome report"| BOARD1
     WOT -->|"verified identities · delegation chain end-to-end"| NORMS
 
     %% Ledger <-> Mesh sync
@@ -46,16 +56,19 @@ flowchart TB
     NORMS <-->|"rngit sync"| RNS
 
     %% Human relations
-    linkStyle 0,1,2,3 stroke:#C9362B,stroke-width:2px,color:#C9362B
+    linkStyle 0,1,2,3,4 stroke:#C9362B,stroke-width:2px,color:#C9362B
 
-    %% Mesh relations
-    linkStyle 4,5,6,7 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
+    %% Board / co-chair relations
+    linkStyle 5,6,8,9,10 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
 
-    %% Mesh <-> Ledger relations
-    linkStyle 8,9,10,11 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
+    %% Committee relations
+    linkStyle 7,11,12 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
+
+    %% Ledger relation
+    linkStyle 13 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
 
     %% Sync over mesh
-    linkStyle 12,13 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
+    linkStyle 14,15 stroke:#0F766E,stroke-width:2px,color:#0F766E
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef board fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
@@ -64,29 +77,35 @@ flowchart TB
     classDef norms fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
 
     class H human
-    class BOARD,RNS board
-    class COMMITTEE committee
+    class BOARD1,COCHAIR,B_OPS,C_OPS board
+    class COMMITTEE,K_OPS committee
     class WOT wot
     class NORMS norms
+    class RNS board
 ```
 
-**Relations**
+**Seats · where a human can sit**
 
-- **Human ↔ Ledger:** a human signs commits with a Reticulum Ed25519 key. In `/wot`, two
-  humans perform SAS-verified membership actions (admit, relocate, remove, report
-  deceased). In `/norms`, humans draft and sign norm amendments, delegations,
-  revocations and recalls.
-- **Human ↔ Mesh:** humans are members of the base (L1) and mandate delegates upward to
-  boards. Boards publish their coordinates on the OSM layer (`BoardTile`) and are
-  reachable via LXMF or the deterministic RRC channel.
-- **Board ↔ Committee:** a board mandates its committee, which executes board decisions
-  and can be recalled by the board at any time. Committees attest to outcomes but hold
-  no network address and no signature.
-- **Mesh ↔ Ledger:** boards deliberate and co-chairs ratify adopted motions via the SAS
-  handshake; `/norms` records the result and binds board decisions (lex superior, recall
-  runs downward). Committees attach attestations without signature.
-- **`/wot` → `/norms`:** the Web of Trust verifies identities and makes the delegation
-  chain traceable end to end, from a delegate back to the persons who mandated them.
-- **Ledger ↔ Mesh transport:** both Git repositories (`/wot`, `/norms`) are replicated
-  over the Reticulum/LXMF mesh via `rngit`; replicas verify signatures and parent hashes
-  independently.
+- **Board · L1:** the Plenum Council; every citizen sits directly (no separate delegate seat).
+- **Co-chair · L≥2:** elected / mandated delegate seats on higher boards; co-chairs
+  confirm adopted motions and co-sign them via the SAS handshake.
+- **Committee · L=n:** domain committees at every level (housing, health, education,
+  infrastructure, planetary stewardship, …); committee members are mandated by their board.
+
+**Operations**
+
+- **Board:** deliberates, decides, proposes norm amendments, mandates delegates upward,
+  and mandates or recalls its committee at any time.
+- **Co-chair:** confirms and co-signs an adopted motion with the face-to-face SAS
+  handshake — the only way a decision enters `/norms`.
+- **Committee:** prepares options, executes board decisions, reports outcomes to its
+  board, and attests to outcomes in `/norms` without network address or signature.
+- **Human:** sits in organs, drafts and signs commits, and performs the SAS-verified
+  `/wot` actions (admit, relocate, remove, report deceased).
+
+**Ledger and mesh**
+
+- Board and co-chair operations produce signed commits in `/norms`; the norm records
+  carry their level L1–L8 (`lex superior` downward, subsidiarity upward).
+- `/wot` verifies identities and keeps the delegation chain traceable end to end.
+- Both repositories are replicated over the Reticulum/LXMF mesh via `rngit`.
