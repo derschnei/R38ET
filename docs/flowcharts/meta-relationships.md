@@ -7,9 +7,7 @@ and the operations of each organ as arrows to their target elements.
 flowchart TB
     H["Human · L0<br/>one person, one voice · Reticulum Ed25519 identity"]
 
-    L1["L1 · Plenum Council — Board"]
-
-    BOARDS["Boards<br/>L2 Citizen Office<br/>L3 City Municipality<br/>L4 District<br/>L5 Region<br/>L6 National<br/>L7 Syntax Consensus<br/>L8 Council Codex"]
+    BOARD["Boards · co-chair cascade L(n) → L(n+1)<br/>L1 Plenum Council<br/>L2 Citizen Office<br/>L3 City Municipality<br/>L4 District<br/>L5 Region<br/>L6 National<br/>L7 Syntax Consensus<br/>L8 Council Codex"]
 
     COMMITTEE["Committee · L=n<br/>domain committees"]
 
@@ -17,34 +15,28 @@ flowchart TB
     NORMS["/norms · Ledger · level L1–L8<br/>norm amendments · delegation · revocation · recall<br/>lex superior ↓ · subsidiarity ↑ · sync: rngit over Reticulum / LXMF"]
 
     %% Human -> organs and ledger
-    H -->|"sits in (all citizens)"| L1
+    H -->|"sits in L1 (all citizens)<br/>co-chairs sit in L(n+1)"| BOARD
     H -->|"serves in · mandated by board"| COMMITTEE
     H -.->|"SAS handshake: admit / relocate / remove / deceased"| WOT
     H -->|"drafts · signs commits"| NORMS
 
-    %% Cascade and organ operations
-    L1 -->|"L1 co-chairs sit in L2 → cascade to L8"| BOARDS
-    L1 <-->|"mandates / recalls ⇄ prepares options · executes · reports"| COMMITTEE
-    BOARDS <-->|"mandates / recalls ⇄ prepares options · executes · reports"| COMMITTEE
-    L1 -->|"deliberates · decides · proposes norm · co-signs via SAS"| NORMS
-    BOARDS -->|"deliberates · decides · co-signs via SAS"| NORMS
+    %% Organ operations
+    BOARD <-->|"mandates / recalls ⇄ prepares options · executes · reports"| COMMITTEE
+    BOARD -->|"deliberates · decides · proposes norm · co-signs via SAS"| NORMS
     COMMITTEE -.->|"attests (no address, no signature)"| NORMS
     WOT -->|"verified identities · delegation chain end-to-end"| NORMS
 
     %% Human
     linkStyle 0,1,2,3 stroke:#C9362B,stroke-width:2px,color:#C9362B
 
-    %% Board cascade
-    linkStyle 4 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
-
     %% Board <-> committee
-    linkStyle 5,6 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
+    linkStyle 4 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
 
     %% Norms
-    linkStyle 7,8,9 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
+    linkStyle 5,6 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
 
     %% WoT -> norms
-    linkStyle 10 stroke:#C8641E,stroke-width:2px,color:#C8641E
+    linkStyle 7 stroke:#C8641E,stroke-width:2px,color:#C8641E
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef board fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
@@ -53,7 +45,7 @@ flowchart TB
     classDef norms fill:#F3EEFB,stroke:#7C3AED,stroke-width:1.8px,color:#3B1A6E
 
     class H human
-    class L1,BOARDS board
+    class BOARD board
     class COMMITTEE committee
     class WOT wot
     class NORMS norms
