@@ -34,20 +34,25 @@ flowchart TB
     linkStyle 0,1,2,3 stroke:#C9362B,stroke-width:2px,color:#C9362B
 
     %% Organ cascade and organ relations
-    linkStyle 4,5 stroke:#2B6CB0,stroke-width:2px,color:#2B6CB0
+    linkStyle 4,5 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
 
-    %% Ledger relations
-    linkStyle 6,7,8,9 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
+    %% Norms relations
+    linkStyle 6,7,8 stroke:#7C3AED,stroke-width:2px,color:#7C3AED
+
+    %% WoT relation
+    linkStyle 9 stroke:#C8641E,stroke-width:2px,color:#C8641E
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
-    classDef organ fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
-    classDef committee fill:#F3EEFB,stroke:#7C3AED,stroke-width:1.8px,color:#3B1A6E
-    classDef ledger fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
+    classDef board fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
+    classDef committee fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
+    classDef wot fill:#FFF3E2,stroke:#C8641E,stroke-width:1.8px,color:#7A3E00
+    classDef norms fill:#F3EEFB,stroke:#7C3AED,stroke-width:1.8px,color:#3B1A6E
 
     class H human
-    class L1,BOARDS organ
+    class L1,BOARDS board
     class COMMITTEE committee
-    class WOT,NORMS ledger
+    class WOT wot
+    class NORMS norms
 ```
 
 **Note on tables**
