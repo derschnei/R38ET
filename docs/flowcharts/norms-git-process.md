@@ -6,7 +6,7 @@ signed commit, and sync happens via `rngit` over the mesh.
 
 ```mermaid
 flowchart TD
-    subgraph H["1 · Human"]
+    subgraph H["Human"]
         A["Human author<br/>draft norm / amendment"]
     end
 
@@ -16,24 +16,24 @@ flowchart TD
         F["Conflict flag"]
     end
 
-    subgraph P["2 · Proposal (working branch)"]
+    subgraph P["Proposal (working branch)"]
         B["Proposal branch<br/>local Git repository"]
         C["Signed draft commits<br/>author · parent · timestamp · Reticulum Ed25519 key"]
     end
 
-    subgraph DEL["3 · Deliberation and decision (humans only)"]
+    subgraph DEL["Deliberation and decision (humans only)"]
         G["Council deliberation<br/>affected levels · cadence"]
         Q{"Quorum reached?<br/>51% reversible · 2/3 half-reversible · 100% final"}
         S["SAS commit-reveal handshake<br/>co-chairs confirm and co-sign"]
     end
 
-    subgraph M["4 · Merge into ledger (/norms)"]
+    subgraph M["Merge into ledger (/norms)"]
         I["Signed decision commit<br/>Reticulum Ed25519"]
         J["Merge commit<br/>into the norm DAG"]
         K["Canonical HEAD<br/>content-addressed · attributable · inspectable"]
     end
 
-    subgraph Y["5 · Sync and audit"]
+    subgraph Y["Sync and audit"]
         R["rngit sync<br/>Reticulum / LXMF mesh"]
         N["Replica verification<br/>signatures · parent hashes · history"]
     end
