@@ -26,8 +26,8 @@
     },
     "HumanStatus": {
       "type": "string",
-      "enum": ["ACTIVE", "DECEASED"],
-      "description": "Lifecycle state: ACTIVE or DECEASED (frees GhaTile back to the ecological pool)"
+      "enum": ["ACTIVE", "INACTIVE"],
+      "description": "Lifecycle state: ACTIVE or INACTIVE (frees GhaTile back to the ecological pool)"
     },
     "NormLevel": {
       "type": "string",

@@ -265,10 +265,10 @@ class HumanLifecycleManager:
 
     @staticmethod
     def mark_deceased(record: dict, timestamp: int | None = None) -> dict:
-        """Mark human record as DECEASED, relinquishing the GhaTile to the planetary common pool."""
+        """Mark human record as INACTIVE, relinquishing the GhaTile to the planetary common pool."""
         return {
             **record,
-            "status": "DECEASED",
+            "status": "INACTIVE",
             "deceased_at": timestamp or int(time.time())
         }
 
@@ -383,6 +383,9 @@ def main() -> None:
     attest_parser.add_argument("--sig", required=True, help="Hex-encoded Ed25519 signature by attestor")
     attest_parser.add_argument("--board-tile", type=int, default=1, help="Spatial BoardTile (1..0x1FFFFFFF)")
 
+    # start command
+    subparsers.add_parser("start", help="Start sp0t_node runtime daemon")
+
     # status command
     subparsers.add_parser("status", help="Display node status and Reticulum identity")
 
@@ -422,9 +425,11 @@ def main() -> None:
         success = run_catala_check(args.file)
         sys.exit(0 if success else 1)
 
-    elif args.command == "status":
+    elif args.command in ("start", "status"):
         my_id = ReticulumIdentityResolver.get_local_identity_hash()
         wot = WoTManager()
+        if args.command == "start":
+            logger.info("r38et-mesh sp0t-node v1.0 starting over Reticulum Network Stack (RNS)")
         print("r38et-mesh sp0t-node v1.0 running over Reticulum Network Stack (RNS)")
         print(f"Local Reticulum Identity: {my_id}")
         print(f"Known Attestations: {len(wot.attestations)}")

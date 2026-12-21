@@ -25,14 +25,15 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 
 [HISTORY](docs/HISTORY.md) records attempts at commons governance, councils, and self-administration — from Sumerian canal commons and Athenian sortition to the Paris Commune, Spanish collectives, Project Cybersyn, and Rojava — asking what was attempted, how it was organised, and why it ended.
 
-## Features of the `sp0t_node` Software
+## Features of the `sp0t_node` Software & R38ET Mesh
 
-See [CONCEPT](docs/CONCEPT.md) for detailed implementation of the architecture.
-- **Spatial & Ecological Anchoring:** Binds boards to geographic coordinates for map discovery and users to a local board, cryptographic identity keys, and a biocapacity tile.
-- **Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP).
-- **Human-Only Web of Trust (WoT):** Uses a physical proximity, face-to-face SAS commit-reveal handshake for progressive admission and bot/Sybil protection.
-- **Norm Library & WoT Graph:** Replaces heavy relational databases with a distributed Git repository (`/norms`, `/wot`) as the single source of truth — storing all norm amendments and WoT attestations as signed commits, synced via `rngit`.
-- **Norm Linter:** Evaluates candidate norms with [Catala](https://catala-lang.org/) (`catala check`) before `git merge` and flags conflicts with higher-level norms.
+See [CONCEPT](docs/CONCEPT.md) for the detailed architecture and mechanism.
+
+- **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a 0.01° grid cell, `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit `BoardIndex`. Each `👤 Human` is anchored to one board and one 33-bit `GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
+- **📡 Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP); store-and-forward messages are addressed by destination hash, not a server — no functioning state is required to deliberate.
+- **🌐 Human-Only Web of Trust (WoT):** One person, one voice; rejects sybils and makes the delegation chain verifiable end to end, from `L8` back through the mandating councils to the persons who mandated them.
+  - **🤝 SAS commit-reveal handshake (face-to-face):** Binds proof of physical presence to a commitment opened later, without exposing identity before use; admits WoT changes, ratifies council decisions, and replaces the `CAPTCHA` as proof of presence.
+- **📚 Norm Library & WoT Graph:** Target ledger is a distributed Git repository (`/norms` L1–L8, `/wot`) as the single source of truth — norm amendments and WoT attestations as signed commits, synced via `rngit`; the current WoT persistence is the local transition store `wot/attestations.json`. Candidate norms are checked with [Catala](https://catala-lang.org/) (`catala check`) before `git merge`; missing `catala` currently skips the check (fail-open). `🔍 NormLinter` as a separate deontological checker is planned (assistive only, never decides).
 
 ## Quickstart
 
@@ -64,7 +65,7 @@ python3 src/sp0t_node.py start
 
 ### 4. Joining the R38ET_mesh
 
-There is exactly one way in: an existing member admits you. No application, no account, no server, and nothing in this repository grants access. Admission is a person completing a SAS handshake with you — that is the whole process.
+There is exactly one way in: an existing member admits you through a face-to-face SAS handshake — no application, account, server or repository access.
 
 **Finding a council.** The OSM layer publishes the coordinates of every board, so you can see whether a council already sits nearby. Coordinates are a board's geographic anchor, not a place you have to travel to: to make contact, fill in the council's contact form over LXMF or write to individual members directly.
 
