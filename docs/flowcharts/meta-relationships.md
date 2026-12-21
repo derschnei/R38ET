@@ -18,7 +18,7 @@ flowchart TB
     end
 
     subgraph WOTG["/wot · Ledger"]
-        WOT["attestations · membership<br/>relocation · removal · deceased<br/>sync: rngit over Reticulum / LXMF"]
+        WOT["attestations · membership<br/>relocation · removal<br/>sync: rngit over Reticulum / LXMF"]
     end
 
     subgraph NORMSG["/norms · Ledger · level L1–L8"]
@@ -28,7 +28,7 @@ flowchart TB
     %% Human -> organs and ledger
     H -->|"sits in L1 (all citizens)<br/>co-chairs sit in L(n+1)"| BOARD
     H -->|"serves in · mandated by board"| COMMITTEE
-    H -.->|"SAS handshake: admit / relocate / remove / deceased"| WOT
+    H -.->|"SAS handshake: admit / relocate / remove"| WOT
     H -->|"drafts · signs commits"| NORMS
 
     %% Organ operations
@@ -82,7 +82,7 @@ HTML `<table>` inside a node is not portable.
 - **Committee:** prepares options, executes board decisions, reports outcomes, and attests
   in `/norms` without address or signature.
 - **Human:** sits in organs, drafts and signs commits, and performs the SAS-verified
-  `/wot` actions (admit, relocate, remove, report deceased).
+  `/wot` actions (admit, relocate, remove).
 - **Ledger:** board decisions and committee attestations enter `/norms`; `/wot` verifies
   identities and keeps the delegation chain traceable; both ledgers sync via `rngit` over
   Reticulum/LXMF.

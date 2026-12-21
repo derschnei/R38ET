@@ -9,7 +9,6 @@ flowchart TB
         ADMIT["Admit / Attest<br/>A attests B as a real human"]
         RELOC["Relocate<br/>B joins / leaves a BoardTile"]
         REMOVE["Remove<br/>B exits the Web of Trust"]
-        DECEASED["Deceased<br/>not a WoT ledger action"]
     end
 
     subgraph CONF["Confirmation required"]
@@ -56,7 +55,6 @@ flowchart TB
     VERIFY -->|"converged"| STATE
 
     REMOVE -.-> GHA
-    DECEASED -.->|"also frees the GhaTile"| GHA
 
     %% Actions and confirmations
     linkStyle 0,1,2 stroke:#C9362B,stroke-width:2px,color:#C9362B
@@ -66,7 +64,7 @@ flowchart TB
     linkStyle 6,7,8,9,10,11,12,13,14 stroke:#0F6A38,stroke-width:2px,color:#0F6A38
 
     %% GhaTile release
-    linkStyle 15,16 stroke:#6B7280,stroke-width:2px,color:#6B7280
+    linkStyle 15 stroke:#6B7280,stroke-width:2px,color:#6B7280
 
     classDef human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
     classDef board fill:#EAF2FB,stroke:#2B6CB0,stroke-width:1.8px,color:#133A26
@@ -74,7 +72,7 @@ flowchart TB
     classDef wot fill:#E8F4F0,stroke:#0F766E,stroke-width:1.8px,color:#133A26
     classDef norms fill:#E9F5EC,stroke:#0F6A38,stroke-width:1.8px,color:#133A26
 
-    class ADMIT,RELOC,REMOVE,DECEASED human
+    class ADMIT,RELOC,REMOVE human
     class HS2,HS3 board
     class HS1,R1,R2,R3,VALID,ABORT,STATE,VERIFY,GHA wot
     class COMMIT,SYNC norms
@@ -87,7 +85,6 @@ flowchart TB
 | **Admit / Attest** | Simple A ↔ B SAS handshake | Attestation record (attestor, subject, timestamp, `sas_hash`, `board_tile`, signature) |
 | **Relocate** (join / leave `BoardTile`) | Board quorum + handshakes | Relocation record (subject, from → to `BoardTile`, quorum attestations, signatures) |
 | **Remove** | Board quorum + handshakes | Removal record (subject, revoked attestations, quorum attestations, signatures) |
-| **Deceased** | — not a WoT ledger action | Nothing in `/wot`; releases the `GhaTile` |
 
 **Rules**
 
@@ -98,9 +95,8 @@ flowchart TB
   corresponding in-person SAS handshakes; the relocation is recorded as a signed commit
   in the `/wot` DAG.
 - **Remove:** removal requires a board quorum plus handshakes; the signed removal record
-  revokes the subject's attestations and ends admission.
-- **Deceased:** not written to `/wot`. Both remove and deceased free the human's `GhaTile`
-  back to the planetary commons pool.
+  revokes the subject's attestations, ends admission, and frees the `GhaTile` back to the
+  planetary commons pool.
 - **Validation and ledger:** self-attestation (`attestor == subject`), missing Reticulum
   Ed25519 signatures, duplicate records and invalid `BoardTile` values are rejected and
   recalled without a ledger entry. Valid records become signed commits in `/wot`;
