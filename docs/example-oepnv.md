@@ -9,6 +9,8 @@ Mermaid-Flowchart des konkreten Beispiels „Unentgeltlicher öffentlicher Nahve
 4. **Phase 4 · Basis-Abstimmung:** Die Basis stimmt ab; das Ergebnis geht direkt an das Komitee und wird an den regionalen Rat gemeldet.
 5. **Phase 5 · Beschluss-Ausführung:** Das Komitee setzt die Entscheidung um (Fahrplan, Betrieb, Netz) und berichtet das Ergebnis.
 
+L0 · Human ist die Grundlage: Menschen sind Mitglied („is member of“) der Basis auf Level 1.
+
 ```mermaid
 flowchart TD
     subgraph L0["Level 0 · Human"]
@@ -48,7 +50,7 @@ flowchart TD
     COMM -->|"Phase 5 · bindender Beschluss"| IMPL
     IMPL -.->|"Vollzugsmeldung / Ergebnisbericht"| RC
 
-    HUMAN -.->|"Menschen · Basis der Initiative"| INIT
+    HUMAN -->|"is member of"| L1
 
     %% Phasen farbig: Linie + Edge-Label
     linkStyle 0,1,2 stroke:#2B6CB0,stroke-width:2.2px,color:#2B6CB0
