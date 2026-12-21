@@ -11,6 +11,10 @@ Mermaid-Flowchart des konkreten Beispiels „Unentgeltlicher öffentlicher Nahve
 
 ```mermaid
 flowchart TD
+    subgraph L0["Level 0 · Human"]
+        HUMAN["L0 · Human<br/>Menschen · Grundlage, kein Rat"]
+    end
+
     subgraph L1["Level 1 · Basis (Bürger:innen)"]
         INIT["Basis-Initiative<br/>Vorschlag aus der Nachbarschaft"]
         VOTE["Basis-Abstimmung<br/>alle Bürger:innen"]
@@ -44,10 +48,15 @@ flowchart TD
     COMM -->|"Phase 5 · bindender Beschluss"| IMPL
     IMPL -.->|"Vollzugsmeldung / Ergebnisbericht"| RC
 
+    HUMAN -.->|"Menschen · Basis der Initiative"| INIT
+
     %% Phasen farbig: Linie + Edge-Label
     linkStyle 0,1,2 stroke:#2B6CB0,stroke-width:2.2px,color:#2B6CB0
     linkStyle 3 stroke:#7C3AED,stroke-width:2.2px,color:#7C3AED
     linkStyle 4 stroke:#0F766E,stroke-width:2.2px,color:#0F766E
     linkStyle 5,6 stroke:#C8641E,stroke-width:2.2px,color:#C8641E
     linkStyle 7,8 stroke:#9F1239,stroke-width:2.2px,color:#9F1239
+
+    classDef Human fill:#FDEDE9,stroke:#C9362B,stroke-width:1.8px,color:#7A1F18
+    class HUMAN Human
 ```
