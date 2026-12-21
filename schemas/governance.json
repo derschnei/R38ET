@@ -2,28 +2,77 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "R38ET-Mesh Governance Schema",
   "$defs": {
-    "BoardTile": {
+    "BoardIndex": {
       "type": "integer",
       "minimum": 0,
       "maximum": 536870911,
-      "description": "29-bit BitVec spatial residential location pointer (0 = unassigned/genesis, 1..0x1FFFFFFF incrementing bottom-up)"
+      "description": "29-bit BitVec board address (0 = development/test index, 1..0x1FFFFFFF incrementing bottom-up)"
+    },
+    "BoardTile": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0.01 degree grid cell for map discovery; 0 = development/test index; container for any number of boards; findable, not traceable"
     },
     "GhaTile": {
       "type": "integer",
       "minimum": 1,
       "maximum": 8589934591,
-      "description": "33-bit BitVec global biocapacity census share (0x1FFFFFFFF down to 1), decrementing top-down"
+      "description": "33-bit BitVec global biocapacity tile (0x1FFFFFFFF down to 1), decrementing top-down"
     },
     "ReticulumIdentityHash": {
       "type": "string",
       "pattern": "^[0-9a-fA-F]{32}$",
       "description": "16-byte Reticulum truncated SHA-256 identity hash"
     },
+    "HumanStatus": {
+      "type": "string",
+      "enum": ["ACTIVE", "DECEASED"],
+      "description": "Lifecycle state: ACTIVE or DECEASED (frees GhaTile back to the ecological pool)"
+    },
+    "NormLevel": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"],
+      "description": "Norm hierarchy level L1 (Local Agreements, densest) to L8 (Basic Human Rights, thinnest and most binding)"
+    },
+    "Committee": {
+      "type": "object",
+      "description": "Executive committee mandated by its Board; executes board decisions and is recallable at any time.",
+      "required": ["board_index"],
+      "properties": {
+        "board_index": { "$ref": "#/$defs/BoardIndex" }
+      },
+      "additionalProperties": false
+    },
+    "Mandate": {
+      "type": "object",
+      "description": "Imperative mandate binding a delegate to a Board; recallable by the mandating board.",
+      "required": ["delegate_hash", "board_index"],
+      "properties": {
+        "delegate_hash": { "$ref": "#/$defs/ReticulumIdentityHash" },
+        "board_index": { "$ref": "#/$defs/BoardIndex" }
+      },
+      "additionalProperties": false
+    },
+    "Board": {
+      "type": "object",
+      "description": "Board aggregate: 29-bit address, 0.01 degree map tile, mandated committee and delegates.",
+      "required": ["index", "tile"],
+      "properties": {
+        "index": { "$ref": "#/$defs/BoardIndex" },
+        "tile": { "$ref": "#/$defs/BoardTile" },
+        "committee": { "$ref": "#/$defs/Committee" },
+        "mandates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mandate" }
+        }
+      },
+      "additionalProperties": false
+    },
     "HumanRecord": {
       "type": "object",
       "required": [
         "identity_hash",
-        "board_tile",
+        "board_index",
         "gha_tile",
         "status",
         "created_at"
@@ -33,13 +82,9 @@
           "$ref": "#/$defs/ReticulumIdentityHash",
           "description": "The Reticulum identity hash representing this living human"
         },
-        "board_tile": { "$ref": "#/$defs/BoardTile" },
+        "board_index": { "$ref": "#/$defs/BoardIndex" },
         "gha_tile": { "$ref": "#/$defs/GhaTile" },
-        "status": {
-          "type": "string",
-          "enum": ["ACTIVE", "DECEASED"],
-          "description": "Lifecycle state: ACTIVE or DECEASED (frees GhaTile back to ecological pool)"
-        },
+        "status": { "$ref": "#/$defs/HumanStatus" },
         "created_at": {
           "type": "integer",
           "description": "Unix timestamp of initial registration (used for Lex Prior collision resolution)"
@@ -55,7 +100,7 @@
         "subject_hash",
         "timestamp",
         "sas_hash",
-        "board_tile",
+        "board_index",
         "signature"
       ],
       "properties": {
@@ -66,7 +111,7 @@
           "type": "string",
           "description": "Salted SAS commitment hash sha256(sas_code:sas_salt)"
         },
-        "board_tile": { "$ref": "#/$defs/BoardTile" },
+        "board_index": { "$ref": "#/$defs/BoardIndex" },
         "signature": {
           "type": "string",
           "description": "Hex-encoded Ed25519 signature by attestor's RNS identity key"
@@ -85,11 +130,7 @@
         "signature"
       ],
       "properties": {
-        "level": {
-          "type": "string",
-          "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"],
-          "description": "Norm hierarchy level L1 (Local Agreements, densest) to L8 (Basic Human Rights, thinnest and most binding)"
-        },
+        "level": { "$ref": "#/$defs/NormLevel" },
         "norm_hash": {
           "type": "string",
           "description": "Content-addressed hash of the norm text"
@@ -108,6 +149,18 @@
           "type": "string",
           "description": "Hex-encoded Ed25519 signature by the author's RNS identity key"
         }
+      },
+      "additionalProperties": false
+    },
+    "Commit": {
+      "type": "object",
+      "description": "Signed Git-DAG record in /norms or /wot, synced via rngit (target).",
+      "required": ["author", "parent", "timestamp", "signature"],
+      "properties": {
+        "author": { "$ref": "#/$defs/ReticulumIdentityHash" },
+        "parent": { "type": ["string", "null"] },
+        "timestamp": { "type": "integer" },
+        "signature": { "type": "string" }
       },
       "additionalProperties": false
     }
