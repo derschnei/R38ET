@@ -1,0 +1,46 @@
+# Beispielprozess · ÖPNV im R38ET-Rätesystem
+
+Mermaid-Flowchart des konkreten Beispiels „Unentgeltlicher öffentlicher Nahverkehr“
+über die vertikalen Râteebenen L1–L4. Die fünf Phasen entsprechen den Schaubildern:
+
+1. **Phase 1 · Vorschlag-Transport:** Initiative startet an der Basis (L1) und wandert schrittweise über L2 und L3 zum regionalen Rat (L4).
+2. **Phase 2 · Optionen-Ausarbeitung:** Level-4-Rat und Komitee „Öffentlicher Nahverkehr“ arbeiten gemeinsam konkrete Abstimmungsoptionen aus (Kopplung).
+3. **Phase 3 · Optionen-Rückfluss:** Die erarbeiteten Optionen fließen direkt zurück an die Basis (L1).
+4. **Phase 4 · Basis-Abstimmung:** Die Basis stimmt ab; das Ergebnis geht direkt an das Komitee und wird an den regionalen Rat gemeldet.
+5. **Phase 5 · Beschluss-Ausführung:** Das Komitee setzt die Entscheidung um (Fahrplan, Betrieb, Netz) und berichtet das Ergebnis.
+
+```mermaid
+flowchart TD
+    subgraph L1["Level 1 · Basis (Bürger:innen)"]
+        INIT["Basis-Initiative<br/>Vorschlag aus der Nachbarschaft"]
+        VOTE["Basis-Abstimmung<br/>alle Bürger:innen"]
+    end
+
+    subgraph L2["Level 2 · Level-2-Rat"]
+        C2["Level-2-Rat"]
+    end
+
+    subgraph L3["Level 3 · Level-3-Rat"]
+        C3["Level-3-Rat"]
+    end
+
+    subgraph L4["Level 4 · Regionaler Kongress & Komitee"]
+        RC["Level-4-Rat<br/>Regionaler Kongress"]
+        COMM["Komitee 'Öffentlicher Nahverkehr'<br/>Fachthema Verkehr"]
+        IMPL["Technische Umsetzung<br/>Fahrplan · Betrieb · Netz"]
+    end
+
+    INIT -->|"Phase 1 · Vorschlag wandert schrittweise hoch"| C2
+    C2 -->|"Phase 1 · Vorschlag-Transport"| C3
+    C3 -->|"Phase 1 · Vorschlag-Transport"| RC
+
+    RC <-->|"Phase 2 · Kopplung:<br/>Rat und Komitee arbeiten Optionen aus"| COMM
+
+    COMM -->|"Phase 3 · Optionen-Rückfluss<br/>direkt zur Basis"| VOTE
+
+    VOTE -->|"Phase 4 · Abstimmungsergebnis<br/>direkt an das Komitee"| COMM
+    VOTE -.->|"Phase 4 · Ergebnisbericht"| RC
+
+    COMM -->|"Phase 5 · bindender Beschluss"| IMPL
+    IMPL -.->|"Vollzugsmeldung / Ergebnisbericht"| RC
+```
