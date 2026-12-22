@@ -19,7 +19,7 @@ Read the full critique and vision in [MANIFESTO](docs/MANIFESTO.md).
 
 ## Philosophical Lineage
 
-R38ET draws on ethical, commons, council-theory, and ecological traditions — from Ostrom's *Governing the Commons*, Kelsen's norm hierarchy, and Raworth's *Doughnut Economics* to Reticulum, Catala, and Git. Each source is examined for what it supplies and what the architecture refuses. See [PHILOSOPHY](docs/PHILOSOPHY.md).
+R38ET draws on ethical, commons, council-theory, and ecological traditions — from Ostrom's *Governing the Commons*, Kelsen's norm hierarchy, and Raworth's *Doughnut Economics*. Each source is examined for what it supplies and what the architecture refuses. See [PHILOSOPHY](docs/PHILOSOPHY.md).
 
 ## Historical Register
 
@@ -29,7 +29,7 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 
 See [CONCEPT](docs/CONCEPT.md) for the detailed architecture, mechanism and technical nomenclature.
 
-- **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a 0.01° grid cell, `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit `BoardIndex`. Each `👤 Human` is anchored to one board and one 33-bit `GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
+- **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a 0.01° grid cell, `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit `BoardIndex`. Each `👤 Human` is anchored to one board and one 33-bit `🗺️ GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
 - **📡 Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP); store-and-forward messages are addressed by destination hash, not a server — no functioning state is required to deliberate.
 - **🌐 Human-Only Web of Trust (WoT):** One person, one voice; rejects sybils and makes the delegation chain verifiable end to end, from `L8` back through the mandating councils to the persons who mandated them.
   - **🤝 SAS commit-reveal handshake (face-to-face):** Binds proof of physical presence to a commitment opened later, without exposing identity before use; admits WoT changes, ratifies council decisions, and replaces the `CAPTCHA` as proof of presence.

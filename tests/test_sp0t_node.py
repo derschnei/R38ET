@@ -22,7 +22,6 @@ from sp0t_node import (
     SASHandshake,
     SpatialTileValidator,
     WoTManager,
-    derive_rrc_channel,
     run_catala_check,
 )
 
@@ -42,18 +41,6 @@ class TestSpatialTileValidator(unittest.TestCase):
         self.assertTrue(SpatialTileValidator.validate_gha_tile(MAX_GHA_TILE))
         self.assertFalse(SpatialTileValidator.validate_gha_tile(-1))
         self.assertFalse(SpatialTileValidator.validate_gha_tile(MAX_GHA_TILE + 1))
-
-
-class TestDeriveRRCChannel(unittest.TestCase):
-    def test_genesis_board(self) -> None:
-        self.assertEqual(derive_rrc_channel(1), "rrc/board/0x00000001")
-
-    def test_custom_tile(self) -> None:
-        self.assertEqual(derive_rrc_channel(0x42), "rrc/board/0x00000042")
-
-    def test_invalid_tile_raises(self) -> None:
-        with self.assertRaises(ValueError):
-            derive_rrc_channel(-1)
 
 
 class TestSASHandshake(unittest.TestCase):

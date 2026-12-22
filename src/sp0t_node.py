@@ -45,16 +45,6 @@ class SpatialTileValidator:
         return isinstance(tile_val, int) and 1 <= tile_val <= MAX_GHA_TILE
 
 
-def derive_rrc_channel(board_tile: int) -> str:
-    """Derive deterministic Reticulum Relay Chat (RRC) broadcast channel for a board.
-
-    Zero-Directory Discovery: Nodes join automatically from BoardTile without central server.
-    """
-    if not SpatialTileValidator.validate_board_tile(board_tile):
-        raise ValueError(f"Invalid BoardTile: {board_tile}")
-    return f"rrc/board/0x{board_tile:08x}"
-
-
 class ReticulumIdentityResolver:
     """Dynamic identity resolution strictly complying with the Zen of Reticulum.
 
