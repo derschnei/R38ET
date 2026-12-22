@@ -27,7 +27,7 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 
 ## Features of the `sp0t_node` Software & R38ET Mesh
 
-See [CONCEPT](docs/CONCEPT.md) for the detailed architecture and mechanism.
+See [CONCEPT](docs/CONCEPT.md) for the detailed architecture, mechanism and technical nomenclature.
 
 - **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a 0.01° grid cell, `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit `BoardIndex`. Each `👤 Human` is anchored to one board and one 33-bit `GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
 - **📡 Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP); store-and-forward messages are addressed by destination hash, not a server — no functioning state is required to deliberate.
