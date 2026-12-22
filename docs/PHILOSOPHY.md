@@ -20,7 +20,7 @@ The map that follows serves as the table of contents: every source named here ap
 | 2.2 Aggregation | Glen Weyl / RadicalxChange, pol.is |
 | 2.3 Formal Methods | Catala (NormLinter), Deontic Logic |
 | 2.4 Mesh and Sovereignty | Reticulum and LXMF, SAS Commit-Reveal, Git |
-| 3. Civil Society Precedents | Amnesty International, Greenpeace, Médecins Sans Frontières, terre des hommes, ICAN, Transparency International, FSF / FSFE, Oxfam, GEN Europe, Transition Network |
+| 3. Civil Society Precedents | NGOs: Amnesty International, Doughnut Economics, FSF, FOE, FSFE, Global Ecovillage Network, Greenpeace, Human Rights Watch, ICAN, MSF, Open Collective, Oxfam, terre des hommes, Transition Network, Transparency International, UNHCR, UNICEF, Wikimedia Foundation; Tools: Assembly.coop, RadicalxChange, pol.is |
 | 4. Ecological Framing | Kate Raworth (*Doughnut Economics*), Johan Rockström et al. (Planetary Boundaries), Safe and Just Earth System Boundaries (2023), Niko Paech (*Liberation from Excess*), André Gorz (*Ecology as Politics*, *Farewell to the Working Class*) |
 | 5. What the Lineage Does Not Settle | Ten open questions |
 
@@ -275,39 +275,29 @@ Every norm, delegation and revocation is a commit with an author, a parent, a ti
 
 ## 3. Civil Society Precedents
 
-There is a body of organisations that already do some of what R38ET claims to do, at scale, without a state: they hold a mandate from members, act across borders, and persist across decades. They are examined here as precedents, not ideals — each fails at something the architecture also risks failing at.
+There is a body of organisations that already do some of what R38ET claims to do, at scale, without a state: they hold a mandate from members, act across borders, and persist across decades.
 
-#### Traceable Membership Mandates — Amnesty International (1961–)
-A mass membership granting a mandate to a secretariat, and documentation produced to a standard that survives its authors. What R38ET takes: the mandate must be traceable to members, and a finding must be usable by people who do not trust the finder.
-
-#### Federated National Sections Under a Short Core — Greenpeace (1971–)
-National sections federated under shared principles, with a common name and separate legal existence. What R38ET takes: federation with a shared core is workable at scale, and the shared core must be short enough to be read.
-
-#### Operational Independence and *Témoignage* — Médecins Sans Frontières (1971–)
-Operational independence plus an explicit duty to speak (*témoignage*), the two held in tension on purpose. What R38ET takes: independence is a structural property, not an attitude, and it costs money that must be raised without strings.
-
-#### Subsidiarity Through Local Project Delegation — terre des hommes (1967–)
-Project work delegated to local organisations rather than run from the centre. What R38ET takes: subsidiarity is cheaper and more legitimate, and it makes attribution of failure difficult.
-
-#### Single-Demand Coalition Without Bureaucracy — ICAN (2007–)
-A coalition of very different organisations with a single demand and almost no bureaucracy of its own. What R38ET takes: a coalition can hold a common position without a common constitution, if the demand is narrow enough.
-
-#### Measurement and Indices as Pressure — Transparency International (1993–)
-Measurement as a form of pressure: rankings and indices that make a condition comparable and therefore contestable. What R38ET takes: a published measure changes behaviour more reliably than a published principle.
-
-#### Governance Through Enforceable Licence — FSF / FSFE (1985–)
-Governance through a licence: the four freedoms written as enforceable text, with the licence doing the work a statute would otherwise do. What R38ET takes: a norm that is also a technical artifact is enforced by the artifact, and this is the closest existing model for the norm library.
-
-#### Confederal Affiliates Without a Sovereign — Oxfam (1942–)
-A confederation of affiliates with a shared constitution and a common brand, in which the centre is smaller than the parts. What R38ET takes: the confederal form can carry a large operation without a sovereign.
-
-#### Shared Standards Without Enforcement — GEN Europe (1995–)
-A network of communities with a shared standard and local autonomy, admitting members by a process rather than a hierarchy. What R38ET takes: a standard can be held in common without an enforcement apparatus — and that is also its weakness.
-
-#### Propagation by Open Pattern — Transition Network (2006–)
-A pattern that propagates without a centre controlling it: a set of steps and principles any group may adopt and adapt, with the originators unable to stop a bad adoption. What R38ET takes: propagation by pattern is how an order spreads without an organisation to spread it.
-
-The pattern across these cases is consistent: a written core, a membership that grants a mandate, a federal structure in which the centre is weaker than the units, and a mechanism of publicity that substitutes for enforcement. The gap is equally consistent and it is the one that matters. None of these organisations has democratic authority over anyone who is not a member. Their legitimacy is voluntary — you may leave — and voluntary exit is exactly what a territorial order cannot offer, since the people subject to it cannot resign from the place they live. Chapter 5 keeps this as an open question rather than answering it: it is unclear whether authority without sovereignty can be made democratic, or only agreeable.
+- [Amnesty International](https://amnesty.org)
+- [Doughnut Economics](https://doughnuteconomics.org/)
+- [Free Software Foundation (FSF)](https://www.fsf.org/)
+- [Friends of the Earth (FOE)](https://foe.org/)
+- [Free Software Foundation Europe (FSFE)](https://fsfe.org/)
+- [Global Ecovillage Network](https://ecovillage.org/)
+- [Greenpeace](https://greenpeace.org)
+- [Human Rights Watch](https://www.hrw.org/)
+- [International Campaign to Abolish Nuclear Weapons (ICAN)](https://www.icanw.org/)
+- [Médecins Sans Frontières (MSF)](https://www.msf.org/)
+- [Open Collective](https://opencollective.com/)
+- [Oxfam](https://www.oxfam.org/en)
+- [terre des hommes (TDH)](https://www.tdh.de/)
+- [Transition Network](https://transitionnetwork.org/)
+- [Transparency International](https://www.transparency.org)
+- [UNHCR](https://www.unhcr.org/)
+- [UNICEF](https://www.unicef.org/)
+- [Wikimedia Foundation](https://wikimediafoundation.org/)
+- [Assembly.coop](https://assembly.coop/)
+- [RadicalxChange](https://www.radicalxchange.org/)
+- [pol.is](https://pol.is/home2)
 
 ## 4. Ecological Framing
 
