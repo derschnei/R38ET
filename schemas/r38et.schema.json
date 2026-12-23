@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R38ET-Mesh Data Model",
+  "description": "Consolidated data model for R38ET mesh payloads. Git/rngit provides history and transport; signatures and the in-person SAS handshake (RNS identity + SAS proof) live outside this JSON payload schema. Ledger payloads: Board (/boards/<level>/BoardL<level>.json), WoTAttestation (/wot/attestation_chain.jsonl), Mandate (/wot/mandates.jsonl), NormAxiom and NormDerivation (/norms/<level>/Norm§<level>.<...>.json). Human is a projection, not a stored ledger payload.",
+  "$defs": {
+    "ReticulumIdentityHash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{32}$",
+      "description": "16-byte Reticulum truncated SHA-256 identity hash (32 hex characters).",
+      "examples": ["0123456789abcdef0123456789abcdef"]
+    },
+    "SASHash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "Salted SAS commitment hash sha256(sas_code:sas_salt), stored in a WoTAttestation as proof of the in-person handshake.",
+      "examples": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"]
+    },
+    "BoardIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 536870911,
+      "description": "29-bit BitVec board address (0 = development/test index; 1..0x1FFFFFFF allocated incrementing bottom-up).",
+      "examples": [1]
+    },
+    "BoardTile": {
+      "type": "object",
+      "description": "H3 hexagon tile (~0.01° diameter) used on the OSM discovery layer: findable, not traceable. A tile can contain any number of boards. Required for every board.",
+      "required": ["resolution", "index"],
+      "properties": {
+        "resolution": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "H3 resolution corresponding to the ~0.01° tile diameter."
+        },
+        "index": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{15}$",
+          "description": "H3 cell index (hex)."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "resolution": 8,
+          "index": "8828308281fffff"
+        }
+      ]
+    },
+    "ExactCoord": {
+      "type": "object",
+      "description": "Exact decimal coordinates. A property of boards at level >= 2 only.",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Latitude in decimal degrees."
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Longitude in decimal degrees."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "lat": 52.52,
+          "lon": 13.405
+        }
+      ]
+    },
+    "GhaTile": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8589934591,
+      "description": "33-bit BitVec global biocapacity tile (1..0x1FFFFFFFF, decrementing top-down). Property of a living human.",
+      "examples": [8589934591]
+    },
+    "Domain": {
+      "type": "string",
+      "enum": [
+        "Political Voice",
+        "Resource Distribution Workgroups",
+        "Housing, Health, Education Services",
+        "Production & Infrastructure",
+        "Transportation & Networks",
+        "Justice & Social Equity",
+        "Peace / Continental Coordination",
+        "Planetary Committee"
+      ],
+      "description": "Executive committee domain from the CONCEPT architecture table (L1..L8). Property of a Committee."
+    },
+    "Role": {
+      "type": "string",
+      "enum": ["co_chair", "committee_member", "l1_member"],
+      "description": "Mandate role: co_chair (contains the imperative mandate; board_index = seat in target board L(n+1)), committee_member (board_index = parent board, domain = committee domain), l1_member (board_index = L1 board)."
+    },
+    "Timestamp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix timestamp in seconds (UTC).",
+      "examples": [1731950000]
+    },
+    "Mandate": {
+      "type": "object",
+      "description": "Relationship object binding a Human (identity_hash) to a Board or Committee. Stored in the /wot ledger (wot/mandates.jsonl), not embedded in Board/Committee. Recall is represented by a newer ledger state without the mandate; optional valid_until is a term limit.",
+      "required": ["role", "identity_hash", "board_index", "since"],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "identity_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash"
+        },
+        "board_index": {
+          "$ref": "#/$defs/BoardIndex",
+          "description": "Board the mandate is attached to: the L1 board for l1_member, the target seat board for co_chair, the parent board for committee_member."
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain",
+          "description": "Committee domain within board_index; required for role committee_member."
+        },
+        "since": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Time the mandate was granted."
+        },
+        "valid_until": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Optional term limit; recall is represented by a newer ledger state without the mandate."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "committee_member"
+              }
+            },
+            "required": ["role"]
+          },
+          "then": {
+            "required": ["domain"]
+          },
+          "else": {
+            "properties": {
+              "domain": false
+            }
+          }
+        }
+      ],
+      "additionalProperties": false,
+      "examples": [
+        {
+          "role": "l1_member",
+          "identity_hash": "0123456789abcdef0123456789abcdef",
+          "board_index": 1,
+          "since": 1731950000
+        },
+        {
+          "role": "co_chair",
+          "identity_hash": "fedcba9876543210fedcba9876543210",
+          "board_index": 2,
+          "since": 1731950000
+        },
+        {
+          "role": "committee_member",
+          "identity_hash": "0123456789abcdef0123456789abcdef",
+          "board_index": 1,
+          "domain": "Housing, Health, Education Services",
+          "since": 1731950000
+        }
+      ]
+    },
+    "Committee": {
+      "type": "object",
+      "description": "Domain committee of a Board; embedded in Board.committees. Its level is inherited from the parent Board and is not stored separately. Committee membership mandates live in /wot/mandates.jsonl and target the parent board_index plus this domain.",
+      "required": ["domain"],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "domain": "Housing, Health, Education Services"
+        }
+      ]
+    },
+    "Board": {
+      "type": "object",
+      "description": "Board record at level 1..8. Stored at /boards/<level>/BoardL<level>.json; every commit is a complete record and Git history carries the DAG. Board mandates live in /wot/mandates.jsonl.",
+      "required": [
+        "index",
+        "level",
+        "tile",
+        "name",
+        "committees"
+      ],
+      "properties": {
+        "index": {
+          "$ref": "#/$defs/BoardIndex"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Board level L1..L8."
+        },
+        "tile": {
+          "$ref": "#/$defs/BoardTile"
+        },
+        "exact_coords": {
+          "$ref": "#/$defs/ExactCoord",
+          "description": "Exact coordinates; required for level >= 2 and not allowed on level 1."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the board."
+        },
+        "committees": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Committee"
+          },
+          "description": "Embedded domain committees of the board."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "minimum": 2
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["exact_coords"]
+          },
+          "else": {
+            "properties": {
+              "exact_coords": false
+            }
+          }
+        }
+      ],
+      "additionalProperties": false,
+      "examples": [
+        {
+          "index": 1,
+          "level": 1,
+          "tile": {
+            "resolution": 8,
+            "index": "8828308281fffff"
+          },
+          "name": "Genesis Neighborhood Board #1",
+          "committees": [
+            {
+              "domain": "Political Voice"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "level": 2,
+          "tile": {
+            "resolution": 8,
+            "index": "8828308281fffff"
+          },
+          "exact_coords": {
+            "lat": 52.52,
+            "lon": 13.405
+          },
+          "name": "District Bureau #2",
+          "committees": []
+        }
+      ]
+    },
+    "WoTAttestation": {
+      "type": "object",
+      "description": "Payload in the /wot attestation chain (wot/attestation_chain.jsonl). Records the in-person SAS handshake between attestor and subject: board_tile is the meeting tile, board_index is the receiving board. Attestor signature/author and commit timestamp live outside this payload schema.",
+      "required": [
+        "subject_hash",
+        "sas_hash",
+        "board_index",
+        "board_tile"
+      ],
+      "properties": {
+        "subject_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash"
+        },
+        "sas_hash": {
+          "$ref": "#/$defs/SASHash"
+        },
+        "board_index": {
+          "$ref": "#/$defs/BoardIndex"
+        },
+        "board_tile": {
+          "$ref": "#/$defs/BoardTile"
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "subject_hash": "0123456789abcdef0123456789abcdef",
+          "sas_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "board_index": 1,
+          "board_tile": {
+            "resolution": 8,
+            "index": "8828308281fffff"
+          }
+        }
+      ]
+    },
+    "NormAxiom": {
+      "type": "object",
+      "description": "Formulated norm (Axiom), stored per level under /norms/<level>/Norm§<level>.<...>.json. Norm amendments/replacements follow Git history; no Git/envelope metadata is duplicated here.",
+      "required": ["level", "title", "text"],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Validity level L1..L8; L8 (basic human rights) is the thinnest and most binding norm, L1 the densest."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Norm title / heading."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Norm text as Markdown including the embedded Catala block."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "level": 8,
+          "title": "8.0 axiom",
+          "text": "> # Fundamental Human Invariants\n\n```catala\ndeclaration scope HumanRightsInvariant:\n  input person: Person\n  output allowed: boolean\n```"
+        }
+      ]
+    },
+    "NormDerivation": {
+      "type": "object",
+      "description": "Derived norm (Ableitung), stored per level under /norms/<level>/Norm§<level>.<...>.json. Formally refers to existing norms from which it is derived; amendments/replacements follow Git history.",
+      "required": ["level", "title", "text", "derives_from"],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Validity level L1..L8; L8 (basic human rights) is the thinnest and most binding norm, L1 the densest."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Norm title / heading."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Norm text as Markdown including the embedded Catala block."
+        },
+        "derives_from": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "References to existing norms from which this norm is derived (e.g. title or canonical norm path)."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "level": 7,
+          "title": "7.0 continental accord",
+          "text": "Derived from the L8 axiom.\n\n```catala\ndeclaration scope ContinentalAccord:\n  input person: Person\n  output allowed: boolean\n```",
+          "derives_from": ["8.0 axiom"]
+        }
+      ]
+    },
+    "Human": {
+      "type": "object",
+      "description": "Projection computed from /wot attestations and mandates (wot/attestation_chain.jsonl + wot/mandates.jsonl) and Boards; never stored as a ledger payload. Humans are always level 0 and may hold multiple mandates in different boards and committees.",
+      "required": ["identity_hash", "gha_tile", "level"],
+      "properties": {
+        "identity_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash"
+        },
+        "gha_tile": {
+          "$ref": "#/$defs/GhaTile"
+        },
+        "level": {
+          "const": 0,
+          "description": "Humans are always level 0."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Optional display name."
+        },
+        "mandate_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Derived references to mandates held by this human, projected from /wot/mandates.jsonl."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "identity_hash": "0123456789abcdef0123456789abcdef",
+          "gha_tile": 8589934591,
+          "level": 0,
+          "display_name": "Ada",
+          "mandate_refs": ["l1_member@board:1"]
+        }
+      ]
+    }
+  }
+}
