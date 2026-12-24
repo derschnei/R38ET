@@ -1,5 +1,21 @@
 # Philosophy — The Intellectual Lineage of R38ET
 
+## Nested Enterprises
+
+| Scale | Legislative Board | Executive Committee | Norm Hierarchy | Judicial Instance |
+| :---: | :--- | :--- | :--- | :--- |
+| 8 | Global Assembly | Planetary Committee | Basic Human Rights — thinnest norm | Constitutional Court |
+| 7 | Continental Council | Peace / Continental Coordination | Continental Accords | Court of Appeal |
+| 6 | Federal Parliament | Justice & Social Equity | Federal Law | Administrative Court |
+| 5 | State Senate | Transportation & Networks | State Acts | Criminal / Civil Court |
+| 4 | Regional Congress | Production & Infrastructure | Regional Statutes | Administrative Tribunal |
+| 3 | City Council | Housing, Health, Education Services | City Codes | Lay Assessor Court |
+| 2 | District Bureau | Resource Distribution Workgroups | District Directives | Neighbourhood Council |
+| 1 | Neighborhood Board | Political Voice | Local Agreements — densest norm | Dialogue, no procedure |
+| 0 | User | — | — | — |
+
+L8 carries the thinnest, most binding norm — basic human rights — and L1 the densest, most local one — local agreements. Higher levels decide fewer things: the global assembly decides whether education is an inalienable right, while the neighbourhood decides whether a school is built.
+
 This document argues nothing about what should be done. It asks a narrower question: where do the pieces of R38ET come from, and what does each source, read honestly, actually give? A lineage is not an authority. That Kant or Ostrom or Kropotkin wrote something is not an argument for it. What the lineage supplies is a set of positions already thought through, with their known weaknesses attached, so the architecture need not rediscover them.
 
 It is written to be checkable. Each paragraph names a source, states what that source says, then says what R38ET takes from it — or explicitly does not take. Where a source is used against the project rather than for it, that is marked. Where the lineage fails to settle something, Chapter 5 says so. A reader who disagrees should be able to point at one paragraph and correct it without rewriting the rest.

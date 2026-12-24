@@ -13,8 +13,8 @@ The existing technologies — Reticulum, LXMF, Git and Catala — provide transp
 ```mermaid
 sequenceDiagram
     autonumber
-    participant A as Human A
-    participant B as Human B
+    participant A as User A
+    participant B as User B
 
     A->>B: SAS commitment · SHA256(nonce_a : pubkey_a)
     B->>A: SAS commitment · SHA256(nonce_b : pubkey_b)
@@ -34,7 +34,7 @@ sequenceDiagram
 
 **Where it is used.** At two points in the lifecycle:
 
-- **Admitting changes to the Web of Trust** — adding or removing members, or moving to another board. An existing member attests in person that the subject is a real human (recorded through `WoTManager.add_attestation`).
+- **Admitting changes to the Web of Trust** — adding or removing members, or moving to another board. An existing member attests in person that the subject is a real user (recorded through `WoTManager.add_attestation`).
 - **Ratifying council decisions** — the co-chairs confirm and co-sign an adopted motion using the same handshake.
 
 **In the code and CLI.**
@@ -58,7 +58,7 @@ sequenceDiagram
 - **Reject sybils** — entities that claim to be persons in order to be counted twice.
 - **Make the delegation chain verifiable end to end** — any participant can trace a delegate at L8 back through the councils that mandated them to the persons who mandated them. A chain verified only at its ends is not verified.
 
-**How admission works (Progressive Admission).** A subject is admitted once at least one existing member attests in person, via the SAS handshake, that the subject is a real human. `WoTManager.add_attestation` enforces the rules:
+**How admission works (Progressive Admission).** A subject is admitted once at least one existing member attests in person, via the SAS handshake, that the subject is a real user. `WoTManager.add_attestation` enforces the rules:
 
 - no self-attestation (`attestor_hash == subject_hash` is rejected);
 - a valid `BoardIndex` and `BoardTile` for the meeting;
@@ -68,11 +68,11 @@ sequenceDiagram
 
 `is_admitted(subject_hash)` is true as soon as any attestation exists for the subject; `get_attestation_count` returns how many attestors vouch for them.
 
-**Where the state lives.** The target ledger is `/wot` as a signed Git DAG — `wot/attestation_chain.jsonl` for attestations and `wot/mandates.jsonl` for mandates. Today `WoTManager` persists to the local transition store `wot/attestations.json` (`load_state` / `save_state`). Mandates, recall and the `Board`/`Committee` relationships they bind are described in the [GLOSSARY](GLOSSARY.md#data-model-fields) and defined in [`schemas/r38et.schema.json`](../schemas/r38et.schema.json).
+**Where the state lives.** The target ledger is `/wot` as a signed Git DAG — `wot/attestation_chain.jsonl` for attestations and `wot/mandates.jsonl` for mandates. Today `WoTManager` persists to the local transition store `wot/attestations.json` (`load_state` / `save_state`). Mandates, recall and the `Board`/`Committee` relationships they bind are described in the [GLOSSARY](GLOSSARY.md#data-model) and defined in [`schemas/r38et.schema.json`](../schemas/r38et.schema.json).
 
-**Human lifecycle.** `HumanLifecycleManager` handles transitions that must remain attributable in the Git history rather than hidden in nested lists:
+**User lifecycle.** `UserLifecycleManager` handles transitions that must remain attributable in the Git history rather than hidden in nested lists:
 
-- `relocate_human(record, new_board_index)` — moving to another board (a commit in history, validated `BoardIndex`).
+- `relocate_user(record, new_board_index)` — moving to another board (a commit in history, validated `BoardIndex`).
 - `mark_deceased(record, timestamp)` — sets status `INACTIVE` and releases the `GhaTile` back to the planetary commons.
 - `resolve_gha_collisions(records)` — deterministic *Lex Prior* resolution when disconnected mesh partitions merge: the earliest `created_at` keeps the tile (tie-broken by `identity_hash`), later claimants are re-indexed to the next free decrementing tile; exhausting the 33-bit space raises an error.
 
@@ -81,15 +81,24 @@ sequenceDiagram
 | Element | Location | Role |
 | :--- | :--- | :--- |
 | `WoTManager` | `src/sp0t_node.py` | Attestation store (`wot/attestations.json`), admission rules, counts. |
-| `HumanLifecycleManager` | `src/sp0t_node.py` | Relocation, death, `GhaTile` collision resolution. |
+| `UserLifecycleManager` | `src/sp0t_node.py` | Relocation, death, `GhaTile` collision resolution. |
 | `SpatialTileValidator` | `src/sp0t_node.py` | Validates `BoardIndex`, `BoardTile` (and level-specific resolution), `GhaTile`. |
 | `sp0t_node.py attest` | CLI | Adds an attestation from attestor, subject, SAS code/salt, board and signature. |
 
-## Norm Ledger
+## Distributed Ledger
 
-**What it is.** The `/norms` Git DAG (levels L1–L8), in which norms are stored as signed commits and amended by newer commits. History is the amendment mechanism; Git provides attribution and makes rewrites detectable, without blockchain trustlessness. Norms are either **axioms** (`NormAxiom`, stated directly) or **derivations** (`NormDerivation`, with `derives_from` references to existing norms).
+**What it is.** The ledgers — `/wot` and `/norms` — are signed Git DAGs synced via `rngit`. History is the amendment mechanism: every entry is a signed commit with author, parent and timestamp, which makes rewrites detectable and gives attribution without blockchain trustlessness.
 
-**Hierarchy.** L8 carries the thinnest, most binding norms (basic human rights); L1 the densest, most local ones (local agreements). Higher levels decide fewer things. A norm's `level` field records its validity level; the `NormRecord` in the governance schema additionally carries `norm_hash`, `author_hash`, `timestamp`, optional `parent_hash` and the author's Ed25519 `signature`.
+**Who decides what enters.** The Web of Trust decides what gets added to a ledger (`/wot`, `/norms`). Records enter only through users verified under the handshake and admission rules above; an unvouched identity cannot write itself into the record.
+
+**What the ledgers hold.**
+
+- **`/wot`** — attestations (`wot/attestations.jsonl`) and mandates (`wot/mandates.jsonl`); the current runtime persists attestations to the local transition store `wot/attestations.json`. See [Web of Trust](#web-of-trust) above.
+- **`/norm`** — norms at levels L1–L8 (`/norm/<level>.<domain>§Norm.<...>.json`), either **axioms** (`NormAxiom`, stated directly) or **derivations** (`NormDerivation`, with `derives_from` references to existing norms).
+
+### Norms in `/norm`
+
+**Hierarchy.** L8 carries the thinnest, most binding norms (basic human rights); L1 the densest, most local ones (local agreements). Higher levels decide fewer things. A norm's `level` field records its validity level; the `NormRecord` in [`schemas/r38et.schema.json`](../schemas/r38et.schema.json) additionally carries `norm_hash`, `author_hash`, `timestamp`, optional `parent_hash` and the author's Ed25519 `signature`.
 
 **How a norm enters.** Candidate norms are checked with `catala check` before merge (`run_catala_check`, CLI `check-norm`). The norm `text` is Markdown with an embedded `catala` block, as in the example specification shipped at `norms/level_1/human_rights.catala`. The check makes scope conflicts and unknown consequences visible; it never decides.
 

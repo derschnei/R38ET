@@ -8,7 +8,7 @@ The norms, boards and attestations that the network governs itself by do not liv
 
 - `docs/` — the documentation: manifesto, philosophy, history, concept.
 - `src/` — the `sp0t-node` runtime and protocol engine.
-- `schemas/r38et.schema.json` — the consolidated data model schema; `tests/` — test suite.
+- `schemas/r38et.schema.json` — the canonical data model schema; `tests/` — test suite.
 
 ## What does not belong here
 

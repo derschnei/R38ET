@@ -6,7 +6,7 @@ R38ET does not replace the tools it uses. This page states, for each existing te
 
 **What it supplies.** Reticulum is a cryptography-based mesh networking stack that runs over any physical medium — LoRa, packet radio, serial, Wi-Fi, TCP/IP. It provides cryptographic identities and their 16-byte truncated SHA-256 identity hashes, the Ed25519 keys used to sign attestations and norm commits, and the store-and-forward transport. LXMF adds messages addressed by destination hash rather than by a server. Together they let assemblies deliberate without a central operator or a functioning state.
 
-**What R38ET adds.** The identity hash becomes the human's `identity_hash` and the address of a real person in the Web of Trust; transport carries the SAS commitments, reveals and attestations; and no directory or server is needed to find a node.
+**What R38ET adds.** The identity hash becomes the user's `identity_hash` and the address of a real person in the Web of Trust; transport carries the SAS commitments, reveals and attestations; and no directory or server is needed to find a node.
 
 **In the code.**
 
@@ -30,12 +30,12 @@ Identities are never hardcoded or bundled into Git or the filesystem; they are r
 | Path | Content |
 | :--- | :--- |
 | `/boards/<level>/BoardL<level>.json` | Complete `Board` record per commit; Git history carries the DAG. |
-| `/wot/attestation_chain.jsonl` | `WoTAttestation` payloads. |
-| `/wot/mandates.jsonl` | `Mandate` records binding humans to boards and committees; a recall is a newer state without the mandate. |
+| `/wot/attestation_chain.jsonl` | `WoTAttestation` records. |
+| `/wot/mandates.jsonl` | `Mandate` records binding users to boards and committees; a recall is a newer state without the mandate. |
 | `/norms/<level>/Norm§<level>.<...>.json` | `NormAxiom` and `NormDerivation` records. |
 | `wot/attestations.json` | Local transition store today, written by `WoTManager`. |
 
-**In the code and schema.** The runtime does not call `rngit` directly: `WoTManager` persists to `wot/attestations.json` (`load_state` / `save_state`) as the transition store, and syncing to the `/wot` and `/norms` Git ledgers via `rngit` is the target design. The governance schema models a signed ledger record as `Commit` (`author`, `parent`, `timestamp`, `signature`) and a norm amendment as `NormRecord` (including `norm_hash` and `parent_hash`).
+**In the code and schema.** The runtime does not call `rngit` directly: `WoTManager` persists to `wot/attestations.json` (`load_state` / `save_state`) as the transition store, and syncing to the `/wot` and `/norms` Git ledgers via `rngit` is the target design. The schema models a signed ledger record as `Commit` (`author`, `parent`, `timestamp`, `signature`) and a norm amendment as `NormRecord` (including `norm_hash` and `parent_hash`).
 
 ## Catala
 
@@ -52,8 +52,8 @@ Identities are never hardcoded or bundled into Git or the filesystem; they are r
 | `norms/level_1/human_rights.catala` | repository | Example specification: the L8 fundamental invariants template (`Person`, `HumanRightsInvariant`). |
 | `NormAxiom.text`, `NormDerivation.text` | schema | Norm text as Markdown including the embedded Catala block. |
 
-The planned **NormLinter** — a separate, assistive, fail-closed deontological checker — is described in [MECHANISMS](MECHANISMS.md#norm-ledger); it is not implemented yet.
+The planned **NormLinter** — a separate, assistive, fail-closed deontological checker — is described in [MECHANISMS](MECHANISMS.md#distributed-ledger); it is not implemented yet.
 
 ## Schema validation (jsonschema)
 
-Both data-model files — [`schemas/r38et.schema.json`](../schemas/r38et.schema.json) (consolidated payload model) and [`schemas/governance.json`](../schemas/governance.json) (compact governance model) — are JSON Schema draft 2020-12 documents. `jsonschema` is a declared runtime dependency for validating payloads against them. Every field is listed in the [GLOSSARY](GLOSSARY.md#data-model-fields).
+[`schemas/r38et.schema.json`](../schemas/r38et.schema.json) is the single JSON Schema draft 2020-12 document for the data model. It defines the primitive types (`Level`, `BoardIndex`, `BoardTile`, `GhaTile`, `Timestamp`, `ReticulumIdentityHash`, `SASHash`, `Domain`, `Role`, `UserStatus`) and composite types (`Board`, `Committee`, `Mandate`, `WoTAttestation`, `NormAxiom`, `NormDerivation`, `User`, `UserRecord`, `NormRecord`, `Commit`); coordinates are plain `{ lat, lon }` objects on `Board.exact_coords`. `jsonschema` is a declared runtime dependency for validating records against it. Every type and field is listed in the [GLOSSARY](GLOSSARY.md#data-model).

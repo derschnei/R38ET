@@ -1,8 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "R38ET-Mesh Data Model",
-  "description": "Consolidated data model for R38ET mesh payloads. Git/rngit provides history and transport; signatures and the in-person SAS handshake (RNS identity + SAS proof) live outside this JSON payload schema. Ledger payloads: Board (/boards/<level>/BoardL<level>.json), WoTAttestation (/wot/attestation_chain.jsonl), Mandate (/wot/mandates.jsonl), NormAxiom and NormDerivation (/norms/<level>/Norm§<level>.<...>.json). Human is a projection, not a stored ledger payload.",
+  "description": "Canonical data model for R38ET mesh payloads, governance records and ledger entries. Git/rngit provides history and transport; signatures and the in-person SAS handshake live outside the ledger payloads where noted. Ledger payloads: Board (/boards/<level>/BoardL<level>.json), WoTAttestation (/wot/attestation_chain.jsonl), Mandate (/wot/mandates.jsonl), NormAxiom and NormDerivation (/norms/<level>/Norm§<level>.<...>.json). User is a projection, not a stored ledger payload.",
   "$defs": {
+    "Level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "description": "Scale level 0..8: 0 = User; 1..8 = board and norm levels (1 = neighbourhood / Local Agreements, 8 = global / Basic Human Rights).",
+      "examples": [0, 1, 8]
+    },
     "ReticulumIdentityHash": {
       "type": "string",
       "pattern": "^[0-9a-fA-F]{32}$",
@@ -28,38 +35,18 @@
       "description": "H3 cell index (15 hex chars) used on the OSM discovery layer: findable, not traceable. The index itself is the tile and encodes its resolution (zoom) in the second hex digit; no separate resolution field is stored. Resolution follows the board level: L1 = res 8 (~1 km / ~0.01°), L2 = res 7, L3 = res 6, L4 = res 4, L5 = res 2, L6 = res 1. Boards at L7 and L8 publish no H3 tile. A tile can contain any number of boards.",
       "examples": ["8828308281fffff"]
     },
-    "ExactCoord": {
-      "type": "object",
-      "description": "Exact decimal coordinates. A property of boards at level >= 2 only.",
-      "required": ["lat", "lon"],
-      "properties": {
-        "lat": {
-          "type": "number",
-          "minimum": -90,
-          "maximum": 90,
-          "description": "Latitude in decimal degrees."
-        },
-        "lon": {
-          "type": "number",
-          "minimum": -180,
-          "maximum": 180,
-          "description": "Longitude in decimal degrees."
-        }
-      },
-      "additionalProperties": false,
-      "examples": [
-        {
-          "lat": 52.52,
-          "lon": 13.405
-        }
-      ]
-    },
     "GhaTile": {
       "type": "integer",
       "minimum": 1,
       "maximum": 8589934591,
-      "description": "33-bit BitVec global biocapacity tile (1..0x1FFFFFFFF, decrementing top-down). Property of a living human.",
+      "description": "33-bit BitVec global biocapacity tile (1..0x1FFFFFFFF, decrementing top-down). Property of a living user.",
       "examples": [8589934591]
+    },
+    "Timestamp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix timestamp in seconds (UTC).",
+      "examples": [1731950000]
     },
     "Domain": {
       "type": "string",
@@ -80,15 +67,30 @@
       "enum": ["co_chair", "committee_member", "l1_member"],
       "description": "Mandate role: co_chair (contains the imperative mandate; board_index = seat in target board L(n+1)), committee_member (board_index = parent board, domain = committee domain), l1_member (board_index = L1 board)."
     },
-    "Timestamp": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Unix timestamp in seconds (UTC).",
-      "examples": [1731950000]
+    "UserStatus": {
+      "type": "string",
+      "enum": ["ACTIVE", "INACTIVE"],
+      "description": "User lifecycle state: ACTIVE or INACTIVE (INACTIVE frees the GhaTile back to the ecological pool)."
+    },
+    "Committee": {
+      "type": "object",
+      "description": "Domain committee of a Board; embedded in Board.committees. Its level is inherited from the parent Board and is not stored separately. Committee membership mandates live in /wot/mandates.jsonl and target the parent board_index plus this domain.",
+      "required": ["domain"],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "domain": "Housing, Health, Education Services"
+        }
+      ]
     },
     "Mandate": {
       "type": "object",
-      "description": "Relationship object binding a Human (identity_hash) to a Board or Committee. Stored in the /wot ledger (wot/mandates.jsonl), not embedded in Board/Committee. Recall is represented by a newer ledger state without the mandate; optional valid_until is a term limit.",
+      "description": "Relationship object binding a User (identity_hash) to a Board or Committee. Stored in the /wot ledger (wot/mandates.jsonl), not embedded in Board/Committee. Recall is represented by a newer ledger state without the mandate; optional valid_until is a term limit.",
       "required": ["role", "identity_hash", "board_index", "since"],
       "properties": {
         "role": {
@@ -157,22 +159,6 @@
         }
       ]
     },
-    "Committee": {
-      "type": "object",
-      "description": "Domain committee of a Board; embedded in Board.committees. Its level is inherited from the parent Board and is not stored separately. Committee membership mandates live in /wot/mandates.jsonl and target the parent board_index plus this domain.",
-      "required": ["domain"],
-      "properties": {
-        "domain": {
-          "$ref": "#/$defs/Domain"
-        }
-      },
-      "additionalProperties": false,
-      "examples": [
-        {
-          "domain": "Housing, Health, Education Services"
-        }
-      ]
-    },
     "Board": {
       "type": "object",
       "description": "Board record at level 1..8. Stored at /boards/<level>/BoardL<level>.json; every commit is a complete record and Git history carries the DAG. Boards at L1..L6 carry an H3 BoardTile; boards at L7 and L8 carry none. Board mandates live in /wot/mandates.jsonl.",
@@ -187,7 +173,7 @@
           "$ref": "#/$defs/BoardIndex"
         },
         "level": {
-          "type": "integer",
+          "$ref": "#/$defs/Level",
           "minimum": 1,
           "maximum": 8,
           "description": "Board level L1..L8."
@@ -196,8 +182,24 @@
           "$ref": "#/$defs/BoardTile"
         },
         "exact_coords": {
-          "$ref": "#/$defs/ExactCoord",
-          "description": "Exact coordinates; required for level >= 2 and not allowed on level 1."
+          "type": "object",
+          "description": "Exact decimal coordinates (lat/lon in degrees); required for level >= 2 and not allowed on level 1.",
+          "required": ["lat", "lon"],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "description": "Latitude in decimal degrees."
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "description": "Longitude in decimal degrees."
+            }
+          },
+          "additionalProperties": false
         },
         "name": {
           "type": "string",
@@ -383,34 +385,57 @@
     },
     "WoTAttestation": {
       "type": "object",
-      "description": "Payload in the /wot attestation chain (wot/attestation_chain.jsonl). Records the in-person SAS handshake between attestor and subject: board_tile is the H3 meeting tile, board_index is the receiving board. Attestor signature/author and commit timestamp live outside this payload schema.",
+      "description": "In-person Web of Trust attestation recorded in /wot/attestation_chain.jsonl and, in the current runtime, in the local transition store wot/attestations.json. Records the SAS handshake between attestor and subject: board_tile is the H3 meeting tile, board_index is the receiving board. attestor, timestamp and Ed25519 signature are part of the record; the commit envelope lives in Git history.",
       "required": [
+        "attestor_hash",
         "subject_hash",
+        "timestamp",
         "sas_hash",
         "board_index",
-        "board_tile"
+        "board_tile",
+        "signature"
       ],
       "properties": {
+        "attestor_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash",
+          "description": "The existing member who performed the handshake and vouches for the subject."
+        },
         "subject_hash": {
-          "$ref": "#/$defs/ReticulumIdentityHash"
+          "$ref": "#/$defs/ReticulumIdentityHash",
+          "description": "The user being admitted."
+        },
+        "timestamp": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Time the attestation was recorded."
         },
         "sas_hash": {
-          "$ref": "#/$defs/SASHash"
+          "$ref": "#/$defs/SASHash",
+          "description": "Proof of the in-person SAS handshake."
         },
         "board_index": {
-          "$ref": "#/$defs/BoardIndex"
+          "$ref": "#/$defs/BoardIndex",
+          "description": "The receiving board."
         },
         "board_tile": {
-          "$ref": "#/$defs/BoardTile"
+          "$ref": "#/$defs/BoardTile",
+          "description": "The H3 meeting tile."
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hex-encoded Ed25519 signature by the attestor's RNS identity key."
         }
       },
       "additionalProperties": false,
       "examples": [
         {
+          "attestor_hash": "fedcba9876543210fedcba9876543210",
           "subject_hash": "0123456789abcdef0123456789abcdef",
+          "timestamp": 1731950000,
           "sas_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
           "board_index": 1,
-          "board_tile": "8828308281fffff"
+          "board_tile": "8828308281fffff",
+          "signature": "00"
         }
       ]
     },
@@ -420,7 +445,7 @@
       "required": ["level", "title", "text"],
       "properties": {
         "level": {
-          "type": "integer",
+          "$ref": "#/$defs/Level",
           "minimum": 1,
           "maximum": 8,
           "description": "Validity level L1..L8; L8 (basic human rights) is the thinnest and most binding norm, L1 the densest."
@@ -451,7 +476,7 @@
       "required": ["level", "title", "text", "derives_from"],
       "properties": {
         "level": {
-          "type": "integer",
+          "$ref": "#/$defs/Level",
           "minimum": 1,
           "maximum": 8,
           "description": "Validity level L1..L8; L8 (basic human rights) is the thinnest and most binding norm, L1 the densest."
@@ -486,9 +511,9 @@
         }
       ]
     },
-    "Human": {
+    "User": {
       "type": "object",
-      "description": "Projection computed from /wot attestations and mandates (wot/attestation_chain.jsonl + wot/mandates.jsonl) and Boards; never stored as a ledger payload. Humans are always level 0 and may hold multiple mandates in different boards and committees.",
+      "description": "Projection computed from /wot attestations and mandates (wot/attestation_chain.jsonl + wot/mandates.jsonl) and Boards; never stored as a ledger payload. Users are always level 0 and may hold multiple mandates in different boards and committees.",
       "required": ["identity_hash", "gha_tile", "level"],
       "properties": {
         "identity_hash": {
@@ -498,8 +523,9 @@
           "$ref": "#/$defs/GhaTile"
         },
         "level": {
+          "$ref": "#/$defs/Level",
           "const": 0,
-          "description": "Humans are always level 0."
+          "description": "Users are always level 0."
         },
         "display_name": {
           "type": "string",
@@ -510,7 +536,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Derived references to mandates held by this human, projected from /wot/mandates.jsonl."
+          "description": "Derived references to mandates held by this user, projected from /wot/mandates.jsonl."
         }
       },
       "additionalProperties": false,
@@ -523,6 +549,113 @@
           "mandate_refs": ["l1_member@board:1"]
         }
       ]
+    },
+    "UserRecord": {
+      "type": "object",
+      "description": "User lifecycle record used by UserLifecycleManager; carries the anchor board, biocapacity tile and ACTIVE/INACTIVE status. On INACTIVE (mark_deceased) the GhaTile is released.",
+      "required": [
+        "identity_hash",
+        "board_index",
+        "gha_tile",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "identity_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash",
+          "description": "The Reticulum identity hash representing this living user."
+        },
+        "board_index": {
+          "$ref": "#/$defs/BoardIndex",
+          "description": "The board the user is anchored to."
+        },
+        "gha_tile": {
+          "$ref": "#/$defs/GhaTile",
+          "description": "The user's biocapacity tile."
+        },
+        "status": {
+          "$ref": "#/$defs/UserStatus",
+          "description": "ACTIVE or INACTIVE; INACTIVE frees the GhaTile."
+        },
+        "created_at": {
+          "type": "integer",
+          "description": "Unix timestamp of initial registration (used for Lex Prior collision resolution)."
+        },
+        "deceased_at": {
+          "type": ["integer", "null"],
+          "description": "Timestamp of death; set by UserLifecycleManager.mark_deceased."
+        }
+      },
+      "additionalProperties": false
+    },
+    "NormRecord": {
+      "type": "object",
+      "description": "Signed norm amendment record in the /norms Git DAG.",
+      "required": [
+        "level",
+        "norm_hash",
+        "text",
+        "author_hash",
+        "timestamp",
+        "signature"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/Level",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Norm hierarchy level L1..L8."
+        },
+        "norm_hash": {
+          "type": "string",
+          "description": "Content-addressed hash of the norm text."
+        },
+        "text": {
+          "type": "string",
+          "description": "Plain-text norm or amendment."
+        },
+        "author_hash": {
+          "$ref": "#/$defs/ReticulumIdentityHash",
+          "description": "Author of the norm amendment."
+        },
+        "timestamp": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Time of the record."
+        },
+        "parent_hash": {
+          "type": ["string", "null"],
+          "description": "Parent commit hash in the /norms Git DAG."
+        },
+        "signature": {
+          "type": "string",
+          "description": "Hex-encoded Ed25519 signature by the author's RNS identity key."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Commit": {
+      "type": "object",
+      "description": "Signed Git-DAG record in /norms or /wot, synced via rngit (target).",
+      "required": ["author", "parent", "timestamp", "signature"],
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/ReticulumIdentityHash",
+          "description": "Signer of the commit."
+        },
+        "parent": {
+          "type": ["string", "null"],
+          "description": "Parent commit hash."
+        },
+        "timestamp": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Time of the commit."
+        },
+        "signature": {
+          "type": "string",
+          "description": "Hex-encoded Ed25519 signature."
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

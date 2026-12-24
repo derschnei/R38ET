@@ -280,8 +280,8 @@ class WoTManager:
         return sum(1 for a in self.attestations if a["subject_hash"] == subject_hash)
 
 
-class HumanLifecycleManager:
-    """Manages human lifecycle transitions and planetary biocapacity (GHA) tiles.
+class UserLifecycleManager:
+    """Manages user lifecycle transitions and planetary biocapacity (GHA) tiles.
 
     Conforms to:
     - Zen of Reticulum: Identity belongs to cryptographic keys, no artificial device lists.
@@ -291,15 +291,15 @@ class HumanLifecycleManager:
     """
 
     @staticmethod
-    def relocate_human(record: dict, new_board_index: int) -> dict:
-        """Relocate human to a new NeighborhoodBoard (Umzug)."""
+    def relocate_user(record: dict, new_board_index: int) -> dict:
+        """Relocate user to a new NeighborhoodBoard (Umzug)."""
         if not SpatialTileValidator.validate_board_index(new_board_index):
             raise ValueError(f"Invalid BoardIndex: {new_board_index}")
         return {**record, "board_index": new_board_index}
 
     @staticmethod
     def mark_deceased(record: dict, timestamp: int | None = None) -> dict:
-        """Mark human record as INACTIVE, relinquishing the GhaTile to the planetary common pool."""
+        """Mark user record as INACTIVE, relinquishing the GhaTile to the planetary common pool."""
         return {
             **record,
             "status": "INACTIVE",

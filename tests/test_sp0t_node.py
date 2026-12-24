@@ -18,7 +18,7 @@ from sp0t_node import (
     BOARD_LEVEL_RESOLUTION,
     MAX_BOARD_INDEX,
     MAX_GHA_TILE,
-    HumanLifecycleManager,
+    UserLifecycleManager,
     ReticulumIdentityResolver,
     SASHandshake,
     SpatialTileValidator,
@@ -150,7 +150,7 @@ class TestWoTManager(unittest.TestCase):
                 os.unlink(path)
 
 
-class TestHumanLifecycleManager(unittest.TestCase):
+class TestUserLifecycleManager(unittest.TestCase):
     BASE_RECORD = {
         "identity_hash": "a" * 32,
         "board_index": 1,
@@ -160,13 +160,13 @@ class TestHumanLifecycleManager(unittest.TestCase):
     }
 
     def test_relocation(self) -> None:
-        updated = HumanLifecycleManager.relocate_human(self.BASE_RECORD, 42)
+        updated = UserLifecycleManager.relocate_user(self.BASE_RECORD, 42)
         self.assertEqual(updated["board_index"], 42)
         self.assertEqual(self.BASE_RECORD["board_index"], 1)
 
     def test_mark_deceased_frees_tile(self) -> None:
-        updated = HumanLifecycleManager.mark_deceased(self.BASE_RECORD, 2000)
-        self.assertEqual(updated["status"], "DECEASED")
+        updated = UserLifecycleManager.mark_deceased(self.BASE_RECORD, 2000)
+        self.assertEqual(updated["status"], "INACTIVE")
         self.assertEqual(updated["deceased_at"], 2000)
 
     def test_collision_resolution_lex_prior(self) -> None:
@@ -174,7 +174,7 @@ class TestHumanLifecycleManager(unittest.TestCase):
             {**self.BASE_RECORD, "identity_hash": "a" * 32, "created_at": 1000, "gha_tile": MAX_GHA_TILE},
             {**self.BASE_RECORD, "identity_hash": "b" * 32, "created_at": 2000, "gha_tile": MAX_GHA_TILE},
         ]
-        updated, changes = HumanLifecycleManager.resolve_gha_collisions(records)
+        updated, changes = UserLifecycleManager.resolve_gha_collisions(records)
         self.assertEqual(len(changes), 1)
         keeper = next(r for r in updated if r["identity_hash"] == "a" * 32)
         conflicting = next(r for r in updated if r["identity_hash"] == "b" * 32)
@@ -193,20 +193,17 @@ class TestReticulumIdentityResolver(unittest.TestCase):
 
 class TestSchemaJsonIntegrity(unittest.TestCase):
     def test_schema_validity(self) -> None:
-        for schema_name in ("governance.json", "r38et.schema.json"):
-            schema_file = _ROOT / "schemas" / schema_name
-            self.assertTrue(schema_file.exists())
-            data = json.loads(schema_file.read_text(encoding="utf-8"))
-            defs = data.get("$defs", {})
-            self.assertEqual(defs["BoardIndex"]["maximum"], MAX_BOARD_INDEX)
-            self.assertEqual(defs["BoardIndex"]["minimum"], 0)
-            self.assertEqual(defs["BoardTile"]["type"], "string")
-            self.assertIn("^8", defs["BoardTile"]["pattern"])
-            self.assertEqual(defs["GhaTile"]["maximum"], MAX_GHA_TILE)
-            self.assertEqual(defs["GhaTile"]["minimum"], 1)
-        data = json.loads((_ROOT / "schemas" / "governance.json").read_text(encoding="utf-8"))
+        schema_file = _ROOT / "schemas" / "r38et.schema.json"
+        self.assertTrue(schema_file.exists())
+        data = json.loads(schema_file.read_text(encoding="utf-8"))
         defs = data.get("$defs", {})
-        self.assertIn("created_at", defs["HumanRecord"]["required"])
+        self.assertEqual(defs["BoardIndex"]["maximum"], MAX_BOARD_INDEX)
+        self.assertEqual(defs["BoardIndex"]["minimum"], 0)
+        self.assertEqual(defs["BoardTile"]["type"], "string")
+        self.assertIn("^8", defs["BoardTile"]["pattern"])
+        self.assertEqual(defs["GhaTile"]["maximum"], MAX_GHA_TILE)
+        self.assertEqual(defs["GhaTile"]["minimum"], 1)
+        self.assertIn("created_at", defs["UserRecord"]["required"])
         self.assertIn("signature", defs["WoTAttestation"]["required"])
 
 
