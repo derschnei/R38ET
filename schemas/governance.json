@@ -6,12 +6,12 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 536870911,
-      "description": "29-bit BitVec board address (0 = development/test index, 1..0x1FFFFFFF incrementing bottom-up)"
+      "description": "29-bit BitVec ledger address of a board (0 = development/test index, 1..0x1FFFFFFF incrementing bottom-up)"
     },
     "BoardTile": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "0.01 degree grid cell for map discovery; 0 = development/test index; container for any number of boards; findable, not traceable"
+      "type": "string",
+      "pattern": "^8[0-9a-fA-F]{14}$",
+      "description": "H3 cell index (15 hex chars) for map discovery; the index encodes the resolution/zoom, which follows the board level (L1=res 8, L2=res 7, L3=res 6, L4=res 4, L5=res 2, L6=res 1; L7 and L8 have no H3 tile); container for any number of boards; findable, not traceable"
     },
     "GhaTile": {
       "type": "integer",
@@ -55,8 +55,8 @@
     },
     "Board": {
       "type": "object",
-      "description": "Board aggregate: 29-bit address, 0.01 degree map tile, mandated committee and delegates.",
-      "required": ["index", "tile"],
+      "description": "Board aggregate: 29-bit BoardIndex, optional H3 BoardTile (L1..L6 only; absent at L7 and L8), mandated committee and delegates.",
+      "required": ["index"],
       "properties": {
         "index": { "$ref": "#/$defs/BoardIndex" },
         "tile": { "$ref": "#/$defs/BoardTile" },

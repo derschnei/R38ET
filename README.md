@@ -29,7 +29,7 @@ R38ET draws on ethical, commons, council-theory, and ecological traditions — f
 
 See [CONCEPT](docs/CONCEPT.md) for the detailed architecture, mechanism and technical nomenclature.
 
-- **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a 0.01° grid cell, `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit `BoardIndex`. Each `👤 Human` is anchored to one board and one 33-bit `🗺️ GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
+- **🗺️ Spatial & Ecological Anchoring:** Binds `👥 Board`s to geographic coordinates for map discovery — `📍 BoardTile` is a single H3 cell index whose resolution follows the board level (L1 = res 8, ~1 km, L2 = res 7, L3 = res 6, L4 = res 4, L5 = res 2, L6 = res 1; L7 and L8 have no H3 tile), `findable, not traceable`, a container for any number of boards — and assigns each board a 29-bit BitVec `BoardIndex` as its ledger address. Each `👤 Human` is anchored to one board and one 33-bit `🗺️ GhaTile`; additional Reticulum Ed25519 keys and the 24-word BIP-39 SeedPhrase are local wallet details.
 - **📡 Mesh Infrastructure & Transport:** Runs serverless over [Reticulum (RNS)](https://github.com/markqvist/Reticulum) and [LXMF](https://github.com/markqvist/LXMF) across any physical medium (LoRa, packet radio, serial, Wi-Fi, TCP/IP); store-and-forward messages are addressed by destination hash, not a server — no functioning state is required to deliberate.
 - **🌐 Human-Only Web of Trust (WoT):** One person, one voice; rejects sybils and makes the delegation chain verifiable end to end, from `L8` back through the mandating councils to the persons who mandated them.
   - **🤝 SAS commit-reveal handshake (face-to-face):** Binds proof of physical presence to a commitment opened later, without exposing identity before use; admits WoT changes, ratifies council decisions, and replaces the `CAPTCHA` as proof of presence.
@@ -72,7 +72,7 @@ There is exactly one way in: an existing member admits you through a face-to-fac
 1. **Check the map.** Open the OSM layer and look for a council on your own board tile or within reachable distance. If nothing is marked, no council has been founded in that area yet — and without a member, there is no way in from here.
 2. **Contact the nearest council.** Send a message over LXMF — through the council's contact form or to individual members — and arrange the meeting at which the handshake happens.
 
-Location precision follows the board's level: Level 1 (neighbourhood) coordinates are rounded to 0.01°, a point roughly 1 km across, not an address. Level 2 and above (public institutions) publish exact coordinates, as those bodies are public by nature and already have a published address.
+Location precision follows the board's level: Level 1 (neighbourhood) coordinates are represented only by a single H3 resolution-8 cell index (`BoardTile`), roughly 1 km across (~0.01°), not an address. Level 2 and above (public institutions) additionally publish exact coordinates, as those bodies are public by nature and already have a published address. Boards at L7 and L8 have no H3 tile at all.
 
 ## License
 Documentation (`.md`) is licensed under **CC BY-SA 4.0** and code (`.py`, `.json`) under **GPL-3.0+**.  

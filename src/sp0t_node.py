@@ -16,6 +16,7 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import secrets
 import subprocess
 import sys
@@ -27,22 +28,60 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(asctime)s] %(me
 logger = logging.getLogger("r38et.sp0t-node")
 
 # Spatial & Ecological Tile BitVec Boundaries
-MAX_BOARD_TILE = 0x1FFFFFFF     # 29-bit BitVec (536,870,911)
-MAX_GHA_TILE   = 0x1FFFFFFFF    # 33-bit BitVec (8,589,934,591)
+MAX_BOARD_INDEX = 0x1FFFFFFF    # 29-bit BitVec (536,870,911)
+MAX_GHA_TILE    = 0x1FFFFFFFF   # 33-bit BitVec (8,589,934,591)
+
+# Board level L1..L6 -> H3 resolution (zoom); L7 and L8 have no H3 BoardTile
+BOARD_LEVEL_RESOLUTION = {1: 8, 2: 7, 3: 6, 4: 4, 5: 2, 6: 1}
 
 
 class SpatialTileValidator:
-    """Validates 29-bit spatial residential and 33-bit biocapacity tiles."""
+    """Validates BoardIndex (29-bit), BoardTile (H3 cell index) and GhaTile (33-bit)."""
+
+    _H3_CELL_PATTERN = re.compile(r"^8[0-9a-fA-F]{14}$")
 
     @staticmethod
-    def validate_board_tile(tile_val: int) -> bool:
-        """BoardTile must be an integer: 0 (unassigned/genesis) or 1..0x1FFFFFFF."""
-        return isinstance(tile_val, int) and 0 <= tile_val <= MAX_BOARD_TILE
+    def validate_board_index(index_val: int) -> bool:
+        """BoardIndex must be an integer: 0 (unassigned/genesis) or 1..0x1FFFFFFF."""
+        return (
+            isinstance(index_val, int)
+            and not isinstance(index_val, bool)
+            and 0 <= index_val <= MAX_BOARD_INDEX
+        )
+
+    @staticmethod
+    def h3_resolution(tile_val: str) -> int | None:
+        """Return the H3 resolution encoded in a BoardTile index, or None if malformed."""
+        if not isinstance(tile_val, str) or not SpatialTileValidator._H3_CELL_PATTERN.match(tile_val):
+            return None
+        return (int(tile_val, 16) >> 52) & 0xF
+
+    @staticmethod
+    def validate_board_tile(tile_val: str | None, level: int | None = None) -> bool:
+        """BoardTile must be a 15-char H3 cell index string, or None for L7/L8.
+
+        If level (1..8) is given, L1..L6 require a tile whose encoded resolution
+        matches BOARD_LEVEL_RESOLUTION; L7 and L8 must have no tile (None).
+        """
+        if isinstance(level, int) and not isinstance(level, bool) and level in (7, 8):
+            return tile_val is None
+        if level is not None and level not in BOARD_LEVEL_RESOLUTION:
+            return False
+        resolution = SpatialTileValidator.h3_resolution(tile_val)
+        if resolution is None:
+            return False
+        if level is None:
+            return True
+        return resolution == BOARD_LEVEL_RESOLUTION[level]
 
     @staticmethod
     def validate_gha_tile(tile_val: int) -> bool:
         """GhaTile must be an integer: 1..0x1FFFFFFFF (planetary ceiling)."""
-        return isinstance(tile_val, int) and 1 <= tile_val <= MAX_GHA_TILE
+        return (
+            isinstance(tile_val, int)
+            and not isinstance(tile_val, bool)
+            and 1 <= tile_val <= MAX_GHA_TILE
+        )
 
 
 class ReticulumIdentityResolver:
@@ -184,13 +223,17 @@ class WoTManager:
         subject_hash: str,
         sas_code: str,
         sas_salt: str,
-        board_tile: int,
+        board_index: int,
+        board_tile: str,
         signature: str,
         timestamp: int | None = None
     ) -> dict:
         """Record an in-person physical WoT attestation with Progressive Admission."""
         if attestor_hash.lower() == subject_hash.lower():
             return {"status": "rejected", "message": "Self-attestation is forbidden."}
+
+        if not SpatialTileValidator.validate_board_index(board_index):
+            raise ValueError(f"Invalid BoardIndex: {board_index}")
 
         if not SpatialTileValidator.validate_board_tile(board_tile):
             raise ValueError(f"Invalid BoardTile: {board_tile}")
@@ -212,6 +255,7 @@ class WoTManager:
             "subject_hash": subject_hash,
             "timestamp": timestamp or int(time.time()),
             "sas_hash": sas_hash,
+            "board_index": board_index,
             "board_tile": board_tile,
             "signature": signature
         }
@@ -247,11 +291,11 @@ class HumanLifecycleManager:
     """
 
     @staticmethod
-    def relocate_human(record: dict, new_board_tile: int) -> dict:
+    def relocate_human(record: dict, new_board_index: int) -> dict:
         """Relocate human to a new NeighborhoodBoard (Umzug)."""
-        if not SpatialTileValidator.validate_board_tile(new_board_tile):
-            raise ValueError(f"Invalid BoardTile: {new_board_tile}")
-        return {**record, "board_tile": new_board_tile}
+        if not SpatialTileValidator.validate_board_index(new_board_index):
+            raise ValueError(f"Invalid BoardIndex: {new_board_index}")
+        return {**record, "board_index": new_board_index}
 
     @staticmethod
     def mark_deceased(record: dict, timestamp: int | None = None) -> dict:
@@ -371,7 +415,8 @@ def main() -> None:
     attest_parser.add_argument("--sas", required=True, help="Verified 6-digit SAS code")
     attest_parser.add_argument("--sas-salt", required=True, help="Salt from SAS commit-reveal")
     attest_parser.add_argument("--sig", required=True, help="Hex-encoded Ed25519 signature by attestor")
-    attest_parser.add_argument("--board-tile", type=int, default=1, help="Spatial BoardTile (1..0x1FFFFFFF)")
+    attest_parser.add_argument("--board-index", type=int, default=1, help="29-bit BitVec BoardIndex (0..0x1FFFFFFF)")
+    attest_parser.add_argument("--board-tile", type=str, default="8828308281fffff", help="H3 cell index BoardTile (15 hex chars)")
 
     # start command
     subparsers.add_parser("start", help="Start sp0t_node runtime daemon")
@@ -406,6 +451,7 @@ def main() -> None:
             subject_hash=args.subject,
             sas_code=args.sas,
             sas_salt=args.sas_salt,
+            board_index=args.board_index,
             board_tile=args.board_tile,
             signature=args.sig
         )

@@ -23,29 +23,10 @@
       "examples": [1]
     },
     "BoardTile": {
-      "type": "object",
-      "description": "H3 hexagon tile (~0.01° diameter) used on the OSM discovery layer: findable, not traceable. A tile can contain any number of boards. Required for every board.",
-      "required": ["resolution", "index"],
-      "properties": {
-        "resolution": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 15,
-          "description": "H3 resolution corresponding to the ~0.01° tile diameter."
-        },
-        "index": {
-          "type": "string",
-          "pattern": "^[0-9a-fA-F]{15}$",
-          "description": "H3 cell index (hex)."
-        }
-      },
-      "additionalProperties": false,
-      "examples": [
-        {
-          "resolution": 8,
-          "index": "8828308281fffff"
-        }
-      ]
+      "type": "string",
+      "pattern": "^8[0-9a-fA-F]{14}$",
+      "description": "H3 cell index (15 hex chars) used on the OSM discovery layer: findable, not traceable. The index itself is the tile and encodes its resolution (zoom) in the second hex digit; no separate resolution field is stored. Resolution follows the board level: L1 = res 8 (~1 km / ~0.01°), L2 = res 7, L3 = res 6, L4 = res 4, L5 = res 2, L6 = res 1. Boards at L7 and L8 publish no H3 tile. A tile can contain any number of boards.",
+      "examples": ["8828308281fffff"]
     },
     "ExactCoord": {
       "type": "object",
@@ -194,11 +175,10 @@
     },
     "Board": {
       "type": "object",
-      "description": "Board record at level 1..8. Stored at /boards/<level>/BoardL<level>.json; every commit is a complete record and Git history carries the DAG. Board mandates live in /wot/mandates.jsonl.",
+      "description": "Board record at level 1..8. Stored at /boards/<level>/BoardL<level>.json; every commit is a complete record and Git history carries the DAG. Boards at L1..L6 carry an H3 BoardTile; boards at L7 and L8 carry none. Board mandates live in /wot/mandates.jsonl.",
       "required": [
         "index",
         "level",
-        "tile",
         "name",
         "committees"
       ],
@@ -237,6 +217,129 @@
           "if": {
             "properties": {
               "level": {
+                "const": 1
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^88[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": 2
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^87[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": 3
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^86[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": 4
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^84[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": 5
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^82[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": 6
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "required": ["tile"],
+            "properties": {
+              "tile": {
+                "pattern": "^81[0-9a-fA-F]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [7, 8]
+              }
+            },
+            "required": ["level"]
+          },
+          "then": {
+            "properties": {
+              "tile": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
                 "minimum": 2
               }
             },
@@ -257,10 +360,7 @@
         {
           "index": 1,
           "level": 1,
-          "tile": {
-            "resolution": 8,
-            "index": "8828308281fffff"
-          },
+          "tile": "8828308281fffff",
           "name": "Genesis Neighborhood Board #1",
           "committees": [
             {
@@ -271,10 +371,7 @@
         {
           "index": 2,
           "level": 2,
-          "tile": {
-            "resolution": 8,
-            "index": "8828308281fffff"
-          },
+          "tile": "872830828ffffff",
           "exact_coords": {
             "lat": 52.52,
             "lon": 13.405
@@ -286,7 +383,7 @@
     },
     "WoTAttestation": {
       "type": "object",
-      "description": "Payload in the /wot attestation chain (wot/attestation_chain.jsonl). Records the in-person SAS handshake between attestor and subject: board_tile is the meeting tile, board_index is the receiving board. Attestor signature/author and commit timestamp live outside this payload schema.",
+      "description": "Payload in the /wot attestation chain (wot/attestation_chain.jsonl). Records the in-person SAS handshake between attestor and subject: board_tile is the H3 meeting tile, board_index is the receiving board. Attestor signature/author and commit timestamp live outside this payload schema.",
       "required": [
         "subject_hash",
         "sas_hash",
@@ -313,10 +410,7 @@
           "subject_hash": "0123456789abcdef0123456789abcdef",
           "sas_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
           "board_index": 1,
-          "board_tile": {
-            "resolution": 8,
-            "index": "8828308281fffff"
-          }
+          "board_tile": "8828308281fffff"
         }
       ]
     },

@@ -8,7 +8,7 @@ Open the OSM layer, look up the L1 `BoardTile` on or near your own tile, and mak
 
 ```mermaid
 flowchart TD
-    H["Human · newcomer"] --> O["Open OSM layer<br/>look up BoardTile · L1 rounded 0.01° · L2+ exact"]
+    H["Human · newcomer"] --> O["Open OSM layer<br/>look up H3 BoardTile (L1–L6) · L2+ exact"]
     O --> F{"Board on own tile<br/>or within reachable distance?"}
     F -->|"no"| NONE["No board founded here yet<br/>no member · no entry"]
     F -->|"yes"| C["L1 contact via NomadNet<br/>council contact form · member LXMF addresses"]
