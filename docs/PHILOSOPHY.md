@@ -1,7 +1,5 @@
 # Philosophy — The Intellectual Lineage of R38ET
 
-R38ET is documented in four files, and they do different work. `PHILOSOPHY.md` is the intellectual line: where the building blocks come from and what each source actually delivers. `HISTORY.md` is a chronological register of attempts — where something like this was tried, dated, with what happened to it. `CONCEPT.md` is the synthesis: how the parts fit into one architecture. `MANIFESTO.md` is the demand: what is asked for, and of whom. Keeping them apart is what allows each to be wrong in a way that can be found.
-
 This document argues nothing about what should be done. It asks a narrower question: where do the pieces of R38ET come from, and what does each source, read honestly, actually give? A lineage is not an authority. That Kant or Ostrom or Kropotkin wrote something is not an argument for it. What the lineage supplies is a set of positions already thought through, with their known weaknesses attached, so the architecture need not rediscover them.
 
 It is written to be checkable. Each paragraph names a source, states what that source says, then says what R38ET takes from it — or explicitly does not take. Where a source is used against the project rather than for it, that is marked. Where the lineage fails to settle something, Chapter 5 says so. A reader who disagrees should be able to point at one paragraph and correct it without rewriting the rest.

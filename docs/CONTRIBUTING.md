@@ -2,7 +2,7 @@
 
 This repository holds the **software** and its **documentation**. Nothing else.
 
-The norms, boards and attestations that the network governs itself by do not live here. They live in the network, in each node's own `rngit` repository, and they change through deliberation — not through pull requests. Read the [MANIFESTO](docs/MANIFESTO.md) first; it takes five minutes and states what the project is for.
+The norms, boards and attestations that the network governs itself by do not live here. They live in the network, in each node's own `rngit` repository, and they change through deliberation — not through pull requests. Read the [MANIFESTO](MANIFESTO.md) first; it takes five minutes and states what the project is for.
 
 ## What belongs here
 
